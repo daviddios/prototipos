@@ -285,6 +285,10 @@ form .b1{width:100%;margin-bottom:6px}
 .demo .app{--sbh:max(10px,env(safe-area-inset-top))}
 .demo .sb{display:none!important}
 .demo .fab{display:grid;place-items:center;position:absolute;z-index:7;top:calc(env(safe-area-inset-top) + 8px);right:12px;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--aink) 10%,transparent);color:var(--aink);font:700 15px/1 Georgia,serif;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:0 0 14px;font-size:15px;font-weight:600;color:var(--mut);text-decoration:none}
+.back:hover{color:var(--ink)}
+.top .back{margin:0;min-width:36px;min-height:36px;justify-content:center;border-radius:12px;font-size:22px;line-height:1;color:var(--ink)}
+.sback{display:block;text-align:center;margin-top:14px;font-size:15px;font-weight:600;color:var(--amut);text-decoration:none}
 .dswitch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .dswitch button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;background:none;color:var(--aink)}
 .dswitch button[aria-pressed=true]{background:var(--aink);color:var(--abg);border-color:var(--aink)}
@@ -293,6 +297,7 @@ form .b1{width:100%;margin-bottom:6px}
 <body>
 <div class="stage">
   <aside class="side">
+    <a class="back" href="../../">‹ Todos los prototipos</a>
     <h1 id="h1"></h1>
     <p class="lede" id="lede"></p>
     <div class="dirs" id="dirs"></div>
@@ -304,12 +309,13 @@ form .b1{width:100%;margin-bottom:6px}
       <li>Toca «Volver» en cualquier hilo en pausa para saltar a él.</li>
     </ol>
     <div class="ctl">
-      <button class="pill" data-a="speed" aria-pressed="true">Demo rápida: 1 min = 1 s</button>
+      <button class="pill" data-a="speed" aria-pressed="true">Demo acelerada: 1 min = 10 s</button>
       <button class="pill" data-a="reset">Reiniciar</button>
     </div>
     <p class="note">Prototipo: la voz y la IA están simuladas con frases de ejemplo, y los hilos de la pila son inventados. También puedes escribir tu propia frase.</p>
   </aside>
   <nav class="top" aria-label="Dirección">
+    <a class="back" href="../../" aria-label="Todos los prototipos">‹</a>
     <div class="seg3" id="seg3"></div>
     <button class="pill" data-a="info">Info</button>
   </nav>
@@ -345,7 +351,7 @@ const QUEUE=[
  {phr:a=>a?`Estaba con ${a}, ya tengo lo principal, y me pongo a contestar a Pablo, 5 minutos`:'Me pongo a contestar a Pablo, 5 minutos',said:'lo de Pablo'}];
 const STEPS=[0,1,2,3,5,8,10,12,15,20,25,30,45,60];
 const app=$('#app'),home=$('#home'),ovEl=$('#ov');
-let dir='cristal',speed=60,S,qi=0,ov=null,typer=0,toastT=0,last=performance.now();
+let dir='cristal',speed=(()=>{try{const v=+new URLSearchParams(location.search).get('v');return v>0?v:6}catch(e){return 6}})(),S,qi=0,ov=null,typer=0,toastT=0,last=performance.now();
 function seed(){S={id:3,stack:[
  {id:1,title:'Llamar al seguro del coche',said:'la llamada al seguro',kind:'tarea',quote:'',dur:15,left:552,el:348,check:1500,step:'Ten a mano el número de póliza y vuelve a llamar.'},
  {id:2,title:'Presupuesto de la reforma',said:'el presupuesto',kind:'idea',quote:'Estaba sumando la cocina. Me falta el fontanero y la ventana del baño.',dur:null,left:0,el:0,check:1500,step:'Abre la hoja y busca la fila del fontanero.'},
@@ -414,7 +420,7 @@ function renderOv(){
  if(t==='due')h=`<div class="alert k-${a.kind}" role="alertdialog"><p class="lab">${AM()?'Sin prisa · ':''}${a.dur} min de ${esc(a.title.toLowerCase())}</p><h2>${p?'Toca volver a '+esc(p.title):'¿Has terminado?'}</h2>${p&&p.quote?`<p class="q">Lo dejaste así: <b>«${esc(p.quote)}»</b></p>`:''}${stepBox(p)}<div class="col"><button class="b1" data-a="back">${p?'Vuelvo':'Hecho'}</button><button class="b2" data-a="plus">5 min más</button><button class="b3" data-a="stay">Sigo con esto, sin tiempo</button></div></div>`;
  if(t==='hilo'){const c=a.kind==='conv';h=`<div class="alert k-${a.kind}" role="alertdialog"><p class="lab">${c?'<span class="vib"><i></i><i></i></span>Solo vibración · ':''}Llevas ${Math.round(a.el/60)} min con esto</p><h2>${c?'¿Sigues en la conversación?':'¿Has perdido el hilo?'}</h2><p class="q">${c?esc(a.title)+'. ':''}${p?`Antes estabas con <b>${esc(p.title)}</b>${p.quote?': «'+esc(p.quote)+'»':''}`:''}</p>${stepBox(p)}<div class="col"><button class="b1" data-a="back">${p?'Vuelvo a '+esc(p.title.toLowerCase()):'Ya he terminado'}</button><button class="b2" data-a="stay">Sigo aquí</button></div></div>`}
  if(t==='resume'){const it=S.stack[0];h=`<div class="alert k-${it.kind}" role="dialog">${AM()?'<svg class="ok" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="var(--time)"/><path d="M13 23l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="lab">Hilo recuperado</p>':'<p class="lab">Retomas el hilo</p>'}<h2>${esc(it.title)}</h2><p class="q">${it.quote?`Lo último que dijiste: <b>«${esc(it.quote)}»</b>`:'No dejaste ninguna nota.'}</p>${stepBox(it)}<div class="col"><button class="b1" data-a="x">${AM()?'Lo hago':'Vale, sigo'}</button></div></div>`}
- if(t==='info')h=`<div class="sheet" role="dialog"><div class="grab"></div><div class="desc">${DIRS[dir]}</div><div class="col"><button class="b2" data-a="speed">${speed>1?'Demo rápida activada: 1 min = 1 s':'Tiempo real'}</button><button class="b2" data-a="reset">Reiniciar el ejemplo</button><button class="b1" data-a="x">Cerrar</button></div><p class="why">Prototipo: la voz y la IA están simuladas. También puedes escribir tu propia frase.</p></div>`;
+ if(t==='info')h=`<div class="sheet" role="dialog"><div class="grab"></div><div class="desc">${DIRS[dir]}</div><div class="col"><button class="b2" data-a="speed">${speed>1?'Demo acelerada: 1 min = 10 s':'Tiempo real'}</button><button class="b2" data-a="reset">Reiniciar el ejemplo</button><button class="b1" data-a="x">Cerrar</button></div><p class="why">Prototipo: la voz y la IA están simuladas. También puedes escribir tu propia frase.</p></div>`;
  ovEl.className='on'+(['due','hilo','resume'].includes(t)?' mid':'');ovEl.innerHTML=h;
 }
 function closeOv(){stopTyper();ov=null;renderOv()}
@@ -440,7 +446,7 @@ function act(A,b){
  if(A==='plus'&&a){if(a.dur){a.left+=300;a.dur+=5;a.warned=false}else{a.dur=Math.ceil(a.el/60)+5;a.left=300}closeOv();renderHome();return toast('5 minutos más')}
  if(A==='stay'&&a){if(a.dur){a.dur=null;a.check=a.el+1200}else a.check=a.el+1200;closeOv();renderHome();return toast('Vale. Te vuelvo a preguntar en 20 min')}
  if(A==='jump'){const i=S.stack.findIndex(x=>x.id==b.dataset.id);if(i>0){const[it]=S.stack.splice(i,1);it.dur=null;it.el=0;it.check=1500;S.stack.unshift(it);renderHome();ov={t:'resume'};renderOv()}return}
- if(A==='speed'){speed=speed>1?1:60;document.querySelectorAll('[data-a=speed]').forEach(e=>{e.setAttribute('aria-pressed',speed>1);e.textContent=speed>1?'Demo rápida: 1 min = 1 s':'Tiempo real'});return}
+ if(A==='speed'){speed=speed>1?1:6;document.querySelectorAll('[data-a=speed]').forEach(e=>{e.setAttribute('aria-pressed',speed>1);e.textContent=speed>1?'Demo acelerada: 1 min = 10 s':'Tiempo real'});return}
  if(A==='reset'){stopTyper();seed();renderOv();renderHome();return toast('Ejemplo reiniciado')}
  if(A==='info'){ov={t:'info'};return renderOv()}
 }
@@ -464,13 +470,13 @@ const clk=()=>{$('#clock').textContent=new Date().toLocaleTimeString('es-ES',{ho
 $('#h1').textContent=CFG.h1;$('#lede').textContent=CFG.lede;
 $('#dirs').innerHTML=CFG.set.map(k=>`<button data-dir="${k}"><span class="sw ${NAMES[k][2]}"></span><b>${NAMES[k][0]}</b><small>${NAMES[k][1]}</small></button>`).join('');
 $('#seg3').innerHTML=CFG.set.map(k=>`<button data-dir="${k}">${NAMES[k][0]}</button>`).join('');
-seed();setDir();clk();setInterval(clk,30000);requestAnimationFrame(loop);
+seed();setDir();document.querySelectorAll('[data-a=speed]').forEach(e=>{e.setAttribute('aria-pressed',speed>1);e.textContent=speed>1?'Demo acelerada: 1 min = 10 s':'Tiempo real'});clk();setInterval(clk,30000);requestAnimationFrame(loop);
 }
 </script>
 <script>
 {const q=new URLSearchParams(location.search);if(q.has('demo')||navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.body.classList.add('demo');
 const ov=document.getElementById('ov'),sw=document.querySelector('.top [class^=seg]');
-new MutationObserver(()=>{const sh=ov.querySelector('.sheet'),de=ov.querySelector('.desc');if(!sh||!de||!sw||sh.querySelector('.dswitch'))return;const d=document.createElement('div');d.className='dswitch';d.innerHTML=sw.innerHTML;de.parentNode.insertBefore(d,de)}).observe(ov,{childList:true,subtree:true});}
+new MutationObserver(()=>{const sh=ov.querySelector('.sheet'),de=ov.querySelector('.desc');if(!sh||!de||!sw||sh.querySelector('.dswitch'))return;const d=document.createElement('div');d.className='dswitch';d.innerHTML=sw.innerHTML;de.parentNode.insertBefore(d,de);const a=document.createElement('a');a.className='sback';a.href='../../';a.target='_top';a.textContent='‹ Todos los prototipos';sh.appendChild(a)}).observe(ov,{childList:true,subtree:true});}
 </script>
 </body>
 </html>

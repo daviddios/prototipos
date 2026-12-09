@@ -166,6 +166,10 @@ details.lost summary span{color:var(--amut);font-weight:400;font-size:15px}
 .demo .app{--sbh:max(10px,env(safe-area-inset-top))}
 .demo .sb{display:none!important}
 .demo .fab{display:grid;place-items:center;position:absolute;z-index:7;top:calc(env(safe-area-inset-top) + 8px);right:12px;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--aink) 10%,transparent);color:var(--aink);font:700 15px/1 Georgia,serif;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:0 0 14px;font-size:15px;font-weight:600;color:var(--mut);text-decoration:none}
+.back:hover{color:var(--ink)}
+.top .back{margin:0;min-width:36px;min-height:36px;justify-content:center;border-radius:12px;font-size:22px;line-height:1;color:var(--ink)}
+.sback{display:block;text-align:center;margin-top:14px;font-size:15px;font-weight:600;color:var(--amut);text-decoration:none}
 .dswitch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .dswitch button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;background:none;color:var(--aink)}
 .dswitch button[aria-pressed=true]{background:var(--aink);color:var(--abg);border-color:var(--aink)}
@@ -174,6 +178,7 @@ details.lost summary span{color:var(--amut);font-weight:400;font-size:15px}
 <body>
 <div class="stage">
   <aside class="side">
+    <a class="back" href="../../">‹ Todos los prototipos</a>
     <h1>Botton: dos enfoques nuevos</h1>
     <p class="lede">Ahora no se trata del estilo, sino de cómo funciona la app. Los dos comparten datos: lo que hagas en uno se ve en el otro.</p>
     <div class="dirs">
@@ -184,6 +189,7 @@ details.lost summary span{color:var(--amut);font-weight:400;font-size:15px}
     <p class="note">Prototipo con datos de ejemplo: un día inventado, a las 13:47. La IA, la voz y las pistas de contexto están simuladas. Usa el aspecto de Ancla para que la comparación sea solo de enfoque.</p>
   </aside>
   <nav class="top" aria-label="Enfoque">
+    <a class="back" href="../../" aria-label="Todos los prototipos">‹</a>
     <div class="seg2"><button data-dir="ramas">Ramas</button><button data-dir="rescate">Rescate</button></div>
     <button class="pill" data-a="info">Info</button>
   </nav>
@@ -328,7 +334,7 @@ seed();setMode();
 <script>
 {const q=new URLSearchParams(location.search);if(q.has('demo')||navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.body.classList.add('demo');
 const ov=document.getElementById('ov'),sw=document.querySelector('.top [class^=seg]');
-new MutationObserver(()=>{const sh=ov.querySelector('.sheet'),de=ov.querySelector('.desc');if(!sh||!de||!sw||sh.querySelector('.dswitch'))return;const d=document.createElement('div');d.className='dswitch';d.innerHTML=sw.innerHTML;de.parentNode.insertBefore(d,de)}).observe(ov,{childList:true,subtree:true});}
+new MutationObserver(()=>{const sh=ov.querySelector('.sheet'),de=ov.querySelector('.desc');if(!sh||!de||!sw||sh.querySelector('.dswitch'))return;const d=document.createElement('div');d.className='dswitch';d.innerHTML=sw.innerHTML;de.parentNode.insertBefore(d,de);const a=document.createElement('a');a.className='sback';a.href='../../';a.target='_top';a.textContent='‹ Todos los prototipos';sh.appendChild(a)}).observe(ov,{childList:true,subtree:true});}
 </script>
 </body>
 </html>
