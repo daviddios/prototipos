@@ -29,9 +29,20 @@ nav.bar span{color:var(--mut);font-weight:500}
 .hero{padding-block:clamp(24px,6vw,80px) clamp(36px,6vw,72px)}
 h1{font:800 clamp(64px,15vw,200px)/.82 Archivo,system-ui,sans-serif;font-stretch:118%;letter-spacing:-.05em;margin:0 0 clamp(20px,3vw,36px)}
 h1 i{font-style:normal;color:var(--acc)}
+.tw{min-height:1.64em}
+#tw{white-space:pre-line}
+.tw i{opacity:0;transition:opacity .15s}
+.tw i.on{opacity:1}
+.caret{display:inline-block;width:.09em;height:.72em;margin-left:.04em;background:var(--acc);vertical-align:baseline;animation:blink 1s steps(1) infinite}
+.caret.off{display:none}
+@keyframes blink{50%{opacity:0}}
+.tlede{margin:0;font-size:clamp(19px,2vw,23px);line-height:1.4;max-width:30ch;min-height:5.6em}
 .hgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .lcol{display:flex;flex-direction:column;align-items:center;gap:16px}
 .logo{width:clamp(120px,16vw,210px)}
+.pic{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tog.sm{font-size:12px;gap:6px;color:var(--bandmut)}
+.tog.sm[aria-checked=false] .tl,.tog.sm[aria-checked=true] .tr{color:var(--bandink)}
 .tog{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--mut);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
 .tog .tk{position:relative;width:48px;height:28px;border-radius:999px;background:var(--ln);transition:background .2s}
 .tog .tk i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
@@ -115,17 +126,8 @@ footer{border-top:1px solid var(--ln);padding-block:22px 36px;font-size:14px;col
 <div class="wrap">
   <nav class="bar"><a href="https://daviddios.com" style="text-decoration:none">daviddios.com</a><span>Prototipos</span></nav>
   <section class="hero">
-    <div class="hgrid">
-      <div class="lcol">
-        <span class="logo" data-logo-slot></span>
-        <button class="tog" id="tog" role="switch" aria-checked="false" aria-label="Cambiar logo"><span class="tl">Ancla</span><span class="tk"><i></i></span><span class="tr">Cristal Ancla</span></button>
-      </div>
-      <div class="tcol">
-        <h1>Botton</h1>
-        <p class="lp">Prototipos para tocar. Ábrelos en el móvil y dime qué te parece.</p>
-        <div class="jump" id="jump"></div>
-      </div>
-    </div>
+    <h1 class="tw" aria-label="Prototipos"><span id="tw" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span><i id="twdot" aria-hidden="true">.</i></h1>
+    <p class="tlede" id="twp" data-text="Ideas de apps en las que estoy trabajando. Todas se pueden tocar: ábrelas en el móvil y dime qué te parece.">Ideas de apps en las que estoy trabajando. Todas se pueden tocar: ábrelas en el móvil y dime qué te parece.</p>
   </section>
 </div>
 <main id="projects"></main>
@@ -156,13 +158,21 @@ const LOGOS={
  cristal:`<svg viewBox="0 0 100 100" role="img" aria-label="Logo de Botton, versión Cristal Ancla"><defs><radialGradient id="ga" cx=".2" cy=".15" r=".7"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#0a84ff" stop-opacity="0"/></radialGradient><radialGradient id="gb" cx=".9" cy=".55" r=".6"><stop offset="0" stop-color="#5e5ce6" stop-opacity=".85"/><stop offset="1" stop-color="#5e5ce6" stop-opacity="0"/></radialGradient><radialGradient id="gc" cx=".25" cy=".95" r=".6"><stop offset="0" stop-color="#ff375f" stop-opacity=".7"/><stop offset="1" stop-color="#ff375f" stop-opacity="0"/></radialGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="#e9edf8"/><rect width="100" height="100" rx="23" fill="url(#ga)"/><rect width="100" height="100" rx="23" fill="url(#gb)"/><rect width="100" height="100" rx="23" fill="url(#gc)"/><circle cx="50" cy="50" r="32" fill="url(#gd)" stroke="#fff" stroke-width="1.2"/><path d="${W}" fill="#0a84ff"/><circle cx="50" cy="50" r="3.6" fill="#0b0c14"/></svg>`};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const full=d=>`${d.path}?demo=1#${d.hash}`;
-document.getElementById('jump').innerHTML=PROJECTS.map((p,i)=>`<a class="chip${i?'':' solid'}" href="#${esc(p.id)}">Ver las versiones</a>`).join('')+'<a class="chip" href="#como">Pantalla completa</a>';
+/*nojump*/void PROJECTS.map((p,i)=>`<a class="chip${i?'':' solid'}" href="#${esc(p.id)}">Ver las versiones</a>`).join('')+'<a class="chip" href="#como">Pantalla completa</a>';
 /*projects*/document.getElementById('projects').innerHTML=PROJECTS.map(p=>`<section class="proj" id="${esc(p.id)}"><div class="wrap">
- <div class="phead"><span class="picon" data-logo-slot></span><div><p class="tag">${esc(p.status)} · <b>${esc(p.stage)}</b></p><h2>${esc(p.title)}</h2></div><p class="pitch">${esc(p.pitch)}</p></div>
+ <div class="phead"><div class="pic"><span class="picon" data-logo-slot></span><button class="tog sm" id="tog" role="switch" aria-checked="false" aria-label="Cambiar logo"><span class="tl">Ancla</span><span class="tk"><i></i></span><span class="tr">Cristal</span></button></div><div><p class="tag">${esc(p.status)} · <b>${esc(p.stage)}</b></p><h2>${esc(p.title)}</h2></div><p class="pitch">${esc(p.pitch)}</p></div>
  <p class="swipe">Desliza para ver las ${p.demos.length} versiones. Puedes tocarlas aquí mismo.</p>
  <div class="guide">${p.demos.map(d=>`<div><b>${esc(d.v)}</b>${esc(d.title)}. ${esc(d.note)}.</div>`).join('')}</div>
  <div class="demos">${p.demos.map(d=>`<article class="demo"><div class="vhead"><span class="vnum">${esc(d.v)}</span><h3>${esc(d.title)}</h3>${d.fav?`<span class="fav">${esc(d.fav)}</span>`:''}</div><div class="frame"><iframe src="${esc(d.path)}?demo=1&v=1#${esc(d.hash)}" title="${esc(d.v+' '+d.title)}" loading="lazy"></iframe></div><h3 class="sr">${esc(d.title)}</h3><p>${esc(d.text)}</p><div class="styles">${d.styles.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p class="snote">${esc(d.note)}</p><div class="acts"><a class="btn" href="${esc(full(d))}">Pantalla completa</a><a class="btn ghost" href="${esc(d.path)}#${esc(d.hash)}">Con notas</a></div></article>`).join('')}</div>
 </div></section>`).join('');
+
+const T='Proto-\ntipos',tw=document.getElementById('tw'),dot=document.getElementById('twdot'),car=document.querySelector('.caret'),tp=document.getElementById('twp');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still){tw.textContent=T;dot.classList.add('on');car.classList.add('off')}
+else{const full=tp.dataset.text;tp.textContent='';let i=0;
+ const step=()=>{i++;tw.textContent=T.slice(0,i);if(i<T.length)setTimeout(step,T[i]==='\n'?140:95+Math.random()*70);else setTimeout(()=>{dot.classList.add('on');setTimeout(para,350)},260)};
+ let j=0;const para=()=>{j+=2;tp.textContent=full.slice(0,j);if(j<full.length)setTimeout(para,22);else setTimeout(()=>car.classList.add('off'),1600)};
+ setTimeout(step,400)}
 let lg='ancla';try{lg=localStorage.getItem('botton-logo')||'ancla'}catch(e){}
 const setLogo=k=>{lg=LOGOS[k]?k:'ancla';document.querySelectorAll('[data-logo-slot]').forEach((el,n)=>{el.innerHTML=LOGOS[lg].replace(/id="g([a-d])"/g,`id="g$1${n}"`).replace(/url\(#g([a-d])\)/g,`url(#g$1${n})`)});const t=document.getElementById('tog');if(t)t.setAttribute('aria-checked',lg==='cristal');try{localStorage.setItem('botton-logo',lg)}catch(e){}};
 document.getElementById('tog').addEventListener('click',()=>setLogo(lg==='cristal'?'ancla':'cristal'));
