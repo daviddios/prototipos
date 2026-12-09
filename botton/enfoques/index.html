@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Botton Enfoques">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" href="../icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Botton, nuevos enfoques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday, kind, never a scold: help for a mind that forgets where it was
+   IDEA the day as a branching map of threads (Ramas) and a ladder of clues to find a lost one (Rescate)
+   PICTURE the live branch graph, open lines reaching "now" are what you still carry
+   COLOUR warm white, ink, coral for what is live; blue and amber mark kinds; grey for what you let go
+   TYPE Atkinson Hyperlegible Next throughout
+   LAYOUT laptop: notes left, phone right; phone: the app full screen under a slim switcher */
+:root{color-scheme:light dark;--bg:light-dark(#e6e6ec,#0b0b0d);--ink:light-dark(#151518,#ececf0);--mut:light-dark(#5b5b65,#9c9ca7);--ln:light-dark(#cfcfd8,#2a2a31);--panel:light-dark(#fff,#151518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #ff5a3c;outline-offset:2px}
+.stage{height:100%;display:grid;grid-template-columns:minmax(0,400px) auto;justify-content:center;align-items:center;gap:56px;padding:20px 32px}
+.side{max-height:100%;overflow-y:auto;padding:8px 4px}
+.side h1{font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.lede{color:var(--mut);margin:0 0 18px}
+.dirs{display:grid;gap:8px;margin-bottom:18px}
+.dirs button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--panel)}
+.dirs button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sw{grid-row:span 2;width:30px;height:30px}
+.dirs b{font-size:17px;line-height:1.2}.dirs small{color:var(--mut);font-size:13px;line-height:1.3}
+.desc p{margin:0 0 10px}.desc .ref{font-size:14px;color:var(--mut)}
+.pill{padding:0 16px;border-radius:999px;border:1px solid var(--ln);background:var(--panel);font-size:14px;min-height:44px;font-weight:500}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+.phone{position:relative;height:min(844px,calc(100dvh - 40px));aspect-ratio:390/844;border-radius:56px;padding:11px;background:#0c0c0e;box-shadow:0 0 0 2px #34343a,0 40px 70px -30px rgba(0,0,0,.55)}
+.screen{position:relative;height:100%;border-radius:46px;overflow:hidden}
+.top{display:none}
+@media(max-width:899px){
+.stage{display:flex;flex-direction:column;padding:0;gap:0}
+.side{display:none}
+.top{display:flex;align-items:center;gap:8px;height:52px;flex:none;width:100%;padding:0 12px}
+.seg2{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:3px;border-radius:12px;background:light-dark(#d6d6de,#1d1d22)}
+.seg2 button{min-height:36px;border-radius:9px;font-size:14px;font-weight:600;text-align:center}
+.seg2 button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.top .pill{min-height:36px;padding:0 12px}
+.phone{flex:1;height:auto;aspect-ratio:auto;width:100%;max-width:520px;margin:0 auto;border-radius:0;padding:0;background:none;box-shadow:none}
+.screen{border-radius:0}
+}
+/* ---------- app ---------- */
+.app{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;--sbh:50px;
+ --abg:light-dark(#f7f6f2,#131416);--aink:light-dark(#1c1f24,#eceae4);--amut:light-dark(#5a5e66,#a6aab0);--line:light-dark(#dcd9d1,#2e3035);--card:light-dark(#fff,#1c1d21);--live:#ff5a3c;--kt:light-dark(#1c1f24,#eceae4);--kv:light-dark(#4152e0,#8c98ff);--ki:light-dark(#b06a00,#f0a630);--gone:light-dark(#a9a69e,#5b5d62);
+ background:var(--abg);color:var(--aink);font:17px/1.45 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",-apple-system,system-ui,sans-serif}
+@media(max-width:899px){.app{--sbh:4px}.sb{display:none!important}}
+.k-tarea{--kc:var(--kt)}.k-conv{--kc:var(--kv)}.k-idea{--kc:var(--ki)}
+.sb{position:absolute;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:4px 32px 0 38px;font:600 15px -apple-system,system-ui,sans-serif;z-index:9;pointer-events:none}
+.isl{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:124px;height:34px;border-radius:20px;background:#000}
+#home{flex:1;overflow-y:auto;padding:calc(var(--sbh) + 10px) 18px 120px}
+.day{font-size:14px;color:var(--amut)}
+h1.t{margin:0 0 6px;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.01em}
+.sum{margin:0 0 14px;font-size:17px}
+.sum b{font-weight:800}
+.lab{font-size:14px;font-weight:600;color:var(--amut);margin:0 0 6px}
+.b1,.b2{min-height:52px;padding:0 18px;border-radius:16px;font-weight:600;font-size:17px;text-align:center}
+.b1{background:var(--aink);color:var(--abg)}
+.b2{background:color-mix(in srgb,var(--aink) 8%,transparent)}
+.b3{min-height:44px;padding:0 10px;font-weight:600;color:var(--amut);text-align:center}
+.bs{min-height:40px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:600;background:color-mix(in srgb,var(--aink) 8%,transparent);white-space:nowrap}
+.bs.hot{background:var(--live);color:#fff}
+.live{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 12px 12px 14px;margin-bottom:16px}
+.pulse{width:14px;height:14px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 60%,transparent);animation:pl 1.8s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px transparent}}
+.live b{display:block;font-size:17px;line-height:1.2}.live small{color:var(--amut);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--amut);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid var(--aink)}
+.legend .lv i{border-color:var(--live)}.legend .ld i{opacity:.35}.legend .lg i{border-top-style:dashed;border-color:var(--gone)}
+.graph{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:6px 0;margin-bottom:22px}
+.graph svg{position:absolute;left:0;top:6px;overflow:visible;pointer-events:none}
+.row{display:flex;flex-direction:column;justify-content:center;width:100%;height:56px;padding-right:12px;border-radius:12px}
+.row:hover{background:color-mix(in srgb,var(--aink) 4%,transparent)}
+.row .tm{font-size:13px;color:var(--amut);line-height:1.2}
+.row .tx{font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.gone .tx{color:var(--amut)}
+.row.now .tx{font-weight:800}
+h2.sec{font-size:22px;font-weight:800;margin:0 0 4px}
+.secp{color:var(--amut);margin:0 0 12px;font-size:15px}
+.loose{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.loose li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px}
+.loose .kd{font-size:13px;font-weight:600;color:var(--kc)}
+.loose b{display:block;font-size:19px;line-height:1.2;margin:2px 0 4px}
+.loose q{display:block;color:var(--amut);font-size:15px;quotes:"«" "»"}
+.fresh{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--amut);margin:8px 0 10px}
+.fresh .m{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--aink) 10%,transparent);overflow:hidden}
+.fresh .m i{display:block;height:100%;background:var(--live);border-radius:3px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+details.lost{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:0 16px;margin-bottom:12px}
+details.lost summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;list-style:none}
+details.lost summary::-webkit-details-marker{display:none}
+details.lost summary span{color:var(--amut);font-weight:400;font-size:15px}
+.lostl{list-style:none;margin:0;padding:0 0 12px}
+.lostl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.lostl b{display:block;font-size:16px;color:var(--amut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--amut) 50%,transparent)}
+.lostl small{color:var(--amut);font-size:13px}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:22px;color:var(--amut);margin-bottom:22px}
+.dock{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 20px;z-index:3;background:linear-gradient(transparent,var(--abg) 40%)}
+.cap{width:100%;min-height:64px;display:flex;align-items:center;gap:14px;padding:8px 14px 8px 8px;border-radius:24px;background:var(--aink);color:var(--abg);text-align:left}
+.mic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--live);color:#fff}
+.cap span{font-weight:600;font-size:16px;line-height:1.25}
+.cap small{display:block;font-weight:400;font-size:13px;opacity:.75}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;z-index:4;padding:12px 16px;border-radius:16px;background:var(--aink);color:var(--abg);font-size:15px;font-weight:600;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+#ov{position:absolute;inset:0;z-index:8;display:none;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.34)}
+#ov.on{display:flex}
+.sheet{background:var(--card);padding:12px 20px 22px;border-radius:30px 30px 0 0;max-height:94%;overflow-y:auto;animation:up .34s cubic-bezier(.2,.8,.2,1)}
+.sheet.full{height:94%}
+@keyframes up{from{transform:translateY(40%);opacity:0}}
+.grab{width:40px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--aink) 25%,transparent);margin:0 auto 14px}
+.sheet h2{font-size:28px;line-height:1.1;font-weight:800;margin:0 0 8px}
+.sheet .q{color:var(--amut);margin:0 0 12px}
+.col{display:grid;gap:8px;margin-top:16px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px;margin:10px 0 4px}
+.meta dt{color:var(--amut)}.meta dd{margin:0}
+/* ladder */
+.ladder{list-style:none;margin:6px 0 0;padding:0;position:relative}
+.ladder::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:var(--line)}
+.ladder li{position:relative;padding:0 0 14px 46px}
+.ladder .n{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--abg);border:2px solid var(--line);color:var(--amut)}
+.ladder li.on .n{background:var(--live);border-color:var(--live);color:#fff}
+.ladder li.off{opacity:.5}
+.ladder h3{margin:4px 0 6px;font-size:17px;font-weight:800}
+.ladder li.off h3{font-weight:600}
+.clue{background:var(--abg);border-radius:16px;padding:12px 14px;font-size:16px;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.clue q{quotes:"«" "»";font-weight:600}
+.yn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+.yn+.yn{border-top:1px solid var(--line)}
+.yn span{font-size:15px}
+.yn div{display:flex;gap:6px}
+.yn button{min-height:40px;min-width:52px;border-radius:12px;border:1px solid var(--line);font-size:15px;font-weight:600;text-align:center}
+.yn button[aria-pressed=true]{background:var(--aink);color:var(--abg);border-color:var(--aink)}
+.guess{border:2px solid var(--live);background:color-mix(in srgb,var(--live) 8%,var(--card))}
+.step{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--live) 30%,transparent);font-size:15px}
+.ok{width:56px;height:56px;display:block;margin:6px 0 12px}
+.ok path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .15s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bye{width:56px;height:56px;border-radius:50%;margin:6px 0 12px;background:radial-gradient(circle,var(--abg) 0 30%,transparent 31%),conic-gradient(var(--gone) 0 .7turn,transparent 0);opacity:.8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ok path{stroke-dashoffset:0}}
+
+@media(max-width:899px){.app{--sbh:max(4px,env(safe-area-inset-top))}.top{padding-top:env(safe-area-inset-top);height:calc(52px + env(safe-area-inset-top))}}
+.dock{padding-bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px))}
+.sheet{padding-bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px))}
+.fab{display:none}
+.demo .top,.demo .side{display:none}
+.demo .stage{display:block;padding:0}
+.demo .phone{position:fixed;inset:0;margin:0 auto;width:100%;max-width:560px;height:100%;aspect-ratio:auto;border-radius:0;padding:0;background:none;box-shadow:none}
+.demo .screen{border-radius:0}
+.demo .app{--sbh:max(10px,env(safe-area-inset-top))}
+.demo .sb{display:none!important}
+.demo .fab{display:grid;place-items:center;position:absolute;z-index:7;top:calc(env(safe-area-inset-top) + 8px);right:12px;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--aink) 10%,transparent);color:var(--aink);font:700 15px/1 Georgia,serif;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.dswitch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.dswitch button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;background:none;color:var(--aink)}
+.dswitch button[aria-pressed=true]{background:var(--aink);color:var(--abg);border-color:var(--aink)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="side">
+    <h1>Botton: dos enfoques nuevos</h1>
+    <p class="lede">Ahora no se trata del estilo, sino de cómo funciona la app. Los dos comparten datos: lo que hagas en uno se ve en el otro.</p>
+    <div class="dirs">
+      <button data-dir="ramas"><svg class="sw" viewBox="0 0 30 30" aria-hidden="true"><path d="M8 2v26M8 8c0 6 14 4 14 10v10" fill="none" stroke="#ff5a3c" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="20" r="3.5" fill="#fff" stroke="#ff5a3c" stroke-width="2.5"/></svg><b>Ramas</b><small>Tu día como un mapa de ramas abiertas y cerradas</small></button>
+      <button data-dir="rescate"><svg class="sw" viewBox="0 0 30 30" aria-hidden="true"><path d="M8 3v24M22 3v24M8 9h14M8 16h14M8 23h14" fill="none" stroke="#ff5a3c" stroke-width="3" stroke-linecap="round"/></svg><b>Rescate</b><small>La IA te da pistas hasta que te acuerdes o lo dejes ir</small></button>
+    </div>
+    <div class="desc" id="desc"></div>
+    <p class="note">Prototipo con datos de ejemplo: un día inventado, a las 13:47. La IA, la voz y las pistas de contexto están simuladas. Usa el aspecto de Ancla para que la comparación sea solo de enfoque.</p>
+  </aside>
+  <nav class="top" aria-label="Enfoque">
+    <div class="seg2"><button data-dir="ramas">Ramas</button><button data-dir="rescate">Rescate</button></div>
+    <button class="pill" data-a="info">Info</button>
+  </nav>
+  <div class="phone"><div class="screen"><div class="app" id="app">
+    <div class="sb" aria-hidden="true"><span id="clock">13:47</span><div class="isl"></div><span>5G ▮</span></div>
+    <main id="home"></main>
+    <div class="dock"><button class="cap" data-a="cap"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></span><span>Pulsa y di qué dejas y qué empiezas<small>Abre una rama nueva desde lo que haces</small></span></button></div>
+    <div class="toast" id="toast" role="status"></div>
+    <button class="fab" data-a="info" aria-label="Info y estilos">i</button>
+    <div id="ov"></div>
+  </div></div></div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KN={tarea:'Tarea',conv:'Conversación',idea:'Idea o escrito'};
+const DESC={
+ ramas:'<p><b>Ramas</b> dibuja tu día como un mapa. Cada vez que cambias de cosa sale una rama nueva. Cuando la acabas, vuelve a la de antes y se apaga. Si la dejas a medias, sigue abierta hasta «ahora».</p><p>De un vistazo ves cuántas cosas llevas todavía en la cabeza: son las líneas que llegan abajo. Toca cualquier punto para ver qué era, retomarlo o pedir ayuda.</p><p class="ref">Es la idea de las ramas de GitHub, pero sin jerga: abrir, cerrar y soltar.</p>',
+ rescate:'<p><b>Rescate</b> es para cuando ya no sabes qué era. La IA no te da la respuesta de golpe: sube contigo una escalera de pistas. Primero tu frase, luego el contexto (hora, lugar, qué tenías abierto), luego dos preguntas de sí o no, y al final su mejor suposición.</p><p>Si aun así no sale, lo dejas ir sin culpa. Va a «Hilos perdidos», por si vuelve. Por la noche, un repaso de un minuto te propone qué hacer con los cabos sueltos.</p><p class="ref">Las pistas de contexto necesitarían permisos del iPhone. Aquí son de ejemplo.</p>'};
+// simulated day clock
+const BASE=13*60+47;let t0=performance.now();
+const nowMin=()=>BASE+Math.floor((performance.now()-t0)/60000);
+const hhmm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const ago=m=>{const d=nowMin()-m;return d<60?`hace ${d} min`:`hace ${Math.floor(d/60)} h${d%60>=10?' '+d%60+' min':''}`};
+const CLUES={
+ 3:{ctx:'Fue a las 10:20, en casa. Justo antes habías buscado el NIF de la empresa. Tenías abiertos Mail y la carpeta «Impuestos 2026».',qs:['¿Tenía que ver con papeles o impuestos?','¿Había que enviárselo a alguien?'],guess:'Creo que ibas a mandar a la gestoría el modelo 303 del cuarto trimestre, con el NIF que acababas de buscar. Solo faltaba adjuntar el PDF.',step:'Abre Mail, busca el borrador a la gestoría y adjunta el PDF del 303.'},
+ 1:{ctx:'Empezaste a las 9:10 en la mesa del salón, con la hoja «Reforma» abierta. A media mañana hablaste con Ana.',qs:['¿Esperabas un precio de alguien?','¿Era para enseñárselo a alguien?'],guess:'Te faltaban dos precios, el del fontanero y el de la ventana del baño, para cerrar el total y enseñárselo a Ana.',step:'Escribe al fontanero y pídele el precio.'}};
+const GEN={ctx:'Lo dejaste mientras hacías otra cosa. No hay más datos de contexto guardados.',qs:['¿Era algo que tenías que entregar?','¿Dependía de otra persona?'],guess:'Era algo que empezaste con tu frase de arriba y quedó a medias al saltar a otra cosa.',step:'Relee tu frase y haz solo la primera cosa que diga, 2 minutos.'};
+const QUEUE=[{title:'Contestar a Pablo',kind:'tarea',said:'contestar a Pablo'},{title:'Apuntar la idea del logo',kind:'idea',said:'apuntar la idea del logo'},{title:'Hablar con Lucía de la cena',kind:'conv',said:'hablar con Lucía de la cena'}];
+let S,mode='ramas',ov=null,toastT=0,qi=0;
+function seed(){
+ S={b:[],ev:[],row:0,old:[{title:'Idea para el cumple de papá',when:'Ayer, 19:30'},{title:'Mirar el seguro de la moto',when:'Lunes'}]};
+ const ops=[['start',1,'Presupuesto de la reforma','idea',550,'Estaba sumando la cocina. Me falta el fontanero y la ventana del baño.'],['fork',2,'Llamar al seguro del coche','tarea',575],['done',2,592],['fork',3,'Correo a la gestoría','tarea',620,'Me faltaba adjuntar el modelo 303.'],['fork',4,'Buscar el NIF de la empresa','tarea',631],['done',4,638],['fork',5,'Mirar vuelos a Lisboa','idea',655],['lost',5,760],['fork',6,'Hablar con Ana del viaje','conv',770],['done',6,800],['fork',7,'Tender la lavadora','tarea',820]];
+ for(const o of ops){if(o[0]==='start'){S.b.push({id:o[1],title:o[2],kind:o[3],parent:null,lane:0,s:0,e:null,state:'active',t:o[4],quote:o[5]||''});S.ev.push({row:0,b:o[1],type:'start',t:o[4]});S.row=1}
+  else if(o[0]==='fork')fork(o[2],o[3],o[4],o[5],o[1]);else close(o[1],o[0],o[2])}
+ // quotes of paused at fork time
+ B(1).quote='Estaba sumando la cocina. Me falta el fontanero y la ventana del baño.';B(3).quote='Me faltaba adjuntar el modelo 303.';
+}
+const B=id=>S.b.find(x=>x.id===id);
+const active=()=>S.b.find(x=>x.state==='active');
+function freeLane(){const used=new Set(S.b.filter(x=>x.e===null).map(x=>x.lane));let l=0;while(used.has(l))l++;return l}
+function fork(title,kind,t,quote,id){
+ const a=active();if(a){a.state='open';if(quote===undefined&&!a.quote)a.quote=''}
+ const n={id:id||Math.max(...S.b.map(x=>x.id))+1,title,kind,parent:a?a.id:null,lane:freeLane(),s:S.row,e:null,state:'active',t,quote:''};
+ S.b.push(n);S.ev.push({row:S.row,b:n.id,type:'start',t});S.row++;return n}
+function close(id,how,t){
+ const x=B(id);x.e=S.row;x.state=how==='done'?'done':'lost';x.tEnd=t;S.ev.push({row:S.row,b:id,type:how,t});S.row++;
+ if(how==='done'||!active()){let p=x.parent&&B(x.parent);if(!active()&&p&&p.state==='open')p.state='active'}
+}
+function resume(id){const a=active();if(a&&a.id!==id)a.state='open';B(id).state='active'}
+const openB=()=>S.b.filter(x=>x.state==='open');
+// ---------- render ----------
+const H=56,LX=l=>22+l*24;
+function graph(){
+ const lanes=Math.max(...S.b.map(x=>x.lane))+1,pad=LX(lanes-1)+26,rows=S.row+1,last=S.row,W=pad,Ht=rows*H;
+ const y=r=>r*H+H/2;let p='',n='';
+ for(const x of S.b){
+  const X=LX(x.lane),y0=y(x.s),y1=x.e!==null?y(x.e):y(last),par=x.parent&&B(x.parent);
+  const col=x.state==='lost'?'var(--gone)':x.state==='active'?'var(--live)':'var(--kc)';
+  const op=x.state==='done'?.35:x.state==='lost'?.8:1,dash=x.state==='lost'?' stroke-dasharray="4 5"':'';
+  let d='';
+  if(par){const px=LX(par.lane);d+=`M${px} ${y0-H*.5}C${px} ${y0-H*.15} ${X} ${y0-H*.35} ${X} ${y0}`}else d+=`M${X} ${y0}`;
+  d+=`L${X} ${y1}`;
+  if(x.state==='done'&&par){const px=LX(par.lane);d+=`C${X} ${y1+H*.35} ${px} ${y1+H*.15} ${px} ${y1+H*.5}`}
+  p+=`<path class="k-${x.kind}" d="${d}" fill="none" stroke="${col}" stroke-width="${x.state==='active'?4:3}" stroke-linecap="round" opacity="${op}"${dash}/>`;
+ }
+ for(const e of S.ev){const x=B(e.b),X=LX(x.lane),Y=y(e.row);
+  if(e.type==='start'||e.type==='revive')n+=`<circle class="k-${x.kind}" cx="${X}" cy="${Y}" r="6" fill="${x.state==='lost'?'var(--gone)':x.state==='active'?'var(--live)':'var(--kc)'}" stroke="var(--card)" stroke-width="2.5" opacity="${x.state==='done'?.5:1}"/>`;
+  if(e.type==='done')n+=`<circle cx="${X}" cy="${Y}" r="8" fill="var(--card)" stroke="var(--aink)" stroke-width="2" opacity=".5"/><path d="M${X-3.5} ${Y}l2.5 2.5 4.5-5" stroke="var(--aink)" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>`;
+  if(e.type==='lost')n+=`<path d="M${X-5} ${Y-5}l10 10M${X+5} ${Y-5}l-10 10" stroke="var(--gone)" stroke-width="2.5" stroke-linecap="round"/>`}
+ for(const x of S.b.filter(x=>x.e===null)){const X=LX(x.lane),Y=y(last);n+=x.state==='active'?`<circle cx="${X}" cy="${Y}" r="8" fill="var(--live)" stroke="var(--card)" stroke-width="3"/>`:`<circle class="k-${x.kind}" cx="${X}" cy="${Y}" r="7" fill="var(--card)" stroke="var(--kc)" stroke-width="3"/>`}
+ const txt=e=>{const x=B(e.b),par=x.parent&&B(x.parent);if(e.type==='start')return x.parent?`Saltas a <b>${esc(x.title)}</b>`:`Empiezas <b>${esc(x.title)}</b>`;if(e.type==='done')return `Cierras <b>${esc(x.title)}</b>${par?' y vuelves a '+esc(par.title.toLowerCase()):''}`;if(e.type==='revive')return `Recuperas <b>${esc(x.title)}</b>`;return `Lo dejas ir: <b>${esc(x.title)}</b>`};
+ const ob=openB().length,a=active();
+ const rowsH=S.ev.map(e=>{const x=B(e.b);return `<button class="row${x.state==='done'||x.state==='lost'?' gone':''}" style="padding-left:${pad}px" data-a="b" data-id="${x.id}"><span class="tm">${hhmm(e.t)}</span><span class="tx">${txt(e)}</span></button>`}).join('')+`<div class="row now" style="padding-left:${pad}px"><span class="tm">${hhmm(nowMin())} · ahora</span><span class="tx">${a?'1 en marcha':'Nada en marcha'}${ob?` y ${ob} ${ob>1?'sueltas':'suelta'}`:''}</span></div>`;
+ return `<div class="graph"><svg width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" aria-hidden="true">${p}${n}</svg>${rowsH}</div>`;
+}
+function looseCards(withRescue){
+ const L=openB();if(!L.length)return `<div class="empty">No te queda ningún cabo suelto. Todo cerrado o soltado.</div>`;
+ return `<ul class="loose">${L.map(x=>{const age=nowMin()-x.t,f=Math.max(8,100-age/3);return `<li class="k-${x.kind}"><span class="kd">${KN[x.kind]}</span><b>${esc(x.title)}</b>${x.quote?`<q>${esc(x.quote)}</q>`:''}<div class="fresh"><span>Suelta desde las ${hhmm(x.t)}</span><span class="m"><i style="width:${f}%"></i></span><span>${age<90?'fresca':age<240?'tibia':'fría'}</span></div><div class="acts"><button class="bs" data-a="resume" data-id="${x.id}">Retomar</button><button class="bs${withRescue?' hot':''}" data-a="rescue" data-id="${x.id}">No me acuerdo</button></div></li>`}).join('')}</ul>`;
+}
+function render(){
+ const a=active(),ob=openB().length;let h=`<span class="day">Miércoles · ejemplo</span>`;
+ if(mode==='ramas'){
+  h+=`<h1 class="t">Tus ramas de hoy</h1><p class="sum">Llevas <b>${ob} ${ob===1?'cosa':'cosas'} a medias</b> en la cabeza${a?' y una en marcha':''}.</p>`;
+  if(a)h+=`<div class="live"><span class="pulse"></span><div><b>${esc(a.title)}</b><small>En marcha desde las ${hhmm(a.t)}</small></div><button class="bs" data-a="done">Ya está</button></div>`;
+  h+=`<div class="legend"><span class="lv"><i></i>En marcha</span><span><i></i>A medias</span><span class="ld"><i></i>Cerrada</span><span class="lg"><i></i>Soltada</span></div>`+graph();
+  h+=`<h2 class="sec">Cabos sueltos</h2><p class="secp">Lo que empezaste y no cerraste.</p>`+looseCards(false);
+ }else{
+  h+=`<h1 class="t">Repaso</h1><p class="sum">${ob?`Tienes <b>${ob} ${ob===1?'cabo suelto':'cabos sueltos'}</b>. Repasarlos lleva un minuto.`:'Hoy no te queda nada suelto.'}</p>`;
+  h+=looseCards(true);
+  const lost=S.b.filter(x=>x.state==='lost'&&!x.revived);
+  h+=`<details class="lost"><summary>Hilos perdidos <span>${lost.length+S.old.length}</span></summary><ul class="lostl">${lost.map(x=>`<li><div><b>${esc(x.title)}</b><small>Soltado a las ${hhmm(x.tEnd)}</small></div><button class="bs" data-a="revive" data-id="${x.id}">Recuperar</button></li>`).join('')}${S.old.map(o=>`<li><div><b>${esc(o.title)}</b><small>${esc(o.when)}</small></div><button class="bs" disabled style="opacity:.5">Recuperar</button></li>`).join('')}</ul></details>`;
+  h+=`<p class="secp">Lo que sueltas no se borra. Si vuelve a tu cabeza, lo recuperas con todo su contexto.</p>`;
+ }
+ $('#home').innerHTML=h;renderOv();
+}
+function renderOv(){
+ const o=$('#ov');if(!ov){o.className='';o.innerHTML='';return}
+ let h='';
+ if(ov.t==='b'){const x=B(ov.id),par=x.parent&&B(x.parent);const st={active:'En marcha',open:'A medias',done:'Cerrada',lost:'Soltada'}[x.state];
+  h=`<div class="sheet k-${x.kind}"><div class="grab"></div><p class="lab">${KN[x.kind]} · ${st}</p><h2>${esc(x.title)}</h2>${x.quote?`<p class="q">Tu frase: «${esc(x.quote)}»</p>`:''}<dl class="meta"><dt>Empezó</dt><dd>${hhmm(x.t)}${par?', saltando desde '+esc(par.title.toLowerCase()):''}</dd>${x.tEnd?`<dt>${x.state==='done'?'Cerrada':'Soltada'}</dt><dd>${hhmm(x.tEnd)}</dd>`:''}</dl><div class="col">${x.state==='open'?`<button class="b1" data-a="resume" data-id="${x.id}">Retomar</button><button class="b2" data-a="rescue" data-id="${x.id}">No me acuerdo, ayúdame</button><button class="b3" data-a="let" data-id="${x.id}">Dejarlo ir</button>`:x.state==='active'?`<button class="b1" data-a="done">Ya está</button>`:x.state==='lost'?`<button class="b1" data-a="revive" data-id="${x.id}">Recuperar</button>`:''}<button class="b3" data-a="x">Cerrar</button></div></div>`}
+ if(ov.t==='rescue'){const x=B(ov.id),c=CLUES[x.id]||GEN,L=ov.lv;
+  const step=(i,title,body)=>`<li class="${L>=i?'on':'off'}"><span class="n">${i}</span><h3>${title}</h3>${L>=i?body:''}</li>`;
+  h=`<div class="sheet full"><div class="grab"></div><p class="lab">Rescate · suelta desde las ${hhmm(x.t)}, ${ago(x.t)}</p><h2>${esc(x.title)}</h2><ol class="ladder">
+  ${step(1,'Tu frase',`<div class="clue">${x.quote?`<q>${esc(x.quote)}</q>`:'No dejaste frase al saltar.'}</div>`)}
+  ${step(2,'El contexto',`<div class="clue">${esc(c.ctx)}</div>`)}
+  ${step(3,'Dos preguntas',`<div class="clue">${c.qs.map((q,i)=>`<div class="yn"><span>${esc(q)}</span><div><button data-a="yn" data-i="${i}" data-v="1" aria-pressed="${ov.ans[i]===1}">Sí</button><button data-a="yn" data-i="${i}" data-v="0" aria-pressed="${ov.ans[i]===0}">No</button></div></div>`).join('')}</div>`)}
+  ${step(4,'Lo que creo que era',`<div class="clue guess">${esc(c.guess)}<div class="step"><b>Primer paso:</b> ${esc(c.step)}</div></div>`)}
+  </ol><div class="col"><button class="b1" data-a="got">¡Ya me acuerdo!</button>${L<4?`<button class="b2" data-a="next">${L===3&&ov.ans.some(v=>v===undefined)?'Saltar preguntas':'Todavía no, otra pista'}</button>`:`<button class="b2" data-a="let" data-id="${x.id}">No era eso, dejarlo ir</button>`}<button class="b3" data-a="x">Ahora no</button></div></div>`}
+ if(ov.t==='got'){const x=B(ov.id),c=CLUES[x.id]||GEN;h=`<div class="sheet"><svg class="ok" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="var(--live)"/><path d="M13 23l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="lab">Hilo recuperado</p><h2>${esc(x.title)}</h2><p class="q"><b>Para arrancar:</b> ${esc(c.step)}</p><div class="col"><button class="b1" data-a="resume" data-id="${x.id}">Retomarlo ahora</button><button class="b2" data-a="x">Luego, déjalo a medias</button></div></div>`}
+ if(ov.t==='let'){const x=B(ov.id);h=`<div class="sheet"><div class="bye" aria-hidden="true"></div><p class="lab">Dejarlo ir</p><h2>No pasa nada</h2><p class="q">Si «${esc(x.title)}» era importante, volverá a aparecer. Lo guardo en Hilos perdidos con tu frase y su contexto.</p><div class="col"><button class="b1" data-a="letgo" data-id="${x.id}">Dejarlo ir</button><button class="b2" data-a="tomorrow" data-id="${x.id}">Recuérdamelo mañana</button><button class="b3" data-a="x">Mejor no</button></div></div>`}
+ if(ov.t==='info')h=`<div class="sheet"><div class="grab"></div><div class="desc">${DESC[mode]}</div><p class="q" style="font-size:14px">Datos de ejemplo de un día inventado. La IA y las pistas están simuladas.</p><div class="col"><button class="b2" data-a="reset">Reiniciar el ejemplo</button><button class="b1" data-a="x">Cerrar</button></div></div>`;
+ o.className='on';o.innerHTML=h;
+}
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2800)}
+function act(A,b){
+ const id=b.dataset.id?+b.dataset.id:null;
+ if(A==='x'){ov=null;return renderOv()}
+ if(A==='info'){ov={t:'info'};return renderOv()}
+ if(A==='b'){ov={t:'b',id};return renderOv()}
+ if(A==='cap'){const a=active(),n=QUEUE[qi++%QUEUE.length];if(a)a.quote=a.quote||'Lo dejé a medias para '+n.said+'.';fork(n.title,n.kind,nowMin());ov=null;render();return toast(`Rama nueva: ${n.title}${a?'. '+a.title+' queda a medias':''}`)}
+ if(A==='done'){const a=active();if(!a)return;const p=a.parent&&B(a.parent);close(a.id,'done',nowMin());ov=null;render();return toast(p&&p.state==='active'?`Cerrada. Vuelves a ${p.title.toLowerCase()}`:'Cerrada')}
+ if(A==='resume'){resume(id);ov=null;render();return toast('Retomas: '+B(id).title)}
+ if(A==='rescue'){ov={t:'rescue',id,lv:1,ans:[]};return renderOv()}
+ if(A==='next'){ov.lv=Math.min(4,ov.lv+1);renderOv();const s=$('#ov .sheet');if(s)s.scrollTop=s.scrollHeight;return}
+ if(A==='yn'){ov.ans[+b.dataset.i]=+b.dataset.v;if(ov.ans[0]!==undefined&&ov.ans[1]!==undefined)ov.lv=4;renderOv();const s=$('#ov .sheet');if(s)s.scrollTop=s.scrollHeight;return}
+ if(A==='got'){ov={t:'got',id:ov.id};return renderOv()}
+ if(A==='let'){ov={t:'let',id};return renderOv()}
+ if(A==='letgo'){const x=B(id);if(x.state==='active'){}close(id,'lost',nowMin());ov=null;render();return toast('Soltado. Está en Hilos perdidos')}
+ if(A==='tomorrow'){ov=null;render();return toast('Mañana a las 9:00 te lo recuerdo')}
+ if(A==='revive'){const x=B(id),n={id:Math.max(...S.b.map(y=>y.id))+1,title:x.title,kind:x.kind,parent:null,lane:freeLane(),s:S.row,e:null,state:'open',t:nowMin(),quote:x.quote};S.b.push(n);S.ev.push({row:S.row,b:n.id,type:'revive',t:n.t});S.row++;x.revived=true;ov=null;render();return toast('Recuperado como cabo suelto')}
+ if(A==='reset'){seed();ov=null;t0=performance.now();render();return toast('Ejemplo reiniciado')}
+}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-dir]');if(d){location.hash=d.dataset.dir;return}const b=e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a,b)});
+function setMode(){const h=location.hash.slice(1);mode=DESC[h]?h:'ramas';document.querySelectorAll('[data-dir]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dir===mode));$('#desc').innerHTML=DESC[mode];if(ov&&ov.t==='info')renderOv();render()}
+window.addEventListener('hashchange',setMode);
+setInterval(()=>{$('#clock').textContent=hhmm(nowMin())},15000);
+seed();setMode();
+}
+</script>
+<script>
+{const q=new URLSearchParams(location.search);if(q.has('demo')||navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.body.classList.add('demo');
+const ov=document.getElementById('ov'),sw=document.querySelector('.top [class^=seg]');
+new MutationObserver(()=>{const sh=ov.querySelector('.sheet'),de=ov.querySelector('.desc');if(!sh||!de||!sw||sh.querySelector('.dswitch'))return;const d=document.createElement('div');d.className='dswitch';d.innerHTML=sw.innerHTML;de.parentNode.insertBefore(d,de)}).observe(ov,{childList:true,subtree:true});}
+</script>
+</body>
+</html>
