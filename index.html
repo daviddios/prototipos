@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Botton App · prototipos</title>
+<title>Botton · prototipos</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Prototipos de apps que se pueden tocar.">
 <meta name="theme-color" content="#f7f6f2">
@@ -29,6 +29,20 @@ nav.bar span{color:var(--mut);font-weight:500}
 .hero{padding-block:clamp(24px,6vw,80px) clamp(36px,6vw,72px)}
 h1{font:800 clamp(64px,15vw,200px)/.82 Archivo,system-ui,sans-serif;font-stretch:118%;letter-spacing:-.05em;margin:0 0 clamp(20px,3vw,36px)}
 h1 i{font-style:normal;color:var(--acc)}
+.hgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lcol{display:flex;flex-direction:column;align-items:center;gap:16px}
+.logo{width:clamp(120px,16vw,210px)}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--mut);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.tog .tk{position:relative;width:48px;height:28px;border-radius:999px;background:var(--ln);transition:background .2s}
+.tog .tk i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.tog[aria-checked=true] .tk{background:#0a84ff}
+.tog[aria-checked=true] .tk i{transform:translateX(20px)}
+.tog[aria-checked=false] .tl,.tog[aria-checked=true] .tr{color:var(--ink)}
+.tog:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:8px}
+.tcol h1{margin:0 0 18px;font-size:clamp(72px,13vw,180px)}
+.lp{margin:0 0 22px;font-size:clamp(19px,2vw,23px);line-height:1.4;max-width:34ch}
+.tcol .jump{justify-content:flex-start}
+@media(max-width:640px){.hgrid{grid-template-columns:minmax(0,1fr)}.lcol{align-items:flex-start;gap:10px}.logo{width:104px}}
 .brand{display:flex;align-items:center;gap:clamp(18px,3vw,40px);margin:0 0 clamp(20px,3vw,36px)}
 .brand h1{margin:0}
 .logo{flex:none;width:clamp(96px,17vw,230px);aspect-ratio:1;display:block}
@@ -101,10 +115,16 @@ footer{border-top:1px solid var(--ln);padding-block:22px 36px;font-size:14px;col
 <div class="wrap">
   <nav class="bar"><a href="https://daviddios.com" style="text-decoration:none">daviddios.com</a><span>Prototipos</span></nav>
   <section class="hero">
-    <div class="brand"><span class="logo" data-logo-slot></span><h1>Botton<br>App<i>.</i></h1></div>
-    <div class="lede">
-      <p>Una app de iPhone para no perder el hilo. Estos prototipos se pueden tocar: ábrelos en el móvil y dime qué te parece.</p>
-      <div><div class="jump" id="jump"></div><div class="lsw" role="group" aria-label="Logo"><span>Logo:</span><button data-logo="ancla">Ancla</button><button data-logo="cristal">Cristal Ancla</button></div></div>
+    <div class="hgrid">
+      <div class="lcol">
+        <span class="logo" data-logo-slot></span>
+        <button class="tog" id="tog" role="switch" aria-checked="false" aria-label="Cambiar logo"><span class="tl">Ancla</span><span class="tk"><i></i></span><span class="tr">Cristal Ancla</span></button>
+      </div>
+      <div class="tcol">
+        <h1>Botton</h1>
+        <p class="lp">Prototipos para tocar. Ábrelos en el móvil y dime qué te parece.</p>
+        <div class="jump" id="jump"></div>
+      </div>
     </div>
   </section>
 </div>
@@ -122,7 +142,7 @@ footer{border-top:1px solid var(--ln);padding-block:22px 36px;font-size:14px;col
 {
 /* Para añadir un proyecto o una demo, añade una entrada aquí y sube su carpeta. */
 const PROJECTS=[
- {id:'botton',name:'Botton',icon:'botton/icon-180.png',status:'App de iPhone',stage:'en diseño',
+ {id:'botton',name:'Botton',icon:'botton/icon-180.png',status:'Prototipo',stage:'en diseño',
   title:'Botton, para no perder el hilo',
   pitch:'Pulsas el botón de Acción o un widget y dices «estaba con esto y me pongo con aquello». La app calcula cuánto te llevará y te avisa para volver a lo de antes. Pensada para personas con TDA. Hay tres versiones que funcionan de forma distinta, y dentro de cada una puedes cambiar de estilo o de pantalla.',
   demos:[
@@ -144,8 +164,8 @@ document.getElementById('jump').innerHTML=PROJECTS.map((p,i)=>`<a class="chip${i
  <div class="demos">${p.demos.map(d=>`<article class="demo"><div class="vhead"><span class="vnum">${esc(d.v)}</span><h3>${esc(d.title)}</h3>${d.fav?`<span class="fav">${esc(d.fav)}</span>`:''}</div><div class="frame"><iframe src="${esc(d.path)}?demo=1&v=1#${esc(d.hash)}" title="${esc(d.v+' '+d.title)}" loading="lazy"></iframe></div><h3 class="sr">${esc(d.title)}</h3><p>${esc(d.text)}</p><div class="styles">${d.styles.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p class="snote">${esc(d.note)}</p><div class="acts"><a class="btn" href="${esc(full(d))}">Pantalla completa</a><a class="btn ghost" href="${esc(d.path)}#${esc(d.hash)}">Con notas</a></div></article>`).join('')}</div>
 </div></section>`).join('');
 let lg='ancla';try{lg=localStorage.getItem('botton-logo')||'ancla'}catch(e){}
-const setLogo=k=>{lg=LOGOS[k]?k:'ancla';document.querySelectorAll('[data-logo-slot]').forEach((el,n)=>{el.innerHTML=LOGOS[lg].replace(/id="g([a-d])"/g,`id="g$1${n}"`).replace(/url\(#g([a-d])\)/g,`url(#g$1${n})`)});document.querySelectorAll('[data-logo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.logo===lg));try{localStorage.setItem('botton-logo',lg)}catch(e){}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-logo]');if(b)setLogo(b.dataset.logo)});
+const setLogo=k=>{lg=LOGOS[k]?k:'ancla';document.querySelectorAll('[data-logo-slot]').forEach((el,n)=>{el.innerHTML=LOGOS[lg].replace(/id="g([a-d])"/g,`id="g$1${n}"`).replace(/url\(#g([a-d])\)/g,`url(#g$1${n})`)});const t=document.getElementById('tog');if(t)t.setAttribute('aria-checked',lg==='cristal');try{localStorage.setItem('botton-logo',lg)}catch(e){}};
+document.getElementById('tog').addEventListener('click',()=>setLogo(lg==='cristal'?'ancla':'cristal'));
 setLogo(lg);
 }
 </script>
