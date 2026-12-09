@@ -289,6 +289,11 @@ form .b1{width:100%;margin-bottom:6px}
 .back:hover{color:var(--ink)}
 .top .back{margin:0;min-width:36px;min-height:36px;justify-content:center;border-radius:12px;font-size:22px;line-height:1;color:var(--ink)}
 .sback{display:block;text-align:center;margin-top:14px;font-size:15px;font-weight:600;color:var(--amut);text-decoration:none}
+.fab2{display:none}
+.demo #home{padding-top:calc(var(--sbh) + 50px)}
+.demo .fab2{display:flex;align-items:center;gap:6px;position:absolute;z-index:7;top:calc(env(safe-area-inset-top) + 8px);right:56px;height:36px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--aink) 10%,transparent);color:var(--aink);font:600 13px/1 -apple-system,system-ui,sans-serif;white-space:nowrap;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.demo .fab2[aria-pressed=true]{background:#ff5a3c;color:#fff}
+.demo .fab2 i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.8}
 .dswitch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .dswitch button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;background:none;color:var(--aink)}
 .dswitch button[aria-pressed=true]{background:var(--aink);color:var(--abg);border-color:var(--aink)}
@@ -325,6 +330,7 @@ form .b1{width:100%;margin-bottom:6px}
     <main id="home"></main>
     <div class="dock"><button class="cap" data-a="cap"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></span><span>Pulsa y di qué dejas y qué empiezas<small>Como el botón de Acción o el widget</small></span></button></div>
     <div class="toast" id="toast" role="status"></div>
+    <button class="fab2" data-a="speed" aria-pressed="true"></button>
     <button class="fab" data-a="info" aria-label="Info y estilos">i</button>
     <div id="ov"></div>
   </div></div></div>
@@ -475,6 +481,8 @@ seed();setDir();document.querySelectorAll('[data-a=speed]').forEach(e=>{e.setAtt
 </script>
 <script>
 {const q=new URLSearchParams(location.search);if(q.has('demo')||navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.body.classList.add('demo');
+const f2=document.querySelector('.fab2'),sp=document.querySelector('.side [data-a=speed]');
+const lab=()=>{if(!f2||!sp)return;const on=sp.getAttribute('aria-pressed')==='true';f2.setAttribute('aria-pressed',on);f2.innerHTML=on?'<i></i>1 min = 10 s':'Tiempo real'};lab();document.addEventListener('click',()=>setTimeout(lab,0));
 const ov=document.getElementById('ov'),sw=document.querySelector('.top [class^=seg]');
 new MutationObserver(()=>{const sh=ov.querySelector('.sheet'),de=ov.querySelector('.desc');if(!sh||!de||!sw||sh.querySelector('.dswitch'))return;const d=document.createElement('div');d.className='dswitch';d.innerHTML=sw.innerHTML;de.parentNode.insertBefore(d,de);const a=document.createElement('a');a.className='sback';a.href='../../';a.target='_top';a.textContent='‹ Todos los prototipos';sh.appendChild(a)}).observe(ov,{childList:true,subtree:true});}
 </script>
