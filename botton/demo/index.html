@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="claude:search" content="Botton demo tocable: prototipo interactivo de la app para TDA con historias guiadas (lavadora y seguro, Sara y la escalera de rescate, ideas, en blanco, día cargado, cerrar el día, libre)">
+<meta name="theme-color" content="#16291f">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Botton demo">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" href="../icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Botton · demo tocable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#16291f;--bg2:#24433a;--card1:#2d4c40;--card2:#243e33;--sec:#2e5043;--tx:#f4eedb;--dim:rgba(244,238,219,.62);--faint:rgba(244,238,219,.16);--mo:#f2b632;--mo2:#f6c95c;--tarea:#ff8a65;--conv:#b9a8ff;--idea:#7fd6c2;--top:46px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b140f;color:var(--tx);font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.g{font-family:Gabarito,system-ui,sans-serif}
+#stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:44px;padding:24px}
+#side{width:330px;flex:none;align-self:center}
+#phone{position:relative;width:390px;height:844px;border-radius:54px;padding:0;box-shadow:0 0 0 11px #050a07,0 0 0 13px #2a3a31,0 40px 80px -20px rgba(0,0,0,.8);overflow:hidden;flex:none}
+#app{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(120% 55% at 50% 0%,var(--bg2) 0%,var(--bg) 62%);user-select:none;-webkit-user-select:none}
+#status{position:absolute;top:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0;font-size:15px;font-weight:600;z-index:40;pointer-events:none}
+#status .isl{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#000}
+@media (max-width:860px){:root{--top:58px}#side{display:none}#stage{padding:0;display:block}#phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}#status{display:none}}
+@media (min-width:861px){#coach{display:none}}
+#page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#page::-webkit-scrollbar{display:none}
+.col{padding:58px 20px 230px;display:flex;flex-direction:column;gap:14px}
+.when{margin:0;font-size:13px;color:var(--dim)}
+h1{margin:2px 0 0;font-family:Gabarito,system-ui,sans-serif;font-size:36px;font-weight:800;letter-spacing:-.02em}
+.card{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--card1),var(--card2));box-shadow:0 8px 0 #0c1812,0 22px 30px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07);border-radius:32px;padding:18px 20px 20px}
+.fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(242,182,50,.45),rgba(242,182,50,.25));border-top:4px solid var(--mo);transition:height .3s linear}
+.fill.open{animation:breath 3s ease-in-out infinite}
+@keyframes breath{0%,100%{opacity:.55}50%{opacity:.9}}
+.tipo{margin:0;font-size:13px;font-weight:600;color:var(--dim);display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:5px;flex:none;display:inline-block}
+.ttl{margin:4px 0 0;font-family:Gabarito,system-ui,sans-serif;font-size:25px;font-weight:800;line-height:1.15}
+.big{margin:0;font-family:Gabarito,system-ui,sans-serif;font-size:52px;font-weight:800;line-height:1;color:var(--mo2)}
+.big small{font-size:19px;margin-left:5px}
+.keys{display:flex;gap:12px;width:100%}
+.k{flex:1;height:52px;padding:0 12px;white-space:nowrap;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;transition:transform .08s,box-shadow .08s;position:relative}
+.k.pri{background:linear-gradient(180deg,#fffdf8,#ebe3d5);color:var(--bg);box-shadow:0 5px 0 #a89e8c,0 8px 0 var(--mo),0 14px 20px -8px rgba(242,182,50,.5)}
+.k.sec{background:linear-gradient(180deg,#386052,var(--sec));color:var(--tx);box-shadow:0 5px 0 #0e1c15,inset 0 1px 0 rgba(255,255,255,.08)}
+.k.sel{background:linear-gradient(180deg,#fffdf8,#ebe3d5);color:var(--bg);box-shadow:0 4px 0 #a89e8c}
+.k:active,.k.down{transform:translateY(5px);box-shadow:0 1px 0 #0e1c15}
+.k.pri:active{box-shadow:0 1px 0 #a89e8c,0 3px 0 var(--mo)}
+.vcol>.k{flex:none}
+.k.sm{height:40px;border-radius:13px;font-size:14.5px;flex:none;padding:0 14px}
+.k .auto{position:absolute;left:14px;right:14px;bottom:6px;height:3px;border-radius:2px;background:rgba(22,41,31,.18);overflow:hidden}
+.k .auto i{display:block;height:100%;background:var(--mo);transform-origin:left;animation:countdown linear forwards}
+@keyframes countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.link{color:var(--mo2);font-weight:600;font-size:15px;text-align:center;padding:8px}
+.wait{border-radius:22px;padding:14px 16px;background:rgba(244,238,219,.06)}
+.wait.dash{background:none;border:2px dashed var(--faint)}
+.wait p{margin:0}
+.sm{font-size:12.5px;color:var(--dim)}
+.mid{font-family:Gabarito,system-ui,sans-serif;font-size:17px;font-weight:700}
+.quote{font-size:14px;color:var(--tx);opacity:.9;font-style:italic}
+.apunte{padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.18);margin-top:8px}
+.apunte.nuevo{background:rgba(242,182,50,.16)}
+/* Mi día */
+.peek{margin-top:22px}
+.mdh{display:flex;align-items:center;gap:10px}
+.mdh .t{font-family:Gabarito,system-ui,sans-serif;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.badge{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--mo);color:var(--bg);font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.gear{margin-left:auto;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--sec);box-shadow:0 3px 0 #0e1c15}
+.seg{margin-top:12px;display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.18)}
+.seg button{flex:1;height:32px;border-radius:10px;font-size:14px;font-weight:700;color:var(--dim)}
+.seg button.on{background:var(--tx);color:var(--bg)}
+.sec-h{margin:20px 2px 8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:rgba(244,238,219,.78);display:flex;align-items:center;gap:7px}
+.sec-h .n{margin-left:auto;font-weight:600;color:var(--dim);letter-spacing:0}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(180deg,#2a4a3d,#233d32);box-shadow:0 4px 0 #0c1812;margin-bottom:10px}
+.row .b{min-width:0;flex:1}
+.row .b p{margin:0}
+.row .tt{font-weight:600;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .mt{font-size:12.5px;color:var(--dim);margin-top:2px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{display:block;width:100%;text-align:center;padding:10px;border-radius:14px;border:2px dashed var(--faint);font-size:14px;font-weight:600;color:var(--dim);margin-bottom:10px}
+.oneline{padding:12px 14px;border-radius:16px;background:rgba(244,238,219,.05);font-size:14px;color:var(--dim);display:flex;gap:8px;align-items:center}
+.over{border-radius:24px;padding:16px;background:rgba(242,182,50,.12);border:1.5px solid rgba(242,182,50,.45);margin-top:16px}
+.tl{position:relative;padding-left:4px}
+.tl .it{display:flex;gap:10px;align-items:stretch;min-height:52px}
+.tl .hr{width:40px;font-size:12px;color:var(--dim);padding-top:8px;text-align:right;flex:none}
+.tl .rail{width:4px;border-radius:2px;flex:none}
+.tl .bx{flex:1;padding:6px 0 10px}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:8px;background:rgba(244,238,219,.1);color:var(--dim);margin-top:3px}
+.pill.on{background:var(--mo);color:var(--bg)}
+/* sticky + key */
+#sticky{position:absolute;left:12px;right:12px;top:var(--top);z-index:20;transform:translateY(-140%);opacity:0;transition:transform .25s,opacity .25s;pointer-events:none}
+#sticky.on{transform:none;opacity:1;pointer-events:auto}
+.stk{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:20px;background:linear-gradient(180deg,var(--card1),var(--card2));box-shadow:0 5px 0 #0c1812,0 14px 24px -10px rgba(0,0,0,.7)}
+#fade{position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(180deg,rgba(22,41,31,0),var(--bg) 58%);pointer-events:none;z-index:5}
+#keyzone{position:absolute;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:6}
+.key{width:86px;height:86px;touch-action:none;-webkit-touch-callout:none;transition:transform .1s;border-radius:28px}
+.key svg{display:block}
+.key.down{transform:translateY(6px) scale(.97)}
+.legend{margin:0;font-size:14px;color:var(--dim)}
+/* overlays */
+#ov{position:absolute;inset:0;z-index:30;pointer-events:none}
+#ov>.full{position:absolute;inset:0;pointer-events:auto;background:radial-gradient(120% 55% at 50% 0%,var(--bg2) 0%,var(--bg) 62%);overflow-y:auto;animation:fadein .22s ease-out}
+#ov>.dim{position:absolute;inset:0;background:rgba(5,12,8,.6);pointer-events:auto;animation:fadein .2s}
+#ov .sheet{position:absolute;left:0;right:0;bottom:0;pointer-events:auto;background:linear-gradient(180deg,#24433a,#1b3328);border-radius:34px 34px 0 0;padding:22px 20px 30px;box-shadow:0 -20px 40px rgba(0,0,0,.5);animation:sheetup .3s cubic-bezier(.2,.9,.3,1.1);max-height:92%;overflow-y:auto}
+@keyframes sheetup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.in{padding:58px 22px 40px;display:flex;flex-direction:column;gap:16px;min-height:100%}
+.said{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:rgba(244,238,219,.06)}
+.said .q{width:28px;height:28px;border-radius:9px;background:var(--tx);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.prop-h{margin:0;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--mo2)}
+.prop-t{margin:8px 0 0;font-family:Gabarito,system-ui,sans-serif;font-size:36px;font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.prop-t em{font-style:normal;color:var(--mo)}
+.why{margin:10px 0 0;font-size:16px;line-height:1.45;color:var(--dim)}
+.chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:10px;background:var(--sec);box-shadow:0 3px 0 #0e1c15;font-size:14px;font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tk{height:62px;border-radius:16px;background:linear-gradient(180deg,#386052,var(--sec));box-shadow:0 4px 0 #0e1c15;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Gabarito,system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1}
+.tk small{font-family:-apple-system,Inter,sans-serif;font-size:11px;font-weight:600;opacity:.75;margin-top:3px}
+.tk.on{background:linear-gradient(180deg,#fffdf8,#ebe3d5);color:var(--bg);box-shadow:0 4px 0 #a89e8c,0 6px 0 var(--mo)}
+.tk:active{transform:translateY(4px);box-shadow:none}
+.lab{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;color:rgba(244,238,219,.78)}
+.box{border-radius:22px;padding:16px;background:rgba(244,238,219,.06)}
+.choice{display:flex;gap:6px;margin-top:12px}
+.choice button{flex:1;height:40px;border-radius:12px;font-size:14px;font-weight:700;background:rgba(0,0,0,.2);color:var(--dim)}
+.choice button.on{background:var(--tx);color:var(--bg);box-shadow:0 3px 0 #a89e8c}
+.step{display:flex;gap:12px;animation:rise .35s ease-out both}
+.step .num{width:26px;height:26px;border-radius:13px;background:rgba(244,238,219,.12);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none}
+.step.now .num{background:var(--mo);color:var(--bg)}
+.step.past{opacity:.6}
+.step .bx{flex:1;min-width:0}
+.step .bx p{margin:0}
+.sug{margin-top:4px;padding:16px;border-radius:20px;background:rgba(242,182,50,.12);border:1.5px solid rgba(242,182,50,.4)}
+.tr{font-family:Gabarito,system-ui,sans-serif;font-size:32px;font-weight:800;line-height:1.15;min-height:80px}
+.tr span{animation:rise .2s ease-out both;display:inline-block;margin-right:.24em}
+.tr .ph{color:rgba(244,238,219,.3)}
+.chips{display:flex;flex-direction:column;gap:8px}
+.say{text-align:left;padding:12px 14px;border-radius:16px;background:rgba(244,238,219,.07);font-size:15px;line-height:1.3;display:flex;gap:10px;align-items:flex-start}
+.say b{color:var(--mo2);font-weight:700}
+.say.star{background:rgba(242,182,50,.14);border:1.5px solid rgba(242,182,50,.5)}
+.inp{display:flex;gap:8px}
+.inp input{flex:1;min-width:0;height:48px;border-radius:14px;border:0;background:rgba(0,0,0,.25);color:var(--tx);font:inherit;font-size:16px;padding:0 14px;outline:none}
+.inp input:focus{box-shadow:0 0 0 2px var(--mo)}
+.wv{display:flex;gap:4px;align-items:center;height:40px;justify-content:center}
+.wv i{width:5px;height:40px;border-radius:3px;background:var(--mo);animation:wv 1s ease-in-out infinite;transform:scaleY(.2)}
+@keyframes wv{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+/* banner + toast */
+#banner{position:absolute;left:10px;right:10px;top:54px;z-index:45}
+.ban{display:flex;gap:12px;padding:12px 14px;border-radius:24px;background:rgba(30,34,32,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 14px 30px rgba(0,0,0,.5);animation:dropin .45s cubic-bezier(.2,.9,.3,1.2);text-align:left;width:100%}
+@keyframes dropin{from{transform:translateY(-140px)}to{transform:none}}
+.ban .ic{width:38px;height:38px;border-radius:10px;flex:none;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.ban p{margin:0}
+#toast{position:absolute;left:16px;right:16px;bottom:150px;z-index:44;display:flex;justify-content:center;pointer-events:none}
+.tst{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:#f4eedb;color:var(--bg);font-size:14.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:rise .3s ease-out}
+.tst button{color:#1f4a3a;font-weight:800;text-decoration:underline}
+/* coach */
+#coach{position:absolute;left:8px;right:8px;top:6px;z-index:50}
+.cp{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:16px;background:rgba(8,16,11,.94);border:1px solid rgba(242,182,50,.45);box-shadow:0 8px 20px rgba(0,0,0,.4);min-height:38px}
+.cp .tx{flex:1;font-size:13px;line-height:1.25;min-width:0}
+.cp .tx b{color:var(--mo2)}
+.cbtn{height:30px;min-width:30px;padding:0 8px;border-radius:10px;background:#22382d;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.cexp{margin-top:6px;padding:14px;border-radius:18px;background:rgba(8,16,11,.97);border:1px solid rgba(242,182,50,.3)}
+.side h2{font-family:Gabarito,system-ui,sans-serif;font-size:28px;margin:6px 0 4px;letter-spacing:-.01em}
+.side .ctx{color:var(--dim);font-size:14.5px;line-height:1.45;margin:0 0 18px}
+.side ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.side li{display:flex;gap:10px;font-size:14.5px;line-height:1.35;color:var(--dim)}
+.side li .n{width:22px;height:22px;border-radius:11px;background:rgba(244,238,219,.1);flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.side li.ok{color:rgba(244,238,219,.45)}
+.side li.ok .n{background:rgba(127,214,194,.25);color:var(--idea)}
+.side li.now{color:var(--tx)}
+.side li.now .n{background:var(--mo);color:var(--bg)}
+.side .tools{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.side .tools .cbtn{height:38px;padding:0 14px;font-size:14px;border-radius:12px}
+.done{padding:14px;border-radius:16px;background:rgba(127,214,194,.12);border:1px solid rgba(127,214,194,.4);margin-top:16px}
+/* hint */
+.hint{animation:hintp 1.5s ease-out infinite;outline:3px solid rgba(242,182,50,.9);outline-offset:0}
+@keyframes hintp{0%{outline-color:rgba(242,182,50,.95);outline-offset:0}100%{outline-color:rgba(242,182,50,0);outline-offset:12px}}
+/* inicio */
+.story{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:14px;border-radius:20px;background:linear-gradient(180deg,#2a4a3d,#233d32);box-shadow:0 5px 0 #0c1812;width:100%}
+.story .nn{width:34px;height:34px;border-radius:11px;background:var(--tx);color:var(--bg);font-family:Gabarito,sans-serif;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;flex:none}
+.story:active{transform:translateY(4px);box-shadow:0 1px 0 #0c1812}
+.night{position:absolute;inset:0;background:#05100a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:fadein .6s;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+ <aside id="side" class="side"></aside>
+ <div id="phone"><div id="app">
+  <div id="status"><span id="sclock">9:41</span><span class="isl"></span><span style="letter-spacing:1px">▮▮▮</span></div>
+  <div id="page"></div>
+  <div id="sticky"></div>
+  <div id="fade"></div>
+  <div id="keyzone"></div>
+  <div id="ov"></div>
+  <div id="banner"></div>
+  <div id="toast"></div>
+  <div id="coach"></div>
+ </div></div>
+</div>
+<script>
+(()=>{
+'use strict';
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const hm=t=>{t=Math.floor(t);return `${Math.floor(t/60)%24}:${pad(((t%60)+60)%60)}`};
+const norm=s=>String(s).toLowerCase().replace(/[áàä]/g,'a').replace(/[éèë]/g,'e').replace(/[íìï]/g,'i').replace(/[óòö]/g,'o').replace(/[úùü]/g,'u');
+const low=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const A=s=>new RegExp(s.replace(/[aeiou]/g,v=>({a:'[aá]',e:'[eé]',i:'[ií]',o:'[oó]',u:'[uúü]'})[v]),'i');
+const minTxt=n=>n>=60?`${Math.floor(n/60)} h${n%60?' '+(n%60)+' min':''}`:`${n} min`;
+const TIPOS={tarea:{c:'#ff8a65',n:'Tarea'},conversacion:{c:'#b9a8ff',n:'Conversación'},idea:{c:'#7fd6c2',n:'Idea'}};
+const ORDEN_TIPOS=['tarea','conversacion','idea'];
+const FACTOR=10; // 1 s real = 10 s del día
+const MIC='<g transform="translate(512 456) scale(0.62) translate(-512 -466)"><rect x="447" y="240" width="130" height="250" rx="65" fill="#1f4a3a"/><path d="M385 430 v30 a127 127 0 0 0 254 0 v-30" fill="none" stroke="#1f4a3a" stroke-width="34" stroke-linecap="round"/><path d="M512 588 v80 M452 676 h120" fill="none" stroke="#1f4a3a" stroke-width="34" stroke-linecap="round"/></g>';
+const RET='<path d="M650 330 v140 a40 40 0 0 1 -40 40 H400" fill="none" stroke="#1f4a3a" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M460 440 l-70 70 l70 70" fill="none" stroke="#1f4a3a" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>';
+let kid=0;
+function keySVG(size,leg){kid++;return `<svg width="${size}" height="${size}" viewBox="190 190 644 680" aria-hidden="true"><defs><linearGradient id="ks${kid}" x1="0" y1="200" x2="0" y2="820" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d9d0c0"/><stop offset="1" stop-color="#a89e8c"/></linearGradient><linearGradient id="kt${kid}" x1="0" y1="210" x2="0" y2="710" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#ebe3d5"/></linearGradient><radialGradient id="kd${kid}" cx="512" cy="520" r="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e6ddcd"/><stop offset="1" stop-color="#f6f1e8"/></radialGradient></defs><rect x="214" y="244" width="596" height="600" rx="124" fill="#f2b632"/><rect x="214" y="218" width="596" height="598" rx="124" fill="url(#ks${kid})"/><rect x="262" y="210" width="500" height="500" rx="100" fill="url(#kt${kid})"/><rect x="296" y="240" width="432" height="432" rx="82" fill="url(#kd${kid})"/>${leg||MIC}</svg>`}
+const SPARK='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#f6c95c"/></svg>';
+
+/* ---------- catálogo: lo que la IA "sabe" ---------- */
+const CAT=[
+ {k:['tendedero','ropa tendida'],t:'Recoger la ropa del tendedero',c:'la ropa',tipo:'tarea',min:5,r:'Recoger es rápido, y si va a llover, mejor ya.',paso:'Coge la cesta y sal al tendedero.'},
+ {k:['seguro','poliza'],t:'Llamar al seguro',c:'el seguro',tipo:'conversacion',min:15,r:'Las llamadas así suelen alargarse con la espera. 15 min es lo que te llevó la última.',paso:'Busca la póliza: el número está arriba a la derecha.'},
+ {k:['tender'],t:'Tender la lavadora',c:'la lavadora',tipo:'tarea',min:15,r:'Tender una lavadora entera lleva su rato.',paso:'Saca la ropa del tambor a la cesta.'},
+ {k:['lavadora','colada'],t:'Poner la lavadora',c:'la lavadora',tipo:'tarea',min:10,r:'Cargarla y ponerla en marcha suele ser rápido.',paso:'Saca la ropa del cesto.'},
+ {k:['comida','cocinar'],t:'Hacer la comida',c:'la comida',tipo:'tarea',min:30,r:'Cocinar pide su rato. Si es algo rápido, bájalo.',paso:'Saca lo que vas a usar a la encimera.'},
+ {k:['cena'],t:'Hacer la cena',c:'la cena',tipo:'tarea',min:30,r:'Cocinar pide su rato.',paso:'Saca lo que vas a usar.'},
+ {k:['sara'],t:'Llamar a Sara',c:'Sara',tipo:'conversacion',min:null,r:'Con amigos no corto: sin límite, y te pregunto cómo vas.',paso:'Mira tu apunte antes de marcar.'},
+ {k:['mama','madre'],t:'Llamar a mamá',c:'mamá',tipo:'conversacion',min:15,r:'Una llamada de las de siempre.',paso:'Márcala ya, antes de que se te cruce otra cosa.'},
+ {k:['lucia'],t:'Contestar a Lucía',c:'Lucía',tipo:'conversacion',min:10,r:'Un mensaje con calma.',paso:'Abre el chat de Lucía.'},
+ {k:['post','articulo'],t:'Escribir el post',c:'el post',tipo:'idea',min:null,r:'Las ideas no se cronometran: te pregunto cómo vas.',paso:'Relee tu último apunte.'},
+ {k:['pilas'],t:'Comprar pilas',c:'las pilas',tipo:'tarea',min:10,r:'Es bajar a la tienda de abajo.',paso:'Coge las llaves y la cartera.'},
+ {k:['dentista'],t:'Pedir cita al dentista',c:'el dentista',tipo:'tarea',min:5,r:'Una llamada corta para pedir cita.',paso:'Busca el número en tus llamadas.'},
+ {k:['plantas','regar'],t:'Regar las plantas',c:'las plantas',tipo:'tarea',min:10,r:'Regar suele ser rápido.',paso:'Llena la regadera.'},
+ {k:['pinzas'],t:'Coger las pinzas',c:'las pinzas',tipo:'tarea',min:2,r:'Es ir y volver.',paso:'Están en el cajón de la cocina.'},
+ {k:['web','prototipos'],t:'Actualizar la web de prototipos',c:'la web',tipo:'tarea',min:30,r:'Toca subir cosas y revisar.',paso:'Abre la carpeta de prototipos.'},
+ {k:['armario'],t:'Ordenar el armario',c:'el armario',tipo:'tarea',min:30,r:'Un armario se come la tarde: 30 min y paras.',paso:'Empieza por una sola balda.'},
+ {k:['correo','email','mail'],t:'Contestar el correo',c:'el correo',tipo:'tarea',min:10,r:'Un correo suele ser corto.',paso:'Abre el último sin contestar.'},
+ {k:['vuelos'],t:'Mirar vuelos para Navidad',c:'los vuelos',tipo:'tarea',min:20,r:'Comparar vuelos engancha: 20 min.',paso:'Abre el buscador de vuelos.'},
+ {k:['gestoria'],t:'Responder a la gestoría',c:'la gestoría',tipo:'conversacion',min:10,r:'Un correo con lo que piden.',paso:'Busca el último correo de la gestoría.'},
+ {k:['factura'],t:'Revisar la factura del móvil',c:'la factura',tipo:'tarea',min:10},
+ {k:['cargador'],t:'Buscar el cargador',c:'el cargador',tipo:'tarea',min:5},
+ {k:['parking'],t:'Pagar el parking',c:'el parking',tipo:'tarea',min:5},
+ {k:['libro'],t:'Devolver el libro',c:'el libro',tipo:'tarea',min:15},
+ {k:['platos','fregar'],t:'Fregar los platos',c:'los platos',tipo:'tarea',min:10,r:'Unos platos son 10 min.',paso:'Abre el grifo del agua caliente.'},
+ {k:['informe'],t:'Hacer el informe',c:'el informe',tipo:'tarea',min:45,r:'Un informe pide concentración: 45 min y paras.',paso:'Abre el documento y escribe el título.'},
+ {k:['descanso','descansar'],t:'Descanso',c:'el descanso',tipo:'tarea',min:5,r:'Cinco minutos para respirar.',paso:'Levántate y estira.'}
+];
+const buscarCat=txt=>{const n=' '+norm(txt).replace(/[^a-zñ0-9]+/g,' ')+' ';return CAT.find(c=>c.k.some(k=>new RegExp('[ ]'+k).test(n)))};
+const VERB_CONV=/^(llamar|hablar|contestar|escribir a|decir|quedar|preguntar|responder|mandar un mensaje)/;
+const VERB_ANY=/^(llamar|comprar|poner|hacer|actualizar|ir|pagar|mandar|enviar|reservar|pedir|sacar|tender|limpiar|ordenar|regar|contestar|mirar|buscar|recoger|devolver|fregar|preparar|revisar|responder|escribir a|hablar con)\b/;
+function tiempoDe(t){const n=norm(t);let m=n.match(/(\d+)\s*(min|minutos)/);if(m)return +m[1];if(/media hora/.test(n))return 30;if(/(una|1) hora/.test(n))return 60;if(/(sin tiempo|sin limite)/.test(n))return null;return undefined}
+function sinTiempoTxt(t){return t.replace(A('\\s*(?:,\\s*)?(?:en |durante )?(?:\\d+\\s*(?:min|minutos)|media hora|una hora|sin tiempo|sin limite)'),'').trim()}
+function nuevoDesde(txt){
+ const full=txt.trim();
+ let base=sinTiempoTxt(full.split(/,\s*/)[0]).replace(/[.!?]+$/,'');
+ const cat=buscarCat(full);
+ let titulo,tipo,min,r,paso,corto;
+ if(cat){({t:titulo,tipo,min,r,paso,c:corto}=cat)}
+ else{
+  let b=base.replace(A('^(con |a )'),'').replace(A('^la llamada (a|al) '),m=>/al $/i.test(m)?'llamar al ':'llamar a ');
+  titulo=cap(b);
+  const n=norm(b);
+  tipo=VERB_CONV.test(n)?'conversacion':/(idea|post|pensar|escribir el|articulo|ensayo|cancion|guion)/.test(n)?'idea':'tarea';
+  min=tipo==='idea'?null:15;
+  r=tipo==='idea'?'Las ideas no se cronometran: te pregunto cómo vas.':'No sé cuánto lleva: te doy un margen normal. Cámbialo si quieres.';
+  corto=low(titulo);
+ }
+ const tt=tiempoDe(full);
+ if(tt!==undefined){min=tt;r=tt==null?'Sin tiempo, como dices. Te pregunto cómo vas.':`Lo que has dicho: ${minTxt(tt)}.`}
+ return {titulo,tipo,min,r,paso,corto};
+}
+
+/* ---------- estado del día ---------- */
+let S=null, STORY=null, nid=0, clockOn=false;
+function nuevoDia(cfg){
+ S={dia:cfg.dia||'Jueves, 10 de diciembre',diaCorto:cfg.diaCorto||'jueves',t:cfg.t,hilos:[],ahora:null,pila:[],log:[],vista:'pila',ov:null,libreQue:false,paso:0,fin:false,ver:{},overDismiss:false,story:cfg.story,blanco:null,noche:false};
+}
+function H(o){const h=Object.assign({id:++nid,titulo:'',tipo:'tarea',estado:'luego',min:null,usado:0,inicio:0,t0:S.t,frase:'',paso:'',apuntes:[],dicho:'',pistas:null,dia:0,av:{},checks:0,next:30,desde:null,corto:''},o);if(!h.corto)h.corto=low(h.titulo);S.hilos.push(h);return h}
+const get=id=>S.hilos.find(h=>h.id===id);
+const cur=()=>S.ahora?get(S.ahora):null;
+const top=()=>S.pila.length?get(S.pila[S.pila.length-1]):null;
+const usado=h=>h.usado+(h.estado==='ahora'?S.t-h.inicio:0);
+const rest=h=>h.min==null?null:h.min-usado(h);
+const abiertos=()=>S.hilos.filter(h=>h.dia===0&&['ahora','espera','luego','suelto'].includes(h.estado));
+const log=(txt,h)=>S.log.push({t:S.t,txt,h:h&&h.id});
+
+/* verbos */
+function arrancar(h,min){
+ const c=cur();
+ if(c&&c!==h)pausar(c);
+ S.pila=S.pila.filter(id=>id!==h.id);
+ if(min!==undefined)h.min=min;
+ if(h.estado!=='espera'&&h.estado!=='ahora'){h.usado=0;h.desde=c?c.id:null}
+ h.estado='ahora';h.inicio=S.t;h.av={};S.ahora=h.id;S.libreQue=false;
+ if(h.min==null&&!h.next)h.next=30;
+ log('empieza',h);emit('empieza');
+}
+function pausar(h,frase){h.usado+=S.t-h.inicio;h.estado='espera';if(frase)h.frase=frase;h.pausaT=S.t;S.pila.push(h.id);if(S.ahora===h.id)S.ahora=null;log('pausa',h)}
+function cerrarActual(estado){const h=cur();if(!h)return null;h.usado+=S.t-h.inicio;h.estado=estado;h.finT=S.t;S.ahora=null;log(estado,h);return h}
+function siguiente(prev){
+ const t=top();
+ if(t){abrir({k:'vuelta',id:t.id,prev:prev?{id:prev.id,hecho:prev.estado==='hecho'}:null,sel:'hecho'});emit('vueltaAbierta')}
+ else{S.libreQue=true;emit('libre')}
+}
+function acabar(){const h=cerrarActual('hecho');if(h){emit('hecho');siguiente(h)}}
+function volver(h){S.pila=S.pila.filter(id=>id!==h.id);h.inicio=S.t;h.estado='ahora';h.av={};S.ahora=h.id;S.libreQue=false;log('vuelve',h);emit('vuelve')}
+function apuntar(d,quiet){const h=H(Object.assign({estado:'luego',dicho:d.dicho||''},d));log('apunta',h);if(!quiet)toast(`Apuntado para luego: ${h.titulo}.`,true);emit('apuntado');return h}
+
+/* ---------- entender frases ---------- */
+function limpiar(t){return t.trim().replace(/^[«"“¿¡\s]+|[»"”.!?\s]+$/g,'')}
+function entender(raw){
+ const o=limpiar(raw);const l=o.toLowerCase();let m;
+ if(A('^(ya esta|ya he acabado|ya he terminado|he acabado|he terminado|listo|terminado|acabado|hecho)(?![a-zñáéíóú])').test(l))return{k:'hecho'};
+ if(A('(lo suelto|lo dejo estar|ya no hace falta|dejalo|olvidalo)').test(l))return{k:'suelto'};
+ if(A('(a que venia|me he quedado en blanco|en blanco|que venia a hacer)').test(l))return{k:'blanco'};
+ if(A('(se me ha ido la idea|he perdido la idea|se me ha ido lo que|se me ha olvidado la idea)').test(l))return{k:'idea_ida'};
+ if(A('(que estaba haciendo|que hacia yo|por donde iba)').test(l))return{k:'que'};
+ if((m=l.match(A('(?:iba a|tenia que|queria|habia que) (.+?) y no (?:se|me acuerdo|recuerdo|caigo)'))))return{k:'rescate',q:o.substr(l.indexOf(m[1]),m[1].length)};
+ if((m=l.match(A('^(?:apuntame|apunta|recuerdame|anotame|anota|para luego)[:,]?\\s+(.+)$'))))return{k:'apunta',txt:o.substr(l.lastIndexOf(m[1]),m[1].length)};
+ if((m=l.match(A('^(?:dejo|estaba con|estaba haciendo|estaba|paro con|paro|aparco)\\s+(.+?),?\\s+y\\s+me pongo\\s+(?:con|a)\\s+(.+)$')))){
+  const d=o.substr(l.indexOf(m[1]),m[1].length);const y=o.substr(l.lastIndexOf(m[2]),m[2].length);
+  const parts=d.split(/,\s*|\s+que\s+|\s+porque\s+/);
+  return{k:'pongo',deja:parts[0],frase:parts.slice(1).join(', ').trim(),y};
+ }
+ if((m=l.match(A('me pongo (?:con|a) (.+)$')))||(m=l.match(A('^(?:voy a|empiezo con|empiezo a|empiezo) (.+)$'))))return{k:'pongo',y:o.substr(l.lastIndexOf(m[1]),m[1].length)};
+ if((m=l.match(A('^(?:ah,?\\s*y|y tambien|tambien|ah|oye,?\\s*y|oye)[,\\s]+(.+)$'))))return{k:'encima',txt:o.substr(l.lastIndexOf(m[1]),m[1].length)};
+ return{k:'otro',txt:o};
+}
+function buscarHilo(txt,estados){
+ const n=norm(txt);const cat=buscarCat(txt);
+ const pool=S.hilos.filter(h=>!estados||estados.includes(h.estado));
+ if(cat){const f=pool.find(h=>h.titulo===cat.t);if(f)return f}
+ return pool.find(h=>norm(h.titulo).split(/\s+/).filter(w=>w.length>=4&&!['llamar','hacer','poner'].includes(w)).some(w=>n.includes(w)));
+}
+const urgente=t=>/(urgente|ya mismo|ahora mismo|va a llover|corre prisa|se quema|se sale|cuanto antes|antes de que)/.test(norm(t));
+
+function actuar(raw){
+ const r=entender(raw);const c=cur();
+ switch(r.k){
+ case 'hecho': if(c){c.tipo!=='tarea'||true;acabar()}else toast('Ahora no tienes nada en marcha.');break;
+ case 'suelto': if(c){const snap=snapshot();cerrarActual('suelto');toast(`Lo suelto: ${c.titulo}. Queda en cabos sueltos.`,false,snap);emit('suelto');siguiente(null)}else toast('Ahora no tienes nada en marcha.');break;
+ case 'blanco': abrirBlanco();break;
+ case 'idea_ida': if(c&&c.tipo!=='tarea')abrirRescate(c);else abrirBlanco();break;
+ case 'que': if(c){toast(`Estás con ${c.corto}.${c.min!=null?' Te quedan '+Math.max(0,Math.ceil(rest(c)))+' min.':''}${top()?' Luego vuelves a '+top().corto+'.':''}`)}else{const t=top();toast(t?`Nada en marcha. Te espera ${t.corto}.`:'Estás libre. Nada te espera.')}break;
+ case 'rescate': {const h=buscarHilo(r.q);if(h)abrirRescate(h);else{const n=nuevoDesde(r.q);const a=apuntar(Object.assign(n,{dicho:raw}),true);toast(`No lo tengo en tu día. Te lo apunto para luego: ${a.titulo}.`)}break}
+ case 'apunta': {const n=nuevoDesde(r.txt);const snap=snapshot();apuntar(Object.assign(n,{dicho:raw}),true);toast(`Apuntado para luego: ${n.titulo}.`,false,snap);break}
+ case 'pongo': proponer(r.y,{deja:r.deja,frase:r.frase,raw});break;
+ case 'encima': if(c)abrir({k:'encima',txt:r.txt,raw,urg:urgente(raw),n:nuevoDesde(r.txt),auto:true});else proponer(r.txt,{raw});emit('encima');break;
+ default:
+  if(c&&c.tipo!=='tarea'){
+   const n=norm(r.txt);const cat=buscarCat(r.txt);
+   if(VERB_ANY.test(n)||(cat&&cat.t!==c.titulo)){abrir({k:'aparte',txt:r.txt,n:nuevoDesde(r.txt),auto:true});emit('aparteAbierto')}
+   else{c.apuntes.forEach(a=>a.nuevo=false);c.apuntes.unshift({t:S.t,txt:r.txt,nuevo:true});log('apunte',c);toast(c.tipo==='idea'?`Apuntado en ${c.corto}.`:`Apuntado en la llamada con ${c.corto.replace(/^el |^la /,'')}.`);emit('apunte')}
+  }else if(c){abrir({k:'encima',txt:r.txt,raw,urg:urgente(raw),n:nuevoDesde(r.txt),auto:true});emit('encima')}
+  else proponer(r.txt,{raw});
+ }
+ render();
+}
+function proponer(y,o){
+ o=o||{};
+ const ex=buscarHilo(y,['luego','suelto','espera','perdido']);
+ const n=ex?{titulo:ex.titulo,tipo:ex.tipo,min:ex.min==null&&ex.tipo!=='tarea'?null:(ex.estado==='espera'?ex.min:(buscarCat(ex.titulo)||{}).min??ex.min??15),r:ex.estado==='espera'?'Vuelves a lo que tenías esperando, con el tiempo que le quedaba.':(buscarCat(ex.titulo)||{}).r||'La tenías apuntada.',paso:ex.paso,corto:ex.corto}:nuevoDesde(y);
+ if(!ex){const t=tiempoDe(y);if(t!==undefined)n.min=t}
+ const c=cur();
+ let deja=null;
+ if(o.deja){const d=buscarHilo(o.deja,['ahora','espera']);deja={id:d?d.id:null,txt:o.deja,frase:o.frase||''}}
+ abrir({k:'prop',n,ex:ex?ex.id:null,min:n.min,mia:n.min,raw:o.raw||y,deja,auto:true,otro:false,from:o.from});
+ emit('prop');
+}
+
+/* ---------- overlays ---------- */
+function abrir(ov){S.ov=ov;render()}
+function cerrar(){S.ov=null;render()}
+function snapshot(){const s=Object.assign({},S);return JSON.stringify(Object.assign(s,{ov:null}))}
+function aceptarProp(){
+ const o=S.ov;const c=cur();
+ let h=o.ex?get(o.ex):null;
+ if(o.deja){
+  let d=o.deja.id?get(o.deja.id):null;
+  if(!d&&o.deja.txt){const nn=nuevoDesde(o.deja.txt);d=H(Object.assign(nn,{estado:'ahora',inicio:S.t-10,t0:S.t-10,min:nn.min}));S.ahora=S.ahora||null;
+   // lo que dices manda: no lo tenía, lo añado como hilo que te espera
+   if(c&&c!==d){pausar(c)};S.ahora=d.id;toastLater('No tenía «'+d.corto+'»: lo añado a tu día, con hora aproximada.')}
+  if(d&&o.deja.frase)d.frase=o.deja.frase;
+  if(d&&d.estado==='ahora'&&c&&c!==d){/* hablabas de otra: corrijo en silencio */const snap=snapshot();pausar(c);S.ahora=d.id;toastLater(`Creía que seguías con ${c.corto}: la dejo esperando.`,snap)}
+ }
+ if(!h)h=H(Object.assign({},o.n,{estado:'nuevo',t0:S.t}));
+ const before=cur();const esperaban=S.pila.length;
+ S.ov=null;
+ arrancar(h,o.min);
+ // Ordenar: lo nuevo arranca ya; si quedaba algo abierto sin decir qué hacer con ello
+ const dejaId=o.deja&&o.deja.id;
+ if(before&&(!o.deja?(before.min==null||esperaban>0):(dejaId&&dejaId!==before.id))){
+  const ids=o.deja?[before.id]:[before.id].concat(S.pila.filter(id=>id!==before.id&&id!==h.id).slice().reverse().slice(0,2));
+  abrir({k:'ordenar',id:h.id,items:ids.map(id=>({id,sel:'espera'}))});emit('ordenar');
+ }
+ flushToast();
+}
+let pendingToast=null;
+function toastLater(t,snap){pendingToast={t,snap}}
+function flushToast(){if(pendingToast){toast(pendingToast.t,false,pendingToast.snap);pendingToast=null}}
+
+/* rescate (escalera) */
+function abrirRescate(h){
+ const p=h.pistas||{};
+ abrir({k:'rescate',id:h.id,paso:1,qi:0,resp:[],idea:h.estado==='ahora'});emit('rescate');
+}
+function pistasDe(h){
+ const p=h.pistas||{};
+ const antes=p.antes||(()=>{const prev=S.log.filter(e=>e.t<h.t0&&e.h&&e.h!==h.id).pop();return prev?{lab:'Justo antes',txt:get(prev.h).titulo}:null})();
+ return{
+  frase:p.frase||h.dicho||h.titulo,
+  fraseHora:p.fraseHora||hm(h.t0),
+  fraseNota:p.fraseNota||(h.estado==='luego'?'Es tu hilo de Para luego. Si con esto no te viene, te doy otra pista.':'Si con esto no te viene, te doy otra pista.'),
+  antes,
+  preguntas:p.preguntas||[{q:'¿Era algo que tenías que hacer tú?',k:'Tú'},{q:'¿Era para hoy?',k:'Hoy'}],
+  suposicion:p.suposicion||null,
+  supNota:p.supNota||'',
+  apunte:p.apunte||''
+ };
+}
+/* en blanco */
+function abrirBlanco(){
+ const c=cur();
+ const b=S.blanco||{ultimo:c?c.titulo:(S.hilos.filter(h=>h.estado==='hecho').pop()||{}).titulo||null,manos:['Nada','Una taza'],pista:null,res:null};
+ abrir({k:'blanco',paso:1,b,resp:[]});emit('blanco');
+}
+
+/* ---------- reloj ---------- */
+let last=performance.now();
+function tick(){
+ const now=performance.now();const dt=(now-last)/1000;last=now;
+ if(!S||!clockOn||S.ov||S.noche||(S.banner&&S.banner.hold))return;
+ S.t+=dt*FACTOR/60;
+ revisar();live();
+}
+function revisar(){
+ const h=cur();if(!h)return;
+ if(h.min!=null){
+  const r=rest(h);
+  if(r<=2&&!h.av.dos&&h.min>3){h.av.dos=true;const t=top();banner({title:`Quedan 2 min · ${h.titulo}`,body:t?`Luego vuelves a ${t.titulo.charAt(0).toLowerCase()+t.titulo.slice(1)}.`:'Al acabar, ¿ahora qué?',auto:4500});emit('aviso')}
+  if(r<=0&&!h.av.fin){h.av.fin=true;const t=top();
+   if(t){banner({title:`Toca volver: ${low(t.titulo)}`,body:`Se acabó el tiempo de ${h.corto}. Toca y vuelves.`,act:'vuelta',hold:true});emit('fin')}
+   else{abrir({k:'checkin',m:'fin',id:h.id});emit('checkin')}}
+ }else{
+  if(usado(h)>=h.next){abrir({k:'checkin',m:h.checks>=1?'perdido':'sigues',id:h.id});emit('checkin')}
+ }
+}
+function adelantar(){
+ if(!S)return;
+ const h=cur();
+ if(S.banner&&S.banner.act){bannerTap();return}
+ if(h){
+  if(h.min!=null){const r=rest(h);
+   if(r>2.05&&h.min>3&&!h.av.dos)S.t+=r-2+0.02;else S.t+=Math.max(r,0)+0.02;}
+  else S.t+=Math.max(h.next-usado(h),0)+0.02;
+  revisar();render();
+ }else{S.t+=15;toast('⏩ +15 min');render()}
+}
+
+/* ---------- banner y toast ---------- */
+let banT=null,toT=null;
+function banner(b){S.banner=b;renderBanner();clearTimeout(banT);if(b.auto)banT=setTimeout(()=>{if(S.banner===b){S.banner=null;renderBanner()}},b.auto)}
+function bannerTap(){const b=S.banner;if(!b)return;S.banner=null;renderBanner();
+ if(b.act==='vuelta'){const h=cur();const t=top();if(t){abrir({k:'vuelta',id:t.id,prev:h?{id:h.id,hecho:false,pend:true}:null,sel:'hecho'});emit('vueltaAbierta')}}
+ if(b.act==='cierre'){abrirCierre();}
+ render();}
+function renderBanner(){const b=S&&S.banner;$('#banner').innerHTML=b?`<button class="ban" data-a="banner"><span class="ic">${keySVG(30,RET)}</span><span style="flex:1;min-width:0"><p style="font-size:12.5px;color:rgba(255,255,255,.55);display:flex"><span style="flex:1">BOTTON</span>ahora</p><p style="font-weight:700;font-size:15px;margin-top:2px">${esc(b.title)}</p><p style="font-size:14px;color:rgba(255,255,255,.8);margin-top:1px">${esc(b.body)}</p></span></button>`:'';hints()}
+let lastSnap=null;
+function toast(t,undo,snap){lastSnap=snap||null;$('#toast').innerHTML=`<div class="tst"><span>${esc(t)}</span>${snap?'<button data-a="undo">Deshacer</button>':''}</div>`;clearTimeout(toT);toT=setTimeout(()=>{$('#toast').innerHTML=''},snap?5200:3400)}
+
+/* ---------- pintar ---------- */
+const typeLine=(tipo,extra)=>`<p class="tipo"><span class="dot" style="background:${TIPOS[tipo].c}"></span>${TIPOS[tipo].n}${extra?' · '+extra:''}</p>`;
+function legend(){const c=cur();if(!c)return'Mantén pulsada y habla';return c.tipo==='idea'?'Mantén pulsada y di qué piensas':c.tipo==='conversacion'?'Mantén pulsada y apunta':'Mantén pulsada y di qué dejas'}
+function ahoraCard(){
+ const c=cur();
+ if(!c)return libreCard();
+ const t=top();
+ const done=t?'Ya está, vuelvo':'Ya está';
+ const r=rest(c);
+ const notes=c.tipo!=='tarea'&&c.apuntes.length?`<div>${c.apuntes.slice(0,2).map(a=>`<div class="apunte${a.nuevo?' nuevo':''}"><p class="sm" style="margin:0">${hm(a.t)} · apunte${a.nuevo?' <b style="color:var(--mo2)">· nuevo</b>':''}</p><p class="quote" style="margin:2px 0 0">«${esc(a.txt)}»</p></div>`).join('')}${c.apuntes.length>2?`<p class="sm" style="margin:6px 0 0">+${c.apuntes.length-2} apunte${c.apuntes.length-2>1?'s':''} más</p>`:''}</div>`:'';
+ let foot,fillH,second;
+ if(c.min!=null){
+  const left=Math.ceil(r);
+  fillH=Math.max(0,Math.min(1,r/c.min))*100;
+  if(r>0)foot=`<p class="sm" style="margin:0">quedan</p><p class="big" data-live="rest">${Math.max(1,left)}<small>min</small></p><p style="margin:8px 0 0;font-size:14px;font-weight:600" data-live="ends">Acabas sobre las ${hm(S.t+r)}</p>`;
+  else foot=`<p class="sm" style="margin:0">te has pasado</p><p class="big" style="color:var(--tarea)" data-live="rest">+${Math.max(1,Math.floor(-r))}<small>min</small></p><p style="margin:8px 0 0;font-size:14px;font-weight:600">Sin prisa: cuando acabes, dilo.</p>`;
+  second=`<button class="k sec" data-a="mas5">+5 min</button>`;
+ }else{
+  fillH=100;
+  foot=`<p class="sm" style="margin:0">llevas · sin límite</p><p class="big" data-live="used">${Math.max(1,Math.floor(usado(c)))}<small>min</small></p><p style="margin:8px 0 0;font-size:13.5px;color:var(--dim)">↩ Sin hora de vuelta: te pregunto si sigues</p>`;
+  second=`<button class="k sec" data-a="suelto">Lo suelto</button>`;
+ }
+ return `<div class="card" id="ahoraCard" style="min-height:${notes?380:336}px;display:flex"><div class="fill${c.min==null?' open':''}" data-live="fill" style="height:${c.min==null?7:Math.max(3,fillH*.7)}%"></div>
+ <div style="position:relative;flex:1;display:flex;flex-direction:column">
+ ${typeLine(c.tipo,c.min==null?'sin límite':'')}
+ <p class="ttl">${esc(c.titulo)}</p>${notes}
+ <div style="margin-top:auto;padding-top:14px">${foot}</div>
+ <div class="keys" style="margin-top:16px"><button class="k pri" data-a="hecho">${done}</button>${second}</div></div></div>
+ ${t?`<div class="wait"><p class="sm">Después vuelves a</p><p class="mid" style="margin-top:2px">${esc(t.titulo)}</p><p class="sm" style="margin-top:3px">en pausa desde las ${hm(t.pausaT||t.t0)}${t.min!=null?` · le quedan ${Math.max(1,Math.ceil(rest(t)))} min`:''}</p>${t.frase?`<p class="quote" style="margin-top:6px">«${esc(t.frase)}»</p>`:''}</div>`:`<div class="wait dash"><p class="sm">Nada esperando</p><p class="mid" style="margin-top:2px">Al acabar: ¿ahora qué?</p></div>`}`;
+}
+function libreCard(){
+ const luego=S.hilos.filter(h=>h.estado==='luego'&&h.dia===0);
+ const t=top();
+ const prop=t||luego[0];
+ const ayer=S.hilos.filter(h=>h.dia<0&&h.estado==='suelto');
+ if(S.libreQue||S.manana){
+  const lastDone=S.hilos.filter(h=>h.estado==='hecho'&&h.dia===0).sort((a,b)=>(b.finT||0)-(a.finT||0))[0];
+  return `<div class="card" id="ahoraCard" style="min-height:336px">
+  <p class="ttl" style="font-size:34px;margin:0">${S.manana?'Buenos días':'¿Ahora qué?'}</p>
+  <p class="why" style="margin-top:6px;font-size:15px">${prop?(S.manana?'Ayer lo dejaste preparado. Elige, o pulsa y di otra cosa.':(t?'Te espera algo. Elige, o pulsa y di otra cosa.':'Nada te espera. Elige, o pulsa y di otra cosa.')):'Nada te espera ni tienes nada para luego. Pulsa y di con qué te pones.'}</p>
+  ${prop?`<div style="margin-top:16px;padding:14px;border-radius:20px;background:rgba(0,0,0,.18)"><p class="prop-h">${SPARK} Mi propuesta</p><p class="mid" style="margin-top:6px;font-size:20px">${esc(prop.titulo)}</p><p class="sm" style="margin-top:3px">${t?`Te espera desde las ${hm(t.pausaT||t.t0)}${t.frase?' · «'+esc(t.frase)+'»':''}`:(prop.deAyer?`La dejaste para hoy${prop.pista?' con su pista: '+esc(prop.pista):''}.`:`La tienes para luego desde las ${hm(prop.t0)}.`)}</p>
+  <div class="keys" style="margin-top:14px"><button class="k pri" data-a="${t?'retomar':'empezar'}" data-id="${prop.id}">${t?'Vuelvo':'Empezar'}</button><button class="k sec" data-a="descanso">Descanso 5 min</button></div></div>`:''}
+  ${lastDone&&!S.manana?`<p class="sm" style="margin:14px 0 0">✓ ${esc(lastDone.titulo)}, hecho.</p>`:''}
+  </div>`;
+ }
+ return `<div class="card" id="ahoraCard" style="min-height:300px;display:flex;flex-direction:column">
+  <p class="ttl" style="font-size:34px;margin:0">¿Con qué te pones?</p>
+  <p class="why" style="margin-top:8px;font-size:15.5px">Mantén la tecla y dilo como te salga. Yo me encargo del tiempo.</p>
+  <div style="margin-top:auto">${luego.length?`<div class="oneline" style="background:rgba(0,0,0,.18)"><span style="color:var(--mo2)">◆</span><span>Para luego: <b style="color:var(--tx)">${esc(low(luego[0].titulo))}</b>${luego.length>1?` y ${luego.length-1} más`:''}</span></div>`:''}
+  ${ayer.length?`<div class="oneline" style="background:rgba(0,0,0,.18);margin-top:8px">○ Ayer quedaron <b style="color:var(--tx)">${ayer.length} sin cerrar</b></div>`:''}</div>
+ </div>`;
+}
+function rowH(h,btn){
+ const meta=h.estado==='espera'?`en pausa desde las ${hm(h.pausaT||h.t0)}${h.min!=null?` · le quedan ${Math.max(1,Math.ceil(rest(h)))} min`:''}`:h.estado==='luego'?(h.deAyer?'de ayer · '+(h.pista?esc(h.pista):'para hoy'):`desde las ${hm(h.t0)}`):h.estado==='suelto'?(h.frase?'«'+esc(h.frase)+'»':`suelto a las ${hm(h.finT||h.t0)}`):'';
+ return `<div class="row"><span class="dot" style="background:${TIPOS[h.tipo].c}"></span><div class="b"><p class="tt">${esc(h.titulo)}</p><p class="mt">${TIPOS[h.tipo].n} · ${meta}</p></div>${btn||''}</div>`;
+}
+function grupo(key,icon,lab,items,btnFn){
+ if(!items.length)return'';
+ const open=S.ver[key];const shown=open?items:items.slice(0,3);
+ return `<p class="sec-h"><span>${icon}</span>${lab}<span class="n">${items.length}</span></p>${shown.map(h=>rowH(h,btnFn&&btnFn(h))).join('')}${items.length>3&&!open?`<button class="more" data-a="vermas" data-g="${key}">Ver ${items.length-3} más ⌄</button>`:''}`;
+}
+function miDia(){
+ const luego=S.hilos.filter(h=>h.estado==='luego'&&h.dia===0);
+ const sueltos=S.hilos.filter(h=>h.estado==='suelto'&&h.dia===0);
+ const ayer=S.hilos.filter(h=>h.estado==='suelto'&&h.dia<0);
+ const vuelves=S.pila.slice().reverse().map(get);
+ const hechas=S.hilos.filter(h=>h.estado==='hecho'&&h.dia===0);
+ const manana=S.hilos.filter(h=>h.estado==='manana');
+ const perd=S.hilos.filter(h=>h.estado==='perdido');
+ const nAbiertos=abiertos().length;
+ const badge=luego.length+sueltos.length;
+ let body='';
+ if(S.vista==='pila'){
+  if(nAbiertos>=15&&!S.overDismiss)body+=`<div class="over"><p class="mid" style="margin:0">Hoy tienes mucho abierto: ${nAbiertos} cosas</p><p class="sm" style="margin:4px 0 0;font-size:14px">No pasa nada. En un minuto lo dejamos en lo que cabe hoy.</p><div class="keys" style="margin-top:12px"><button class="k pri" data-a="ordenarconmigo">Ordenar conmigo</button><button class="k sec" data-a="overno">Ahora no</button></div></div>`;
+  body+=grupo('v','↩','VUELVES A',vuelves,h=>`<button class="k sec sm" data-a="retomar" data-id="${h.id}">Ya</button>`);
+  body+=grupo('l','◆','PARA LUEGO',luego,h=>`<button class="k sec sm" data-a="empezar" data-id="${h.id}">Empezar</button>`);
+  body+=grupo('s','○','CABOS SUELTOS',sueltos,h=>`<button class="k sec sm" data-a="retomar" data-id="${h.id}">Retomar</button>`);
+  if(ayer.length)body+=`<div class="oneline" style="margin-top:6px"><span>○</span><span style="flex:1">${ayer.length} de ayer y antes</span><button class="link" style="padding:0" data-a="revisarayer">Revisar ›</button></div>`;
+  if(manana.length)body+=`<div class="oneline" style="margin-top:8px"><span>→</span><span style="flex:1">Para mañana: ${manana.map(h=>esc(h.corto)).join(' · ')}</span></div>`;
+  if(perd.length)body+=`<div class="oneline" style="margin-top:8px"><span>↺</span><span style="flex:1">Hilos perdidos: ${perd.length}</span></div>`;
+  if(hechas.length)body+=`<p class="sec-h"><span>✓</span>HECHO HOY<span class="n">${hechas.length}</span></p><div class="oneline">${hechas.map(h=>esc(cap(h.corto))).join(' · ')}</div>`;
+  if(!body)body=`<div class="wait dash" style="margin-top:16px"><p class="mid">Tu día está en blanco</p><p class="sm" style="margin-top:4px;font-size:14px">Lo que digas irá apareciendo aquí. No tienes que ordenarlo.</p></div>`;
+ }else{
+  const hs=S.hilos.filter(h=>h.dia===0&&h.estado!=='nuevo').sort((a,b)=>a.t0-b.t0);
+  const lab={ahora:'en curso',espera:'te espera',luego:'para luego',suelto:'cabo suelto',hecho:'hecho',perdido:'perdido',manana:'mañana'};
+  body=`<div class="tl" style="margin-top:16px">${hs.map(h=>`<div class="it" style="padding-left:${h.desde?18:0}px"><span class="hr">${hm(h.t0)}</span><span class="rail" style="background:${TIPOS[h.tipo].c};opacity:${['hecho','perdido'].includes(h.estado)?.45:1}"></span><div class="bx"><p style="margin:0;font-weight:600;font-size:15px">${h.desde?'<span style="color:var(--dim)">↳ </span>':''}${esc(h.titulo)}</p><span class="pill${h.estado==='ahora'?' on':''}">${lab[h.estado]||h.estado}</span>${h.frase&&h.estado!=='hecho'?` <span class="sm">«${esc(h.frase)}»</span>`:''}</div></div>`).join('')||'<p class="sm">Aún no hay hilos hoy.</p>'}</div>`;
+ }
+ return `<div class="peek" id="peek"><div class="mdh"><span class="t">Mi día</span>${badge?`<span class="badge">${badge}</span>`:''}<button class="gear" data-a="gear" aria-label="Ajustes">⚙</button></div>
+ <div class="seg"><button class="${S.vista==='pila'?'on':''}" data-a="tog" data-v="pila">Pila</button><button class="${S.vista==='hilos'?'on':''}" data-a="tog" data-v="hilos">Hilos</button></div></div>${body}`;
+}
+function renderPage(){
+ const pg=$('#page');const st=pg.scrollTop;
+ if(!S){pg.innerHTML='';return}
+ pg.innerHTML=`<div class="col"><div><p class="when" data-live="clock">${S.dia} · ${hm(S.t)}</p><h1>Ahora</h1></div>${ahoraCard()}${miDia()}${!cur()&&!S.libreQue&&!S.manana?'':''}</div>`;
+ pg.scrollTop=st;
+ onScroll();
+}
+function renderSticky(){
+ if(!S){$('#sticky').innerHTML='';return}
+ const c=cur();const t=top();
+ $('#sticky').innerHTML=S?`<div class="stk">${c?`<span class="dot" style="background:${TIPOS[c.tipo].c}"></span><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.titulo)}</p><p class="sm" style="margin:1px 0 0" data-live="stk">${c.min!=null?Math.max(0,Math.ceil(rest(c)))+' min':'sin límite'}${t?' · luego, '+esc(t.corto):''}</p></div><button class="k pri sm" data-a="hecho">${t?'Ya está, vuelvo':'Ya está'}</button>`:`<span class="dot" style="background:var(--mo)"></span><div style="flex:1"><p style="margin:0;font-weight:700">Libre</p><p class="sm" style="margin:1px 0 0">${t?'te espera '+esc(t.corto):'nada esperando'}</p></div><button class="k sec sm" data-a="arriba">Ahora ⌃</button>`}</div>`:'';
+}
+function onScroll(){
+ const pg=$('#page');const card=$('#ahoraCard');const peek=$('#peek');
+ if(!S||!card){$('#sticky').classList.remove('on');return}
+ const on=pg.scrollTop>card.offsetTop+card.offsetHeight-60;
+ $('#sticky').classList.toggle('on',on);
+ if(peek&&pg.scrollTop>peek.offsetTop-260&&!S._scrolled){S._scrolled=true;emit('scroll');renderCoach();hints()}
+}
+function renderKey(){
+ const show=S&&!S.ov&&!S.noche;
+ $('#keyzone').innerHTML=show?`<button class="key" id="key" aria-label="${legend()}">${keySVG(86)}</button><p class="legend">${legend()}</p>`:'';
+ $('#fade').style.display=show?'':'none';
+}
+function live(){
+ if(!S)return;
+ const c=cur();
+ document.querySelectorAll('[data-live=clock]').forEach(e=>e.textContent=`${S.dia} · ${hm(S.t)}`);
+ $('#sclock').textContent=hm(S.t);
+ if(!c)return;
+ const r=rest(c);
+ if(c.min!=null){
+  if(r<=0&&!document.querySelector('.big[style*="tarea"]')){renderPage();renderSticky();return}
+  const e=document.querySelector('[data-live=rest]');if(e&&r>0)e.innerHTML=`${Math.max(1,Math.ceil(r))}<small>min</small>`;
+  const f=document.querySelector('[data-live=fill]');if(f)f.style.height=Math.max(3,Math.max(0,Math.min(1,r/c.min))*70)+'%';
+  const en=document.querySelector('[data-live=ends]');if(en&&r>0)en.textContent=`Acabas sobre las ${hm(S.t+r)}`;
+ }else{const u=document.querySelector('[data-live=used]');if(u)u.innerHTML=`${Math.max(1,Math.floor(usado(c)))}<small>min</small>`}
+ const s=document.querySelector('[data-live=stk]');const t=top();if(s)s.textContent=`${c.min!=null?Math.max(0,Math.ceil(r))+' min':'sin límite'}${t?' · luego, '+t.corto:''}`;
+}
+
+/* --- overlays --- */
+function autoBar(o){return o.auto?`<span class="auto"><i style="animation-duration:6s"></i></span>`:''}
+function renderOv(){
+ const el=$('#ov');
+ if(!S){el.innerHTML=inicioHTML();return}
+ if(S.noche){el.innerHTML=`<div class="night"><p class="g" style="font-size:44px;margin:0">☾</p><p class="g" style="font-size:24px;font-weight:800;margin:0">Buenas noches</p><p class="sm" style="font-size:15px">Pasa la noche…</p></div>`;return}
+ const o=S.ov;if(!o){el.innerHTML='';return}
+ const f={intro:ovIntro,escucha:ovEscucha,prop:ovProp,vuelta:ovVuelta,ordenar:ovOrdenar,encima:ovEncima,aparte:ovAparte,checkin:ovCheckin,rescate:ovRescate,blanco:ovBlanco,revision:ovRevision,resumen:ovResumen}[o.k];
+ el.innerHTML=f?f(o):'';
+ armAuto(o);
+}
+let autoT=null;
+function armAuto(o){clearTimeout(autoT);if(o&&o.auto){const k=o.k;autoT=setTimeout(()=>{if(S&&S.ov===o&&o.auto){if(k==='prop')aceptarProp();else if(k==='encima'){o.urg?encimaYa():encimaApunta()}else if(k==='aparte')aparteApunta();render()}},6000)}}
+function ovIntro(o){
+ return `<div class="full"><div class="in" style="justify-content:center"><p class="lab" style="color:var(--mo2)">HISTORIA ${STORY.n} DE ${STORIES.length}</p><p class="prop-t" style="font-size:38px">${esc(STORY.titulo)}</p><p class="why" style="font-size:17px">${esc(STORY.ctx)}</p>
+ <div class="box"><p class="lab" style="margin-bottom:8px">CÓMO SE JUEGA</p><p style="margin:0;font-size:15px;line-height:1.5;color:var(--dim)">Arriba te digo qué hacer en cada paso. La tecla de abajo se mantiene pulsada: aparecen frases para decir, o escribes la tuya. El reloj corre deprisa${'' }; con ⏩ lo adelantas.</p></div>
+ <div class="keys" style="margin-top:8px"><button class="k pri" data-a="go">Empezar</button></div><button class="link" data-a="menu">‹ Otras historias</button></div></div>`;
+}
+function ovEscucha(o){
+ const c=cur();
+ const ctx=c?`Con: ${esc(c.titulo)} · ${hm(S.t)}`:`Libre · ${S.diaCorto}, ${hm(S.t)}`;
+ const words=(o.txt||'').split(/\s+/).filter(Boolean);
+ return `<div class="full"><div class="in" style="padding-bottom:170px">
+ <div style="display:flex;align-items:center;gap:8px"><span style="color:var(--tarea);font-weight:700">●</span><span style="font-weight:700">Escuchando…</span><button class="link" style="margin-left:auto;padding:4px" data-a="cancelar">Cancelar</button></div>
+ <p class="sm" style="margin:-6px 0 0">${ctx}</p>
+ <div class="tr">${words.length?words.map((w,i)=>`<span style="animation-delay:${o.typing?0:0}s">${esc(w)}</span>`).join(''):`<span class="ph">${dict?'Habla o elige una frase…':'Elige una frase o escribe la tuya…'}</span>`}</div>
+ ${o.busy?'':`<p class="lab">PRUEBA A DECIR</p><div class="chips">${o.chips.map((ch,i)=>`<button class="say${i<o.star?' star':''}" data-a="chip" data-i="${i}"><b>“</b><span>${esc(ch)}</span></button>`).join('')}</div>
+ <div class="inp"><input id="inp" placeholder="⌨ Escribe lo que dirías…" autocomplete="off" enterkeyhint="send"><button class="k pri sm" data-a="enviar">Decir</button></div>
+ ${dict?`<button class="k sec" data-a="dictar">${o.dict?'■ Parar de dictar':'🎙 Dictar de verdad'}</button>`:''}`}
+ </div>
+ <div style="position:absolute;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none"><div class="wv">${Array.from({length:9},(_,i)=>`<i style="animation-delay:${(i%5)*.12}s"></i>`).join('')}</div><div class="key down">${keySVG(86)}</div></div></div>`;
+}
+function ovProp(o){
+ const c=cur();const n=o.n;
+ const deja=o.deja&&o.deja.id?get(o.deja.id):null;
+ const espera=deja||c;
+ const tk=[5,10,15,30];
+ const tiempoTxt=o.min==null?`<em>sin límite</em> para ${esc(low(n.titulo))}.`:`Te doy <em>${minTxt(o.min)}</em> para ${esc(low(n.titulo))}.`;
+ return `<div class="full"><div class="in">
+ <div class="said"><span class="q">“</span><div style="min-width:0"><p style="margin:0;font-size:14px;font-weight:600">Has dicho</p><p class="sm" style="margin:1px 0 0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">«${esc(o.raw)}»</p></div></div>
+ <div><p class="prop-h">${SPARK} Mi propuesta</p><p class="prop-t">${tiempoTxt}</p><p class="why">${esc(o.min===o.mia?n.r:'Hecho, como dices. Si se alarga, te pregunto.')}</p>
+ <button class="chip" style="margin-top:12px" data-a="tipo"><span class="dot" style="background:${TIPOS[n.tipo].c}"></span>${TIPOS[n.tipo].n} · <span style="color:var(--mo2)">cambiar</span></button></div>
+ ${espera?`<div class="wait"><p class="sm">↩ Al acabar vuelves a</p><p class="mid" style="margin-top:2px">${esc(espera.titulo)}</p>${o.deja&&o.deja.frase?`<p class="quote" style="margin-top:4px">«${esc(o.deja.frase)}»</p>`:`<p class="sm" style="margin-top:3px">te espera donde lo dejas</p>`}</div>`:''}
+ <div><p class="lab" style="margin-bottom:10px">¿MEJOR OTRO TIEMPO?</p><div class="tgrid">${tk.map(m=>`<button class="tk${o.min===m?' on':''}" data-a="t" data-v="${m}">${m}<small>${o.mia===m?'mi idea':'min'}</small></button>`).join('')}<button class="tk${o.min!=null&&!tk.includes(o.min)?' on':''}" data-a="otro">…<small>${o.min!=null&&!tk.includes(o.min)?o.min+' min':'otro'}</small></button></div>
+ ${o.otro?`<div class="inp" style="margin-top:10px"><input id="otroInp" type="number" inputmode="numeric" min="1" max="600" placeholder="Minutos"><button class="k pri sm" data-a="otrook">Vale</button></div>`:''}
+ <button class="link" style="display:block;margin:6px auto 0${o.min==null?';color:var(--tx)':''}" data-a="sint">${o.min==null?'✓ Sin tiempo: te pregunto cómo vas':'Sin tiempo: ya te preguntaré cómo vas'}</button></div>
+ <div style="margin-top:auto"><div class="keys"><button class="k pri" data-a="ok" style="height:58px;font-size:17px">Vale, empiezo${autoBar(o)}</button></div>
+ <p class="sm" style="text-align:center;margin:12px 0 0">${o.auto?'Si no tocas nada, arranca sola en 6 s':'Cuando quieras'}</p><button class="link" style="display:block;margin:0 auto" data-a="cancelar">Cancelar</button></div>
+ </div></div>`;
+}
+function ovVuelta(o){
+ const h=get(o.id);const p=o.prev&&get(o.prev.id);
+ const r=rest(h);
+ return `<div class="full"><div class="in">
+ <div><p class="when">${S.dia} · ${hm(S.t)}</p><h1>Vuelta</h1></div>
+ ${p?(o.prev.hecho?`<div class="said"><span class="q" style="background:var(--idea)">✓</span><p style="margin:0;font-weight:600">${esc(cap(p.corto))}, hecho · ${Math.max(1,Math.round(p.usado))} min</p></div>`:
+ `<div class="box"><p class="mid" style="margin:0">¿Y ${esc(p.corto)}?</p><p class="sm" style="margin:3px 0 0;font-size:14px">He marcado lo que creo. Cambia lo que no sea.</p><div class="choice">${[['hecho','Hecho'],['espera','Me espera'],['suelto','Lo suelto']].map(([v,l])=>`<button class="${o.sel===v?'on':''}" data-a="prevsel" data-v="${v}">${o.sel===v?'✓ ':''}${l}</button>`).join('')}</div></div>`):''}
+ <div class="card" style="padding:20px"><p class="lab" style="color:var(--mo2)">VUELVES A</p>${typeLine(h.tipo)}<p class="ttl" style="font-size:28px">${esc(h.titulo)}</p>
+ <p class="sm" style="margin:12px 0 0">Donde lo dejaste · ${h.min!=null?`te quedan ${Math.max(1,Math.ceil(r))} min`:`llevabas ${Math.max(1,Math.round(h.usado))} min`}</p>
+ <p class="quote" style="margin:4px 0 0;font-size:17px">${h.frase?'«'+esc(h.frase)+'»':'No me dijiste dónde lo dejabas. No pasa nada.'}</p>
+ <div class="apunte" style="margin-top:14px"><p class="sm" style="margin:0">Primer paso, pequeño</p><p style="margin:3px 0 0;font-weight:600">${esc(h.paso||(h.tipo==='idea'?'Relee tu último apunte.':h.tipo==='conversacion'?'Mira lo último que hablasteis.':'Empieza por lo que tengas más a mano.'))}</p></div></div>
+ <div style="margin-top:auto"><div class="keys"><button class="k pri" data-a="vuelvo" style="height:58px;font-size:17px">Vuelvo</button></div><button class="link" style="display:block;margin:8px auto 0" data-a="ahorano">Ahora no</button></div>
+ </div></div>`;
+}
+function ovOrdenar(o){
+ const h=get(o.id);
+ return `<div class="full"><div class="in">
+ <div><p class="when">${S.dia} · ${hm(S.t)}</p><h1>Ordenar</h1></div>
+ <div class="said" style="background:rgba(242,182,50,.14)"><span class="q" style="background:var(--mo)">▸</span><div><p class="lab" style="color:var(--mo2)">YA VA</p><p style="margin:2px 0 0;font-weight:700;font-size:16px">${esc(h.titulo)}</p><p class="sm" style="margin:1px 0 0">${h.min!=null?minTxt(h.min):'sin límite'} · ya está corriendo</p></div></div>
+ <div><p class="mid" style="margin:0;font-size:20px">¿Cómo dejo lo que tenías abierto?</p><p class="sm" style="margin:4px 0 0;font-size:14px">He marcado lo que creo. Cambia lo que no sea.</p></div>
+ ${o.items.map((it,i)=>{const x=get(it.id);return `<div class="box"><p style="margin:0;font-weight:700;font-size:16px;display:flex;gap:8px;align-items:center"><span class="dot" style="background:${TIPOS[x.tipo].c}"></span>${esc(x.titulo)}</p><p class="sm" style="margin:3px 0 0">${x.min==null?`sin límite · llevabas ${Math.max(1,Math.round(x.usado))} min`:`en pausa desde las ${hm(x.pausaT||x.t0)} · le quedaban ${Math.max(1,Math.ceil(rest(x)))} min`}</p><div class="choice">${[['hecho','Hecho'],['espera','Me espera'],['suelto','Lo suelto']].map(([v,l])=>`<button class="${it.sel===v?'on':''}" data-a="ordsel" data-i="${i}" data-v="${v}">${it.sel===v?'✓ ':''}${l}</button>`).join('')}</div></div>`}).join('')}
+ <p class="sm" style="text-align:center">Si no contestas, lo dejo todo esperando.</p>
+ <div style="margin-top:auto"><div class="keys"><button class="k pri" data-a="ordok" style="height:58px;font-size:17px">Listo</button></div><button class="link" style="display:block;margin:8px auto 0" data-a="ordno">Ahora no</button></div>
+ </div></div>`;
+}
+function sheet(inner){return `<div class="dim" data-a="nada"></div><div class="sheet">${inner}</div>`}
+function ovEncima(o){
+ const c=cur();const n=o.n;
+ return sheet(`<p class="lab" style="color:var(--mo2)">ALGO MÁS</p><p class="prop-t" style="font-size:30px;margin-top:6px">${o.urg?'¿Te pones ya?':'¿Te lo apunto y sigues?'}</p>
+ <p class="sm" style="margin:6px 0 0">${esc(c.titulo)}${c.min!=null?` · quedan ${Math.max(1,Math.ceil(rest(c)))} min`:''}</p>
+ <div class="said" style="margin-top:14px"><span class="q">“</span><div><p style="margin:0;font-size:14px;font-weight:600">Has dicho</p><p class="sm" style="margin:1px 0 0">«${esc(n.titulo)}»</p></div></div>
+ <button class="chip" style="margin-top:12px"><span class="dot" style="background:${TIPOS[n.tipo].c}"></span>${TIPOS[n.tipo].n}</button>
+ <p class="why" style="font-size:15px">${o.urg?`Suena a que corre prisa. Te pones ya y ${esc(c.corto)} te espera.`:`No suena urgente. Te lo apunto para luego y sigues con ${esc(c.corto)}.`}</p>
+ <div class="vcol" style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
+ <button class="k ${o.urg?'sec':'pri'}" data-a="encapunta" style="height:54px">Apúntalo y sigo${o.urg?'':' · mi idea'}${o.urg?'':autoBar(o)}</button>
+ <button class="k ${o.urg?'pri':'sec'}" data-a="encya" style="height:54px">Me pongo ya${o.urg?' · mi idea':''}${o.urg?autoBar(o):''}</button></div>
+ <p class="sm" style="text-align:center;margin:14px 0 0">${o.auto?(o.urg?'Si no tocas nada, te pones en 6 s.':'Si no tocas nada, lo apunto en 6 s.'):''}</p>`);
+}
+function ovAparte(o){
+ const c=cur();
+ return sheet(`<p class="lab" style="color:var(--mo2)">ESTO SUENA A OTRA COSA</p><p class="prop-t" style="font-size:30px;margin-top:6px">¿Lo apunto aparte?</p>
+ <p class="sm" style="margin:6px 0 0">${esc(c.titulo)} · ${TIPOS[c.tipo].n.toLowerCase()}</p>
+ <div class="said" style="margin-top:14px"><span class="q">“</span><div><p style="margin:0;font-size:14px;font-weight:600">Has dicho</p><p class="sm" style="margin:1px 0 0">«${esc(o.txt)}»</p></div></div>
+ <p class="why" style="font-size:15px">No parece de ${esc(c.corto)}. Te lo apunto para luego y sigues con tu ${c.tipo==='idea'?'idea':'conversación'}.</p>
+ <div class="vcol" style="display:flex;flex-direction:column;gap:14px;margin-top:16px"><button class="k pri" data-a="apaparte" style="height:54px">Apúntalo para luego · mi idea${autoBar(o)}</button><button class="k sec" data-a="apesta" style="height:54px">Es de ${c.tipo==='idea'?'esta idea':'esta llamada'}</button></div>
+ <p class="sm" style="text-align:center;margin:14px 0 0">Si no tocas nada, lo apunto para luego en 6 s y sigues.</p>`);
+}
+function ovCheckin(o){
+ const h=get(o.id);
+ if(o.m==='perdido')return sheet(`<p class="lab" style="color:var(--mo2)">BOTTON · ${hm(S.t)}</p><p class="prop-t" style="font-size:30px;margin-top:6px">¿Has perdido el hilo con ${esc(h.corto)}?</p><p class="why" style="font-size:15px">Llevas ${Math.round(usado(h))} min. Te ayudo a retomarlo, o lo soltamos.</p>
+ <div class="vcol" style="display:flex;flex-direction:column;gap:12px;margin-top:16px"><button class="k pri" data-a="ckayuda">Ayúdame a retomarlo</button><div class="keys"><button class="k sec" data-a="ckya">Ya está</button><button class="k sec" data-a="cksuelto">Lo suelto</button></div></div>
+ <p class="sm" style="margin:14px 0 0">Si tampoco respondes a esto, queda como cabo suelto en Mi día. Nada se pierde.</p>`);
+ const fin=o.m==='fin';
+ return sheet(`<p class="lab" style="color:var(--mo2)">BOTTON · ${hm(S.t)}</p><p class="prop-t" style="font-size:30px;margin-top:6px">¿Sigues con ${esc(h.corto)}?</p><p class="why" style="font-size:15px">${fin?`Eran ${h.min} min. Sin prisa: dime cómo va.`:`Llevas ${Math.round(usado(h))} min. Sin prisa: dime cómo va.`}</p>
+ <div class="keys" style="margin-top:16px"><button class="k pri" data-a="cksigo">Sigo</button><button class="k sec" data-a="ckya">Ya está</button><button class="k sec" data-a="cktarde">Más tarde</button></div>
+ <p class="sm" style="margin:14px 0 0">Si no respondes, no pasa nada: te vuelvo a preguntar más tarde, cada vez más espaciado.</p>`);
+}
+function ovRescate(o){
+ const h=get(o.id);const P=pistasDe(h);
+ const conv=h.tipo==='conversacion';
+ const st=[];
+ const k=(n,cls,lab,inner)=>`<div class="step ${cls}"><span class="num">${n}</span><div class="bx"><p class="lab" style="margin-bottom:4px">${lab}</p>${inner}</div></div>`;
+ const ideaMode=h.tipo==='idea'&&h.apuntes.length;
+ const s1=ideaMode?`<div>${h.apuntes.slice(0,2).map(a=>`<p class="quote" style="margin:0 0 4px">«${esc(a.txt)}» <span class="sm">· ${hm(a.t)}</span></p>`).join('')}</div>`:`<p class="quote" style="font-size:17px">«${esc(P.frase)}»</p>`;
+ if(o.paso===1)st.push(k(1,'now',ideaMode?'TUS APUNTES, EL ÚLTIMO ARRIBA':`LO QUE DIJISTE A LAS ${P.fraseHora}`,s1+`<p class="sm" style="margin-top:8px;font-size:13.5px">${esc(ideaMode?'Empiezo por lo que ya escribiste.':P.fraseNota)}</p>`));
+ else st.push(k(1,'past',ideaMode?'TUS APUNTES':'LO QUE DIJISTE',ideaMode?`<p class="sm">${h.apuntes.slice(0,2).map(a=>esc(a.txt)).join(' · ')}</p>`:`<p class="quote">«${esc(P.frase)}»</p>`));
+ if(o.paso>=2){const a=P.antes;const inner=a?`<p class="sm" style="font-size:14px">${esc(a.lab)}</p><p class="quote" style="font-size:16px;margin-top:2px">«${esc(a.txt)}»</p>${a.nota?`<p class="sm" style="margin-top:6px">${esc(a.nota)}</p>`:''}`:'<p class="sm">No tengo mucho de entonces: fue lo primero del día.</p>';
+  st.push(k(2,o.paso===2?'now':'past','QUÉ PASABA ENTONCES',o.paso===2?inner+'<p class="sm" style="margin-top:8px;font-size:12.5px">Solo uso lo que pasó en Botton. No miro nada más de tu iPhone.</p>':`<p class="sm">${a?'Antes: «'+esc(a.txt)+'»':'—'}</p>`))}
+ if(o.paso>=3){
+  const qs=P.preguntas;
+  if(o.paso===3){const q=qs[o.qi];st.push(k(3,'now',`DOS PREGUNTAS · ${o.qi+1} DE 2`,`${o.resp.length?`<p class="sm">${o.resp.map((r,i)=>esc(qs[i].k)+': '+(r?'sí':'no')).join(' · ')}</p>`:''}<p class="mid" style="font-size:20px;margin-top:4px">${esc(q.q)}</p><div class="keys" style="margin-top:12px"><button class="k pri" data-a="rsi">Sí</button><button class="k sec" data-a="rno">No</button></div><p class="sm" style="margin-top:8px;font-size:12.5px">Toca Sí o No, o contesta hablando o escribiendo.</p>`))}
+  else st.push(k(3,'past','DOS PREGUNTAS',`<p class="sm">${o.resp.map((r,i)=>esc(qs[i].k)+': '+(r?'sí':'no')).join(' · ')}</p>`));
+ }
+ if(o.paso===4){
+  const ok=P.suposicion&&o.resp.every(Boolean);
+  if(o.noera){st.push(k(4,'now','MI SUPOSICIÓN',`<p class="mid">No era eso</p><p class="why" style="font-size:15px">${conv?'Llámala igual: a veces sale hablando.':'Ponte igual: a veces sale haciendo.'} Te dejo las pistas. Si no, lo guardo para luego o lo dejamos ir, sin culpa.</p>`))}
+  else if(ok)st.push(k(4,'now','MI SUPOSICIÓN',`<div class="sug"><p class="mid" style="font-size:19px;line-height:1.3">${esc(P.suposicion)}</p>${P.supNota?`<p class="sm" style="margin-top:6px">${esc(P.supNota)}</p>`:''}</div><p class="sm" style="margin-top:8px">${conv?'Lo apunto en la llamada para que lo tengas delante.':'Lo apunto para que lo tengas delante.'}</p>`));
+  else {o.noera=true;st.push(k(4,'now','MI SUPOSICIÓN',`<p class="mid">Con esto no me da para adivinarlo</p><p class="why" style="font-size:15px">No pasa nada: suele volver solo. ${conv?'Llámala igual, a veces sale hablando.':'Te dejo las pistas guardadas.'}</p>`))}
+ }
+ let btns='';
+ if(o.paso<=2)btns=`<div class="keys"><button class="k pri" data-a="rya">¡Ya me acuerdo!</button><button class="k sec" data-a="rpista">Otra pista</button></div>${conv&&o.paso===1&&!o.idea?`<button class="link" style="display:block;margin:6px auto 0" data-a="rigual">Llámala igual</button>`:''}`;
+ else if(o.paso===3)btns=`<div class="keys"><button class="k sec" data-a="rya">¡Ya me acuerdo!</button></div>`;
+ else if(o.noera)btns=`<div class="keys"><button class="k pri" data-a="rigual">${conv?'Llamar igual':'Seguir igual'}</button></div><div class="keys" style="margin-top:12px"><button class="k sec" data-a="rluego">Para luego</button><button class="k sec" data-a="rir">Déjalo ir</button></div>`;
+ else btns=`<div class="keys"><button class="k pri" data-a="reso">¡Eso era!</button><button class="k sec" data-a="rnoera">No era eso</button></div>`;
+ return `<div class="full"><div class="in">
+ <div style="display:flex;align-items:center"><div><p class="lab" style="color:var(--mo2)">${o.idea&&h.tipo==='idea'?'RETOMAR LA IDEA':'RETOMAR EL HILO'}</p><p class="prop-t" style="font-size:30px;margin-top:4px">${esc(h.titulo)}</p></div><button class="link" style="margin-left:auto;align-self:flex-start" data-a="rcerrar">✕</button></div>
+ <p class="sm" style="margin:-8px 0 0;font-size:14px">${TIPOS[h.tipo].n} · ${h.estado==='luego'?'en Para luego desde las '+hm(h.t0):h.estado==='ahora'?(h.min==null?'sin límite':'en curso'):h.estado==='suelto'?'cabo suelto':'perdido'} · Vamos poco a poco.</p>
+ ${st.join('')}
+ <div style="margin-top:auto;padding-top:8px">${btns}</div></div></div>`;
+}
+function ovBlanco(o){
+ const b=o.b;const st=[];
+ const k=(n,cls,lab,inner)=>`<div class="step ${cls}"><span class="num">${n}</span><div class="bx"><p class="lab" style="margin-bottom:4px">${lab}</p>${inner}</div></div>`;
+ if(b.ultimo){
+  if(o.paso===1)st.push(k(1,'now','LO ÚLTIMO QUE DIJISTE',`<p class="mid" style="font-size:20px">«${esc(b.ultimo)}». ¿Era eso?</p><p class="sm" style="margin-top:6px">Empiezo por lo que ya sé de tu día.</p>`));
+  else st.push(k(1,'past','LO ÚLTIMO QUE DIJISTE',`<p class="sm">«${esc(b.ultimo)}» · no, otra cosa</p>`));
+ }
+ if(o.paso>=2){
+  if(o.paso===2)st.push(k(2,'now','MIRA TUS MANOS',`<p class="mid" style="font-size:20px">¿Qué tienes en las manos?</p><p class="sm" style="margin-top:6px">Contesta como te salga.</p><div class="chips" style="margin-top:10px">${b.manos.map((m,i)=>`<button class="say${i===0?' star':''}" data-a="bans" data-i="${i}"><b>“</b><span>${esc(m)}</span></button>`).join('')}</div><div class="inp" style="margin-top:8px"><input id="binp" placeholder="⌨ Escribe…"><button class="k pri sm" data-a="bansw">Decir</button></div>`));
+  else st.push(k(2,'past','¿QUÉ TIENES EN LAS MANOS?',`<p class="sm">«${esc(o.resp[0])}»</p>`));
+ }
+ if(o.paso===3){
+  st.push(k(3,'now','JUSTO ANTES',`<p class="mid" style="font-size:20px">¿Qué mirabas antes de levantarte?</p>${b.pista?`<div class="sug" style="margin-top:12px"><p class="lab" style="color:var(--mo2)">PISTA DE TU DÍA</p><p class="mid" style="font-size:18px;margin-top:4px">A las ${esc(b.pista.hora)} dijiste «${esc(b.pista.txt)}»</p></div>`:'<p class="sm" style="margin-top:6px">No tengo nada más de tu día que me ayude.</p>'}`));
+ }
+ if(o.paso===4){
+  st.push(k(4,'now','SI NO SALE',`<p class="mid" style="font-size:19px">No pasa nada, suele volver solo.</p><p class="why" style="font-size:15px">Lo guardo en cabos sueltos con estas pistas. ${cur()?'Sigues con '+esc(cur().corto)+'.':''}</p>`));
+ }
+ let btns='';
+ if(o.paso===1)btns=`<div class="keys"><button class="k pri" data-a="beso1">Eso era</button><button class="k sec" data-a="bno">No, otra cosa</button></div><button class="link" style="display:block;margin:6px auto 0" data-a="bdejo">Lo dejo, ya volverá</button>`;
+ else if(o.paso===3)btns=b.pista?`<div class="keys"><button class="k pri" data-a="beso3">¡Eso era!</button><button class="k sec" data-a="botra">Tampoco</button></div>`:`<div class="keys"><button class="k sec" data-a="botra">No me sale</button></div>`;
+ else if(o.paso===4)btns=`<div class="keys"><button class="k pri" data-a="bvale">Vale</button><button class="k sec" data-a="bsuelto">Lo suelto</button></div>`;
+ return `<div class="full"><div class="in"><div style="display:flex"><div><p class="lab" style="color:var(--mo2)">EN BLANCO</p><p class="prop-t" style="font-size:30px;margin-top:4px">¿A qué venías?</p></div><button class="link" style="margin-left:auto;align-self:flex-start" data-a="bdejo">✕</button></div><p class="sm" style="margin:-8px 0 0;font-size:14px">Una pregunta cada vez.</p>${st.join('')}<div style="margin-top:auto;padding-top:8px">${btns}</div></div></div>`;
+}
+function ovRevision(o){
+ return `<div class="full"><div class="in">
+ <div style="display:flex;align-items:center"><button class="link" style="padding:0" data-a="revno">${o.cancel||'Ahora no'}</button></div>
+ <div><p class="lab" style="color:var(--mo2)">${esc(o.sup)}</p><p class="prop-t" style="font-size:32px;margin-top:4px">${esc(o.titulo)}</p><p class="why" style="font-size:15px">${esc(o.sub)}</p><p class="sm" style="margin-top:6px;font-size:14px">He marcado lo que creo. Cambia lo que no sea.</p></div>
+ ${o.grupos.map((g,gi)=>`<p class="sec-h" style="margin:6px 2px 0">${esc(g.n)}<span class="n">${g.items.length}</span></p>${g.items.map((it,i)=>{const x=get(it.id);return `<div class="box" style="padding:14px"><p style="margin:0;font-weight:700;font-size:15.5px;display:flex;gap:8px;align-items:center"><span class="dot" style="background:${TIPOS[x.tipo].c}"></span>${esc(x.titulo)}</p><p class="sm" style="margin:3px 0 0">${esc(it.nota||TIPOS[x.tipo].n)}</p><div class="choice">${o.opts.map(([v,l])=>`<button class="${it.sel===v?'on':''}" data-a="revsel" data-g="${gi}" data-i="${i}" data-v="${v}">${it.sel===v?'✓ ':''}${l}</button>`).join('')}</div></div>`}).join('')}`).join('')}
+ <div style="margin-top:auto;padding-top:6px"><div class="keys"><button class="k pri" data-a="revok" style="height:58px;font-size:17px">${esc(o.boton)}</button></div><p class="sm" style="text-align:center;margin:10px 0 0">${esc(o.pie||'')}</p></div>
+ </div></div>`;
+}
+function ovResumen(o){
+ return `<div class="full"><div class="in" style="justify-content:center"><p class="g" style="font-size:40px;margin:0">☾</p><p class="lab" style="color:var(--mo2)">ANTES DE DORMIR</p><p class="prop-t" style="font-size:34px">Listo. Mañana empiezas con ${o.manana.length} ${o.manana.length===1?'cosa':'cosas'}.</p>
+ ${o.manana.map(id=>{const x=get(id);return `<div class="row" style="margin:0"><span class="dot" style="background:${TIPOS[x.tipo].c}"></span><div class="b"><p class="tt">${esc(x.titulo)}</p></div><span class="sm" style="color:var(--idea)">✓ ${x.pista?'con su pista':x.frase?'con tu frase':'para mañana'}</span></div>`}).join('')}
+ <p class="why" style="font-size:15px">${esc(o.texto)}</p>
+ <div class="keys" style="margin-top:10px"><button class="k pri" data-a="buenas" style="height:58px;font-size:17px">Buenas noches</button></div><p class="sm" style="text-align:center">Cierro la app y la Actividad en vivo se va.</p></div></div>`;
+}
+function inicioHTML(){
+ return `<div class="full"><div class="in" style="gap:12px">
+ <div style="display:flex;align-items:center;gap:12px">${keySVG(52,RET)}<div><p class="g" style="margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em">Botton</p><p class="sm" style="margin:0;font-size:14px">Demo tocable</p></div></div>
+ <p class="why" style="margin:4px 0 6px;font-size:15.5px">Elige una historia. Todo responde de verdad: la tecla, el tiempo que pasa, la vuelta y Mi día.</p>
+ ${STORIES.map(s=>`<button class="story" data-a="story" data-id="${s.id}"><span class="nn">${s.n}</span><span style="flex:1;min-width:0"><span class="mid" style="display:block;font-size:17px">${esc(s.titulo)}</span><span class="sm" style="display:block;font-size:13.5px;margin-top:3px;line-height:1.35">${esc(s.linea)}</span></span></button>`).join('')}
+ <p class="sm" style="text-align:center;margin-top:8px;line-height:1.45">Es una demo: la IA está simulada y entiende frases sencillas. ${dict?'Puedes dictar de verdad o escribir.':'No escucha: tocas frases o las escribes.'}</p>
+ </div></div>`;
+}
+
+/* --- coach --- */
+function pasoActual(){return STORY&&S&&!S.fin?STORY.pasos[S.paso]:null}
+function renderCoach(){
+ const side=$('#side'),co=$('#coach');
+ if(!S||!STORY){side.innerHTML=`<p class="lab" style="color:var(--mo2)">BOTTON · DEMO TOCABLE</p><h2>Ocho historias, un solo motor</h2><p class="ctx">Cada historia sigue un caso de los flujos. El motor es el mismo: lo que dices cambia tu día de verdad, el tiempo corre deprisa y puedes salirte del guion cuando quieras.</p><p class="ctx" style="font-size:13px">La IA está simulada con reglas: entiende «me pongo con…», «dejo X y me pongo con Y», «ya está», «apúntame…», «¿a qué venía yo aquí?», «iba a llamar a… y no me acuerdo»…</p>`;co.innerHTML='';return}
+ const p=pasoActual();
+ const list=STORY.pasos.map((x,i)=>`<li class="${i<S.paso||S.fin?'ok':i===S.paso?'now':''}"><span class="n">${i<S.paso||S.fin?'✓':i+1}</span><span>${x.txt}</span></li>`).join('');
+ const fin=S.fin?`<div class="done"><p class="mid" style="margin:0">✓ Historia completa</p><p class="sm" style="margin:4px 0 0;font-size:14px;line-height:1.4">${esc(STORY.fin||'Sigue tocando si quieres: el motor sigue vivo.')}</p></div>`:'';
+ const tools=`<button class="cbtn" data-a="ff" title="Adelantar el reloj">⏩ Adelantar</button><button class="cbtn" data-a="reset">↺ Repetir</button><button class="cbtn" data-a="menu">☰ Historias</button>${S.fin?`<button class="cbtn" data-a="nextstory" style="background:var(--mo);color:var(--bg)">Siguiente ›</button>`:''}`;
+ side.innerHTML=`<p class="lab" style="color:var(--mo2)">HISTORIA ${STORY.n} DE ${STORIES.length}</p><h2>${esc(STORY.titulo)}</h2><p class="ctx">${esc(STORY.ctx)}</p><ol>${list}</ol>${fin}<div class="tools">${tools}</div>`;
+ const exp=S.coachOpen;
+ co.innerHTML=S.ov&&S.ov.k==='intro'?'':`<div class="cp"><button class="tx" data-a="coach" style="text-align:left">${S.fin?'<b>✓ Historia completa</b> · toca para seguir':p?`<b>${S.paso+1}/${STORY.pasos.length}</b> · ${p.txt}`:''}</button><button class="cbtn" data-a="ff">⏩</button><button class="cbtn" data-a="coach">${exp?'⌃':'☰'}</button></div>${exp?`<div class="cexp side"><ol>${list}</ol>${fin}<div class="tools" style="margin-top:12px">${tools}</div></div>`:''}`;
+}
+function emit(ev){
+ if(!S||!STORY||S.fin)return;
+ const p=STORY.pasos[S.paso];if(!p)return;
+ const w=[].concat(p.when||[]);
+ if(w.includes(ev)){S.paso++;if(S.paso>=STORY.pasos.length){S.fin=true;S.coachOpen=true}if(p.after)setTimeout(()=>{p.after();render()},50)}
+}
+function hints(){
+ document.querySelectorAll('.hint').forEach(e=>e.classList.remove('hint'));
+ const p=pasoActual();if(!p||!S)return;
+ let sel=p.hint;
+ if(!sel&&p.say&&!S.ov)sel='#key';
+ if(S.banner&&S.banner.act)sel='.ban';
+ if(sel)document.querySelectorAll(sel).forEach(e=>{if(e.offsetParent!==null)e.classList.add('hint')});
+}
+function render(){
+ renderPage();renderSticky();renderKey();renderOv();renderBanner();renderCoach();hints();
+ if(S)$('#sclock').textContent=hm(S.t);
+}
+
+/* ---------- historias ---------- */
+const at=(h,m)=>h*60+m;
+const STORIES=[
+{id:'s1',n:1,titulo:'La lavadora y el seguro',linea:'Te pones con algo, surge otra cosa y vuelves donde lo dejaste.',ctx:'Jueves, 10:30. Tienes la mañana libre, una llamada pendiente y unas pilas para luego.',
+ setup(){nuevoDia({t:at(10,30)});H({titulo:'Comprar pilas',corto:'las pilas',estado:'luego',t0:at(10,12),min:10})},
+ pasos:[
+  {txt:'Mantén pulsada la tecla y di con qué te pones.',say:['Me pongo con la llamada al seguro'],when:'prop'},
+  {txt:'Te propongo un tiempo. Toca <b>Vale, empiezo</b> o espera 6 s.',hint:'[data-a=ok]',when:'empieza'},
+  {txt:'Surge la lavadora. Mantén la tecla y di qué dejas y con qué te pones.',say:['Dejo el seguro, me falta el número de cliente, y me pongo con la lavadora'],when:'prop'},
+  {txt:'Prueba otro tiempo si quieres, y empieza.',hint:'[data-a=ok]',when:'empieza'},
+  {txt:'Desliza hacia arriba: Mi día está debajo de Ahora.',hint:'#peek',when:'scroll'},
+  {txt:'Adelanta el reloj con <b>⏩</b> hasta que toque volver, y toca el aviso.',hint:'[data-a=ff]',when:'vueltaAbierta'},
+  {txt:'Vuelves al seguro justo donde lo dejaste. Toca <b>Vuelvo</b>.',hint:'[data-a=vuelvo]',when:'vuelve'},
+  {txt:'Acaba la llamada: toca <b>Ya está</b>.',hint:'#ahoraCard [data-a=hecho]',when:'libre'}],
+ fin:'Nada te espera y te propongo lo siguiente. Puedes seguir: di otra cosa o toca Empezar.',
+ chips:['Me pongo a hacer la comida','Apúntame llamar a mamá','Ya está','¿Qué estaba haciendo?']},
+{id:'s2',n:2,titulo:'Llamar a Sara',linea:'«Iba a llamar a Sara y no sé qué era.» La escalera para recuperar el hilo.',ctx:'Jueves, 13:10. A las 9:50 dijiste que llamarías a Sara porque le tenías que contar una cosa. Ahora no sabes cuál.',
+ setup(){nuevoDia({t:at(13,10)});
+  H({titulo:'Mirar vuelos para Navidad',corto:'los vuelos',estado:'luego',t0:at(9,48),dicho:'Apúntame mirar vuelos para Navidad'});
+  H({titulo:'Llamar a Sara',corto:'Sara',tipo:'conversacion',estado:'luego',t0:at(9,50),dicho:'Luego llamo a Sara, que le tengo que contar una cosa',
+   pistas:{frase:'Luego llamo a Sara, que le tengo que contar una cosa',fraseHora:'9:50',antes:{lab:'Lo dijiste nada más empezar el día. Justo antes apuntaste',txt:'Mirar vuelos para Navidad'},preguntas:[{q:'¿Tenía que ver con Navidad?',k:'Navidad'},{q:'¿Era algo que ella tenía que decidir?',k:'Ella decide'}],suposicion:'Ibas a preguntarle si viene en Navidad, antes de mirar los vuelos.',apunte:'Preguntarle si viene en Navidad'}});
+  const a=H({titulo:'Contestar el correo',corto:'el correo',estado:'hecho',t0:at(10,5),usado:12});a.finT=at(10,17);
+  const b=H({titulo:'Hacer la comida',corto:'la comida',estado:'hecho',t0:at(12,20),usado:35});b.finT=at(12,55)},
+ pasos:[
+  {txt:'No te acuerdas. Mantén la tecla y dilo tal cual.',say:['Iba a llamar a Sara y no me acuerdo de qué era'],when:'rescate'},
+  {txt:'Paso 1: tu propia frase. Si no te viene, toca <b>Otra pista</b>.',hint:'[data-a=rpista]',when:'r2'},
+  {txt:'Paso 2: qué pasaba entonces. Otra pista más.',hint:'[data-a=rpista]',when:'r3'},
+  {txt:'Paso 3: contesta <b>Sí</b> o <b>No</b> a dos preguntas.',hint:'[data-a=rsi]',when:'r4'},
+  {txt:'Paso 4: mi suposición. ¿Era eso?',hint:'[data-a=reso]',when:['rescateOk','rescateNo']},
+  {txt:'Hablando con Sara, mantén la tecla y apunta lo que acordáis.',say:['Llega el 23 por la tarde'],when:'apunte'},
+  {txt:'Cuelga: toca <b>Ya está</b>.',hint:'#ahoraCard [data-a=hecho]',when:'libre'}],
+ fin:'Repite la historia y toca «No era eso» para ver la otra salida: llamar igual, para luego o dejarlo ir.',
+ chips:['Ya está','Apúntame mirar vuelos para Navidad']},
+{id:'s3',n:3,titulo:'La idea del post',linea:'En una idea, lo que dices se apunta. Si suena a otra cosa, te pregunta.',ctx:'Jueves, 12:50. Estás escribiendo un post, sin límite. El seguro te espera desde las 10:32.',
+ setup(){nuevoDia({t:at(12,50)});
+  H({titulo:'Pedir cita al dentista',corto:'el dentista',estado:'hecho',t0:at(10,40),usado:4});
+  H({titulo:'Llamar al seguro',corto:'el seguro',tipo:'conversacion',estado:'espera',t0:at(10,15),min:15,usado:12,pausaT:at(10,32),frase:'me faltaba el número de cliente',paso:'Busca la póliza: el número está arriba a la derecha.'});
+  S.pila=[S.hilos[1].id];
+  S.log.push({t:at(11,2),txt:'¿A qué venía yo aquí?'});
+  const p=H({titulo:'Escribir el post',corto:'el post',tipo:'idea',estado:'ahora',t0:at(12,48),inicio:at(12,48),min:null,next:30,apuntes:[{t:at(12,50),txt:'Contar lo de olvidar a mitad de frase'}],desde:null,
+   pistas:{preguntas:[{q:'¿Era un ejemplo para el post?',k:'Un ejemplo'},{q:'¿Era algo de hoy?',k:'De hoy'}],suposicion:'Lo de esta mañana: te quedaste en blanco en la habitación y eran las pinzas.',supNota:'Lo dijiste a las 11:02: «¿A qué venía yo aquí?».',apunte:'Lo de las pinzas: en blanco en la habitación'}});
+  S.ahora=p.id},
+ pasos:[
+  {txt:'En una idea, lo que dices se apunta. Mantén la tecla y piensa en voz alta.',say:['Empezar con lo de las llaves en la nevera'],when:'apunte'},
+  {txt:'Ahora di algo que no es del post.',say:['Actualizar la web de prototipos'],when:'aparteAbierto'},
+  {txt:'Toca <b>Apúntalo para luego</b> (o espera 6 s) y sigues con tu idea.',hint:'[data-a=apaparte]',when:'apuntado'},
+  {txt:'Se te va la idea. Dilo.',say:['Se me ha ido la idea'],when:'rescate'},
+  {txt:'Tira del hilo: pide pistas y contesta hasta que salga.',hint:'[data-a=rpista],[data-a=rsi],[data-a=reso]',when:['rescateOk','rescateNo']},
+  {txt:'Acaba el post: toca <b>Ya está, vuelvo</b>.',hint:'#ahoraCard [data-a=hecho]',when:'vueltaAbierta'},
+  {txt:'Vuelves al seguro con tu frase. Toca <b>Vuelvo</b>.',hint:'[data-a=vuelvo]',when:'vuelve'}],
+ fin:'Adelanta el reloj con el post en marcha para ver «¿Sigues con el post?» y, más tarde, «¿Has perdido el hilo?».',
+ chips:['Contar lo de olvidar a mitad de frase','Me pongo con el seguro','Ya está']},
+{id:'s4',n:4,titulo:'Se te ocurre algo encima',linea:'Con la lavadora en marcha surgen otras cosas: unas se apuntan, otras van ya.',ctx:'Jueves, 10:40. Estás tendiendo la lavadora. Te quedan 14 minutos.',
+ setup(){nuevoDia({t:at(10,40)});const h=H({titulo:'Tender la lavadora',corto:'la lavadora',estado:'ahora',t0:at(10,39),inicio:at(10,39),min:15,paso:'Saca la ropa del tambor a la cesta.'});S.ahora=h.id},
+ pasos:[
+  {txt:'Se te ocurre otra cosa. Dilo.',say:['Ah, y llamar a mamá'],when:'encima'},
+  {txt:'No suena urgente: toca <b>Apúntalo y sigo</b> o espera 6 s.',hint:'[data-a=encapunta]',when:'apuntado'},
+  {txt:'Si lo dices claro, lo apunto sin preguntar.',say:['Apúntame comprar pilas'],when:'apuntado'},
+  {txt:'Ahora algo que sí corre prisa.',say:['Ah, y recoger la ropa del tendedero, que va a llover'],when:'encima'},
+  {txt:'Esta vez te propongo ponerte ya. Toca <b>Me pongo ya</b> y empieza.',hint:'[data-a=encya],[data-a=ok]',when:'empieza'},
+  {txt:'Adelanta <b>⏩</b>, toca el aviso y vuelve a la lavadora.',hint:'[data-a=ff],[data-a=vuelvo]',when:'vuelve'}],
+ fin:'En Mi día tienes a mamá y las pilas en Para luego. Prueba «Me pongo con la llamada a mamá».',
+ chips:['Me pongo con la llamada a mamá','Ya está']},
+{id:'s5',n:5,titulo:'Me he quedado en blanco',linea:'«¿A qué venía yo aquí?» Preguntas de una en una hasta que sale.',ctx:'Jueves, 11:02. Estabas tendiendo y has ido a la cocina. No sabes a qué.',
+ setup(){nuevoDia({t:at(11,2)});const h=H({titulo:'Tender la lavadora',corto:'la lavadora',estado:'ahora',t0:at(10,55),inicio:at(10,55),min:15,paso:'Coge la siguiente prenda de la cesta.'});S.ahora=h.id;
+  S.log.push({t:at(10,58),txt:'faltan pinzas'});
+  S.blanco={ultimo:'Tender la lavadora',manos:['Nada, venía del tendedero','Una cesta vacía'],pista:{hora:'10:58',txt:'faltan pinzas'},res:{titulo:'Coger las pinzas',min:2}}},
+ pasos:[
+  {txt:'No sabes a qué venías. Dilo.',say:['¿A qué venía yo aquí?'],when:'blanco'},
+  {txt:'Empiezo por lo que sé. No era la lavadora: toca <b>No, otra cosa</b>.',hint:'[data-a=bno]',when:'b2'},
+  {txt:'Contesta: ¿qué tienes en las manos?',hint:'[data-a=bans]',when:'b3'},
+  {txt:'Una pista de tu día. ¿Eso era?',hint:'[data-a=beso3]',when:['blancoOk','blancoNo']},
+  {txt:'Coge las pinzas y vuelve: toca <b>Ya está, vuelvo</b>.',hint:'#ahoraCard [data-a=hecho]',when:'vueltaAbierta'},
+  {txt:'Toca <b>Vuelvo</b>.',hint:'[data-a=vuelvo]',when:'vuelve'}],
+ fin:'Repite y toca «Tampoco» para ver qué pasa si no sale: se guarda en cabos sueltos con las pistas.',
+ chips:['Ya está']},
+{id:'s6',n:6,titulo:'Día cargado',linea:'15 cosas abiertas. Una sola página que nunca pasa de dos pantallas.',ctx:'Jueves, 17:30. Llevas el día saltando de una cosa a otra y se ha ido acumulando.',
+ setup(){nuevoDia({t:at(17,30)});
+  const mk=(t,c,tipo,estado,t0,o)=>H(Object.assign({titulo:t,corto:c,tipo,estado,t0},o||{}));
+  const v=[mk('Llamar al seguro','el seguro','conversacion','espera',at(10,15),{min:15,usado:12,pausaT:at(10,32),frase:'me faltaba el número de cliente'}),mk('Escribir el post','el post','idea','espera',at(12,48),{usado:40,pausaT:at(13,30),frase:'lo de las llaves en la nevera'}),mk('Contestar a Lucía','Lucía','conversacion','espera',at(15,10),{min:10,usado:4,pausaT:at(15,14)}),mk('Tender la lavadora','la lavadora','tarea','espera',at(16,40),{min:15,usado:9,pausaT:at(16,49)})];
+  S.pila=v.map(h=>h.id);
+  [['Comprar pilas','las pilas',at(10,12)],['Llamar a mamá','mamá',at(10,41),'conversacion'],['Pedir cita al dentista','el dentista',at(11,20)],['Regar las plantas','las plantas',at(12,5)],['Mirar vuelos para Navidad','los vuelos',at(13,0)],['Devolver el libro','el libro',at(16,2)]].forEach(([t,c,t0,tp])=>mk(t,c,tp||'tarea','luego',t0));
+  [['Ordenar el armario','el armario',at(9,30)],['Revisar la factura del móvil','la factura',at(11,50)],['Responder a la gestoría','la gestoría',at(14,20),'conversacion'],['Buscar el cargador','el cargador',at(15,40)]].forEach(([t,c,t0,tp])=>mk(t,c,tp||'tarea','suelto',t0,{finT:t0+20}));
+  for(let i=0;i<7;i++)mk(['Pagar el parking','Llamar al fontanero','Renovar el DNI','Escribir a Pablo','Cambiar la bombilla','Mirar el seguro del coche','Leer el contrato'][i],'eso','tarea','suelto',at(12,0),{dia:-1-(i>3?1:0)});
+  ['Contestar el correo','Hacer la comida','Pedir cita al dentista'].forEach((t,i)=>mk(t,low(t),'tarea','hecho',at(9+i*2,0),{usado:10}));
+  const h=mk('Hacer la cena','la cena','tarea','ahora',at(17,25),{inicio:at(17,25),min:30,paso:'Saca lo que vas a usar.'});S.ahora=h.id},
+ pasos:[
+  {txt:'Desliza hacia arriba hasta Mi día.',hint:'#peek',when:'scroll'},
+  {txt:'Ahora se queda pegada arriba. Nunca más de 3 por grupo: toca <b>Ver 3 más</b>.',hint:'[data-a=vermas]',when:'vermas'},
+  {txt:'Con 15 abiertas te ofrezco ordenar. Toca <b>Ordenar conmigo</b>.',hint:'[data-a=ordenarconmigo]',when:'revisar'},
+  {txt:'He marcado lo que creo. Cambia lo que quieras y toca <b>Vale así</b>.',hint:'[data-a=revok]',when:'revisado'}],
+ fin:'Mi día vuelve a caber. Lo de mañana queda en una línea y lo suelto, en Hilos perdidos.',
+ chips:['Ya está','Apúntame comprar leche']},
+{id:'s7',n:7,titulo:'Cerrar el día',linea:'Antes de dormir, un minuto para que nada se quede colgando. Y la mañana siguiente.',ctx:'Jueves, 21:30. Sigues con el post. Quedan cosas abiertas del día.',
+ setup(){nuevoDia({t:at(21,30)});
+  const p=H({titulo:'Escribir el post',corto:'el post',tipo:'idea',estado:'ahora',t0:at(21,5),inicio:at(21,5),min:null,next:90,apuntes:[{t:at(21,12),txt:'Contar lo de olvidar a mitad de frase'}],frase:'Contar lo de olvidar a mitad de frase'});S.ahora=p.id;
+  H({titulo:'Llamar al seguro',corto:'el seguro',tipo:'conversacion',estado:'suelto',t0:at(10,15),min:15,usado:12,frase:'me faltaba el número de cliente',pista:'la póliza, el número de cliente',finT:at(11,0)});
+  H({titulo:'Comprar pilas',corto:'las pilas',estado:'luego',t0:at(10,12)});
+  H({titulo:'Ordenar el armario',corto:'el armario',estado:'luego',t0:at(9,0)});
+  ['Pedir cita al dentista','Tender la lavadora','Hacer la comida','Contestar el correo','Llamar a Sara','Regar las plantas'].forEach((t,i)=>{const h=H({titulo:t,corto:low(t),estado:'hecho',t0:at(9+i*2,0),usado:12,tipo:t.includes('Sara')?'conversacion':'tarea'});h.finT=h.t0+15});
+ },
+ start(){setTimeout(()=>{if(S&&STORY&&STORY.id==='s7'&&!S.ov)banner({title:'¿Cerramos el día?',body:'Un minuto y te vas a dormir sin nada colgando.',act:'cierre',hold:true})},1200)},
+ pasos:[
+  {txt:'Son las 21:30. Toca el aviso de Botton.',hint:'.ban',when:'cierre'},
+  {txt:'He marcado lo que creo. Cambia lo que quieras y toca <b>Vale así, buenas noches</b>.',hint:'[data-a=revok]',when:'cierreOk'},
+  {txt:'Toca <b>Buenas noches</b>.',hint:'[data-a=buenas]',when:'manana'},
+  {txt:'Es viernes. Te propongo empezar por lo que dejaste. Toca <b>Empezar</b>.',hint:'#ahoraCard [data-a=empezar]',when:'prop'},
+  {txt:'Toca <b>Vale, empiezo</b>.',hint:'[data-a=ok]',when:'empieza'}],
+ fin:'Lo de ayer llegó a hoy con su pista. Desliza a Mi día para verlo.',
+ chips:['Ya está']},
+{id:'s8',n:8,titulo:'Libre',linea:'Sin guion. Di lo que quieras y mira cómo se ordena tu día.',ctx:'Jueves, 9:00. Día en blanco. Prueba frases, mézclalas, adelanta el reloj.',
+ setup(){nuevoDia({t:at(9,0)})},
+ pasos:[{txt:'Di lo que quieras. Prueba frases o escribe las tuyas.',say:[],when:'nunca'}],
+ chips:['Me pongo con el informe','Me pongo a fregar los platos 10 minutos','Dejo el informe, iba por la conclusión, y me pongo con la llamada a mamá','Apúntame comprar pilas','Ah, y contestar el correo','Me pongo con el post','¿Qué estaba haciendo?','¿A qué venía yo aquí?','Ya está','Lo suelto']}
+];
+
+function empezarHistoria(id){
+ STORY=STORIES.find(s=>s.id===id);nid=0;
+ STORY.setup();S.story=id;S.paso=0;S.fin=false;S.ov={k:'intro'};clockOn=false;
+ $('#page').scrollTop=0;
+ render();
+}
+function irMenu(){S=null;STORY=null;clockOn=false;$('#toast').innerHTML='';$('#banner').innerHTML='';render()}
+
+/* revisiones */
+function ordenarConmigo(){
+ const items=[];
+ const pila=S.pila.slice().reverse().map(get);
+ const luego=S.hilos.filter(h=>h.estado==='luego'&&h.dia===0);
+ const sueltos=S.hilos.filter(h=>h.estado==='suelto'&&h.dia===0);
+ const ayer=S.hilos.filter(h=>h.estado==='suelto'&&h.dia<0);
+ const g=[
+  {n:'↩ TE ESPERAN',items:pila.map((h,i)=>({id:h.id,sel:i<2?'hoy':'manana',nota:i<2?'Te lo dejo hoy: estabas a medias.':'Puede esperar a mañana.'}))},
+  {n:'◆ PARA LUEGO',items:luego.map((h,i)=>({id:h.id,sel:i<2?'hoy':'manana',nota:i<2?'Es corto: cabe hoy.':'Mejor mañana.'}))},
+  {n:'○ CABOS SUELTOS',items:sueltos.map(h=>({id:h.id,sel:'manana',nota:'Lo dejaste a medias. Mañana, con su pista.'}))},
+  {n:'○ DE AYER Y ANTES',items:ayer.map(h=>({id:h.id,sel:'suelto',nota:h.dia<-1?'Días sin tocar: te propongo soltarlo.':'De ayer, sin tocar: te propongo soltarlo.'}))}
+ ].filter(x=>x.items.length);
+ abrir({k:'revision',modo:'ordenar',sup:'ORDENAR CONMIGO',titulo:'Lo que cabe hoy',sub:`Hoy tienes ${abiertos().length} cosas abiertas${ayer.length?' y '+ayer.length+' de otros días':''}. Dejamos hoy lo que cabe; lo demás, mañana o fuera.`,opts:[['hoy','Hoy'],['manana','Mañana'],['suelto','Lo suelto']],grupos:g,boton:'Vale así',pie:'Lo que sueltas va a Hilos perdidos. Puedes traerlo cuando quieras.'});
+ emit('revisar');
+}
+function abrirCierre(){
+ const c=cur();const luego=S.hilos.filter(h=>h.estado==='luego'&&h.dia===0);const sueltos=S.hilos.filter(h=>h.estado==='suelto'&&h.dia===0);
+ const g=[];
+ if(c)g.push({n:'▸ EN CURSO',items:[{id:c.id,sel:'manana',nota:c.apuntes[0]?'«'+c.apuntes[0].txt+'»':TIPOS[c.tipo].n}]});
+ S.pila.slice().reverse().forEach(id=>{g.length&&g[0].n==='▸ EN CURSO'?g[0].items.push({id,sel:'manana'}):g.push({n:'↩ TE ESPERAN',items:[{id,sel:'manana'}]})});
+ if(sueltos.length)g.push({n:'○ CABOS SUELTOS',items:sueltos.map(h=>({id:h.id,sel:'manana',nota:h.pista?'Pista: '+h.pista:'Cabo suelto'}))});
+ if(luego.length)g.push({n:'◆ PARA LUEGO',items:luego.map(h=>{const old=S.t-h.t0>600;return{id:h.id,sel:h.titulo==='Comprar pilas'?'hecho':old?'suelto':'manana',nota:h.titulo==='Comprar pilas'?'Creo que las compraste al salir.':old?'Sin tocar en todo el día: te propongo soltarlo.':'para luego · apuntado a las '+hm(h.t0)}})});
+ const hechas=S.hilos.filter(h=>h.estado==='hecho'&&h.dia===0).length;
+ const n=g.reduce((a,x)=>a+x.items.length,0);
+ abrir({k:'revision',modo:'cierre',sup:'ANTES DE DORMIR',titulo:'Cerramos el día',sub:`Hoy cerraste ${hechas} cosas. Quedan ${n}.`,opts:[['manana','Mañana'],['hecho','Hecho'],['suelto','Lo suelto']],grupos:g,boton:'Vale así, buenas noches',pie:'Acepta lo marcado. Mañana lo tienes en Para luego.',cancel:'Ahora no'});
+ emit('cierre');
+}
+function aplicarRevision(){
+ const o=S.ov;const snap=snapshot();
+ const res={hoy:0,manana:[],hecho:[],suelto:[]};
+ o.grupos.forEach(g=>g.items.forEach(it=>{const h=get(it.id);
+  if(it.sel==='hoy'){res.hoy++;return}
+  if(h.estado==='ahora'){h.usado+=S.t-h.inicio;S.ahora=null}
+  S.pila=S.pila.filter(id=>id!==h.id);
+  if(it.sel==='manana'){h.estado='manana';res.manana.push(h.id)}
+  else if(it.sel==='hecho'){h.estado='hecho';h.finT=S.t;res.hecho.push(h.id)}
+  else{h.estado='perdido';res.suelto.push(h.id)}
+ }));
+ if(o.modo==='cierre'){
+  const hech=res.hecho.map(id=>get(id).corto),su=res.suelto.map(id=>get(id).corto);
+  abrir({k:'resumen',manana:res.manana,texto:`${hech.length?cap(hech.join(' y '))+(hech.length>1?', hechas.':', hecho.'):''} ${su.length?cap(su.join(' y '))+', en Hilos perdidos.':''} Hoy no queda nada colgando.`.trim()});
+  emit('cierreOk');
+ }else{
+  S.ov=null;S.overDismiss=false;S.ver={};
+  toast(`Hecho. Hoy te quedan ${abiertos().length} abiertas.`,false,snap);
+  emit('revisado');render();
+ }
+}
+function amanecer(){
+ S.noche=true;render();
+ setTimeout(()=>{
+  S.hilos.forEach(h=>{if(h.estado==='manana'){h.estado='luego';h.deAyer=true;h.dia=0;h.t0=at(8,0)}else{h.dia=-1}});
+  S.hilos.forEach(h=>{if(h.deAyer)h.dia=0});
+  S.dia='Viernes, 11 de diciembre';S.diaCorto='viernes';S.t=at(8,12);S.ahora=null;S.pila=[];S.noche=false;S.ov=null;S.manana=true;S._scrolled=false;
+  // primero lo que lleva pista
+  S.hilos.sort((a,b)=>(b.pista?1:0)-(a.pista?1:0));
+  $('#page').scrollTop=0;
+  emit('manana');render();
+ },1800);
+}
+
+/* ---------- dictado (si el visor lo permite) ---------- */
+let dict=null;
+try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('dictation').then(d=>{dict=d;if(dict){dict.onPartial(({text})=>{if(S&&S.ov&&S.ov.k==='escucha'){S.ov.part=text;S.ov.txt=((S.ov.fin||'')+' '+text).trim();renderOv()}});dict.onFinal(({text})=>{if(S&&S.ov&&S.ov.k==='escucha'){S.ov.fin=((S.ov.fin||'')+' '+text).trim();S.ov.txt=S.ov.fin;renderOv()}});dict.onState(({state})=>{if(S&&S.ov&&S.ov.k==='escucha'){S.ov.dict=state==='listening';if(state==='idle'&&S.ov.fin){const t=S.ov.fin;setTimeout(()=>{if(S.ov&&S.ov.k==='escucha')decir(t)},400)}else renderOv()}})}render()}).catch(()=>{})}catch(e){}
+
+/* ---------- entrada: tecla y frases ---------- */
+function abrirEscucha(){
+ const p=pasoActual();
+ const sug=(p&&p.say)||[];
+ const chips=sug.concat((STORY.chips||[]).filter(c=>!sug.includes(c)));
+ abrir({k:'escucha',chips,star:sug.length,txt:''});
+}
+let typing=false;
+function decir(text){
+ if(!text||typing)return;
+ const o=S.ov;if(!o||o.k!=='escucha')return;
+ typing=true;o.busy=true;
+ const words=text.split(/\s+/);let i=0;
+ const step=()=>{if(!S||S.ov!==o){typing=false;return}o.txt=words.slice(0,++i).join(' ');renderOv();if(i<words.length)setTimeout(step,85);else setTimeout(()=>{typing=false;if(S.ov===o){S.ov=null;actuar(text)}},550)};
+ step();
+}
+
+/* ---------- acciones ---------- */
+const ACT={
+ story:d=>empezarHistoria(d.id),
+ go:()=>{S.ov=null;clockOn=true;last=performance.now();render();if(STORY.start)STORY.start()},
+ menu:irMenu,
+ reset:()=>empezarHistoria(STORY.id),
+ nextstory:()=>{const i=STORIES.indexOf(STORY);empezarHistoria(STORIES[(i+1)%STORIES.length].id)},
+ coach:()=>{S.coachOpen=!S.coachOpen;render()},
+ ff:()=>{if(S&&!S.ov)adelantar();else if(S&&S.ov)toast('Primero cierra lo que tienes delante.')},
+ banner:bannerTap,
+ undo:()=>{if(lastSnap){const story=S.story;S=JSON.parse(lastSnap);S.story=story;lastSnap=null;$('#toast').innerHTML='';render()}},
+ cancelar:()=>{if(dict&&S.ov&&S.ov.dict)dict.stop().catch(()=>{});cerrar()},
+ chip:d=>decir(S.ov.chips[+d.i]),
+ enviar:()=>{const v=$('#inp').value.trim();if(v)decir(v)},
+ dictar:()=>{if(!dict)return;if(S.ov.dict){dict.stop().catch(()=>{})}else{S.ov.fin='';dict.start().catch(e=>{toast(e&&e.message==='not_granted'?'Sin permiso para dictar: escribe o toca una frase.':'No se pudo dictar.')})}},
+ // propuesta
+ ok:()=>{aceptarProp();render()},
+ t:d=>{S.ov.min=+d.v;S.ov.auto=false;S.ov.otro=false;render()},
+ otro:()=>{S.ov.otro=true;S.ov.auto=false;render();setTimeout(()=>{const i=$('#otroInp');i&&i.focus()},50)},
+ otrook:()=>{const v=parseInt($('#otroInp').value,10);if(v>0){S.ov.min=Math.min(v,600);S.ov.otro=false;render()}},
+ sint:()=>{S.ov.min=null;S.ov.auto=false;render()},
+ tipo:()=>{const n=S.ov.n;n.tipo=ORDEN_TIPOS[(ORDEN_TIPOS.indexOf(n.tipo)+1)%3];S.ov.auto=false;render()},
+ // ahora
+ hecho:()=>{acabar();render()},
+ mas5:()=>{const c=cur();if(!c)return;if(rest(c)<0){c.min=Math.ceil(usado(c))+5}else c.min+=5;c.av={};toast(`+5 min para ${c.corto}.`);render()},
+ suelto:()=>{actuar('lo suelto')},
+ vuelvo:()=>{const o=S.ov;const h=get(o.id);
+  if(o.prev&&o.prev.pend){const p=get(o.prev.id);if(p.estado==='ahora'){p.usado+=S.t-p.inicio;S.ahora=null}
+   if(o.sel==='hecho'){p.estado='hecho';p.finT=S.t}else if(o.sel==='suelto'){p.estado='suelto';p.finT=S.t}else{p.estado='espera';p.pausaT=S.t;S.pila=S.pila.filter(id=>id!==p.id&&id!==h.id);S.pila.push(p.id)}}
+  S.ov=null;volver(h);render()},
+ ahorano:()=>{const o=S.ov;if(o.prev&&o.prev.pend){const p=get(o.prev.id);if(p.estado==='ahora'){p.usado+=S.t-p.inicio;S.ahora=null}p.estado=o.sel==='espera'?'espera':o.sel;if(o.sel==='espera'){p.pausaT=S.t;S.pila.unshift(p.id)}}
+  S.ov=null;S.libreQue=true;render()},
+ prevsel:d=>{S.ov.sel=d.v;render()},
+ retomar:d=>{const h=get(+d.id);
+  if(h.estado==='espera'){if(cur()){proponer(h.titulo,{raw:'Vuelvo a '+low(h.titulo)})}else{abrir({k:'vuelta',id:h.id,prev:null});emit('vueltaAbierta')}return}
+  if(h.estado==='suelto'){if(h.pistas||h.tipo!=='tarea')abrirRescate(h);else proponer(h.titulo,{raw:'Retomar '+low(h.titulo)});return}},
+ empezar:d=>{const h=get(+d.id);proponer(h.titulo,{raw:h.titulo})},
+ descanso:()=>{proponer('descanso 5 minutos',{raw:'Descanso 5 min'})},
+ vermas:d=>{S.ver[d.g]=true;emit('vermas');render()},
+ tog:d=>{S.vista=d.v;render()},
+ gear:()=>toast('Ajustes no entran en esta demo.'),
+ arriba:()=>{$('#page').scrollTo({top:0,behavior:'smooth'})},
+ ordenarconmigo:ordenarConmigo,
+ overno:()=>{S.overDismiss=true;render()},
+ revisarayer:()=>ordenarConmigo(),
+ // ordenar
+ ordsel:d=>{S.ov.items[+d.i].sel=d.v;render()},
+ ordok:()=>{const snap=snapshot();S.ov.items.forEach(it=>{const x=get(it.id);if(it.sel!=='espera'){S.pila=S.pila.filter(id=>id!==x.id);x.estado=it.sel;x.finT=S.t}});S.ov=null;toast('Ordenado.',false,snap);emit('ordenado');render()},
+ ordno:()=>{S.ov=null;render()},
+ // encima / aparte
+ encapunta:()=>encimaApunta(),
+ encya:()=>encimaYa(),
+ apaparte:()=>aparteApunta(),
+ apesta:()=>{const c=cur();c.apuntes.forEach(a=>a.nuevo=false);c.apuntes.unshift({t:S.t,txt:S.ov.txt,nuevo:true});S.ov=null;toast(`Apuntado en ${c.corto}.`);emit('apunte');render()},
+ // checkin
+ cksigo:()=>{const h=get(S.ov.id);if(h.min!=null){h.min=Math.ceil(usado(h))+10;h.av={}}else{h.checks++;h.next=usado(h)+30*Math.pow(2,h.checks)}S.ov=null;toast(h.min!=null?'Te doy 10 min más.':'Vale. Te vuelvo a preguntar más tarde.');render()},
+ cktarde:()=>{const h=get(S.ov.id);if(h.min!=null){h.min=Math.ceil(usado(h))+5;h.av={dos:true}}else{h.checks++;h.next=usado(h)+20}S.ov=null;toast('Te pregunto más tarde.');render()},
+ ckya:()=>{S.ov=null;acabar();render()},
+ ckayuda:()=>{const h=get(S.ov.id);h.checks=0;h.next=usado(h)+30;abrirRescate(h)},
+ cksuelto:()=>{S.ov=null;actuar('lo suelto')},
+ // rescate
+ rpista:()=>{const o=S.ov;o.paso++;emit('r'+o.paso);render()},
+ rsi:()=>rResp(true),rno:()=>rResp(false),
+ rya:()=>{const h=get(S.ov.id);S.ov=null;if(h.estado!=='ahora')arrancar(h,h.min);toast('¡Bien! Mantén la tecla y te lo apunto.');emit('rescateOk');render()},
+ reso:()=>{const h=get(S.ov.id);const P=pistasDe(h);S.ov=null;if(P.apunte){h.apuntes.forEach(a=>a.nuevo=false);h.apuntes.unshift({t:S.t,txt:P.apunte,nuevo:true})}if(h.estado!=='ahora')arrancar(h,h.min);toast(h.tipo==='conversacion'?'¡Eso era! Lo tienes delante mientras hablas.':'¡Eso era! Apuntado arriba.');emit('rescateOk');render()},
+ rnoera:()=>{S.ov.noera=true;emit('rescateNo');render()},
+ rigual:()=>{const h=get(S.ov.id);S.ov=null;if(h.estado!=='ahora')arrancar(h,h.min);toast(h.tipo==='conversacion'?'Llámala: a veces sale hablando.':'Sigue: a veces sale haciendo.');emit('rescateNo');render()},
+ rluego:()=>{const h=get(S.ov.id);S.ov=null;if(h.estado==='ahora'){cerrarActual('luego');siguiente(null)}else h.estado='luego';toast('Queda para luego, con sus pistas.');render()},
+ rir:()=>{const h=get(S.ov.id);const snap=snapshot();S.ov=null;if(h.estado==='ahora'){cerrarActual('perdido');siguiente(null)}else h.estado='perdido';toast('Lo dejo ir. Está en Hilos perdidos, por si vuelve.',false,snap);render()},
+ rcerrar:()=>cerrar(),
+ // en blanco
+ beso1:()=>{S.ov=null;toast(`Sigues con ${cur()?cur().corto:'lo tuyo'}.`);emit('blancoOk');render()},
+ bno:()=>{S.ov.paso=2;emit('b2');render()},
+ bdejo:()=>{S.ov=null;toast('Vale. Si vuelve, dímelo.');render()},
+ bans:d=>{S.ov.resp=[S.ov.b.manos[+d.i]];S.ov.paso=3;emit('b3');render()},
+ bansw:()=>{const v=($('#binp')||{}).value;if(v&&v.trim()){S.ov.resp=[v.trim()];S.ov.paso=3;emit('b3');render()}},
+ beso3:()=>{const b=S.ov.b;S.ov=null;const n=nuevoDesde(b.res.titulo);const h=H(Object.assign(n,{estado:'nuevo',titulo:b.res.titulo}));arrancar(h,b.res.min);toast(`¡Eso era! ${h.titulo}, y vuelves a ${top()?top().corto:'lo tuyo'}.`);emit('blancoOk');render()},
+ botra:()=>{S.ov.paso=4;emit('blancoNo');render()},
+ bvale:()=>{const b=S.ov.b;S.ov=null;H({titulo:'Algo en la cocina (en blanco)',corto:'lo de la cocina',estado:'suelto',frase:b.pista?b.pista.txt:'',finT:S.t});toast('Guardado en cabos sueltos con las pistas.');render()},
+ bsuelto:()=>{S.ov=null;toast('Lo soltamos. Sin culpa.');render()},
+ // revisiones
+ revsel:d=>{S.ov.grupos[+d.g].items[+d.i].sel=d.v;render()},
+ revok:aplicarRevision,
+ revno:()=>{S.ov=null;render()},
+ buenas:()=>{S.ov=null;amanecer()},
+ nada:()=>{}
+};
+function encimaApunta(){const o=S.ov;S.ov=null;const n=o.n;apuntar(Object.assign({},n,{dicho:o.raw}),true);toast(`Apuntado para luego: ${n.titulo}. Sigues con ${cur()?cur().corto:'lo tuyo'}.`);render()}
+function encimaYa(){const o=S.ov;S.ov=null;proponer(o.txt,{raw:o.raw});}
+function aparteApunta(){const o=S.ov;S.ov=null;const n=o.n;const h=apuntar(Object.assign({},n,{dicho:o.txt}),true);
+ const c=cur();if(c&&c.pistas&&c.tipo==='idea'){c.pistas.antes={lab:`A las ${hm(S.t)} se te cruzó otra cosa y te la apunté para luego. Lo que se cruzó`,txt:h.titulo,nota:'La idea iba justo antes de eso.'}}
+ toast(`Apuntado para luego. Sigues con ${c?c.corto:'lo tuyo'}.`);render()}
+function rResp(v){const o=S.ov;o.resp.push(v);if(o.qi===0){o.qi=1}else{o.paso=4;emit('r4')}render()}
+
+/* eventos */
+const app=$('#stage');
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=ACT[b.dataset.a];if(f){e.preventDefault();f(b.dataset)}});
+app.addEventListener('pointerdown',e=>{const k=e.target.closest('#key');if(!k||!S||S.ov)return;e.preventDefault();k.classList.add('down');setTimeout(()=>{abrirEscucha()},120)});
+app.addEventListener('contextmenu',e=>{if(e.target.closest('#key'))e.preventDefault()});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='inp'){e.preventDefault();ACT.enviar()}else if(e.target.id==='otroInp'){e.preventDefault();ACT.otrook()}else if(e.target.id==='binp'){e.preventDefault();ACT.bansw()}}});
+$('#page').addEventListener('scroll',onScroll,{passive:true});
+setInterval(tick,200);
+render();
+window.__demo={get S(){return S},ACT,actuar,entender,adelantar,empezarHistoria};
+})();
+</script>
+</body>
+</html>
