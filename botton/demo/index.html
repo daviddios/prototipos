@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="icon" href="../icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+
 <title>Botton · demo tocable</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -175,6 +176,68 @@ h1{margin:2px 0 0;font-family:Gabarito,system-ui,sans-serif;font-size:36px;font-
 .side .tools{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
 .side .tools .cbtn{height:38px;padding:0 14px;font-size:14px;border-radius:12px}
 .done{padding:14px;border-radius:16px;background:rgba(127,214,194,.12);border:1px solid rgba(127,214,194,.4);margin-top:16px}
+
+/* piezas copiadas del lienzo */
+.seg{background:#14251c!important}
+.k.pri.sm{box-shadow:0 4px 0 #a89e8c,0 6px 0 var(--mo)}
+.k .mi{font-size:12px;font-weight:700;color:#9a6a00;margin-left:10px}
+.choice{display:flex;gap:8px;margin-top:12px}
+.choice button{flex:1;height:40px;border-radius:13px;font-size:14px;font-weight:700;background:linear-gradient(180deg,#386052,var(--sec));color:var(--tx);box-shadow:0 4px 0 #0e1c15}
+.choice button.on{background:linear-gradient(180deg,#fffdf8,#ebe3d5);color:var(--bg);box-shadow:0 4px 0 #a89e8c}
+.vsq{position:relative;flex:none;border-radius:18px;overflow:hidden;background:#24433a;box-shadow:0 4px 0 #0c1812;display:flex;align-items:center;justify-content:center}
+.vsq i{position:absolute;left:0;right:0;bottom:0;background:var(--mo);border-top:3px solid #f6c95c}
+.vsq b{position:relative;font-family:Gabarito,sans-serif;font-size:24px;font-weight:800;color:var(--tx);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.vcard{display:flex;gap:14px;align-items:center}
+.bk{position:relative;display:flex;align-items:center;justify-content:center}
+.bk .ring{position:absolute;inset:0;margin:auto;border-radius:50%;border:2px solid rgba(242,182,50,.35);width:100%;height:100%}
+.bk .ring.r2{border-color:rgba(242,182,50,.12);transform:scale(1.18)}
+.bk .key{position:relative}
+.hero{display:flex;flex-direction:column;gap:14px}
+.h-big{margin:16px 0 0;font-family:Gabarito,sans-serif;font-size:38px;font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.mdhint{margin:4px 0 0;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--dim)}
+.pillrow{display:flex;gap:10px;align-items:center;padding:14px 16px;border-radius:18px;background:rgba(244,238,219,.06);font-size:14.5px;color:var(--dim);width:100%}
+.pillrow b{color:var(--tx)}
+.pillrow.hl{background:rgba(242,182,50,.14);border:1.5px solid rgba(242,182,50,.45);color:var(--tx)}
+.wcard{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(180deg,#2a4a3d,#233d32);box-shadow:0 5px 0 #0c1812}
+.frs{margin:5px 0 0;font-size:13.5px;color:var(--mo2);font-style:normal}
+.mini{height:30px;padding:0 10px;border-radius:10px;background:var(--sec);box-shadow:0 3px 0 #0e1c15;font-size:13px;font-weight:800;align-self:center}
+.row .num{width:18px;font-weight:800;color:var(--dim);font-size:14px;text-align:center}
+.row .ico{width:34px;height:34px;border-radius:11px;background:var(--sec);display:flex;align-items:center;justify-content:center;flex:none}
+.peek .when{margin-bottom:2px}
+.mdh .gear{margin-left:0;width:32px;height:32px}
+.arr{width:32px;height:32px;border-radius:10px;font-size:18px;font-weight:700;background:var(--sec);box-shadow:0 3px 0 #0e1c15}
+.arr:disabled{background:none;box-shadow:none;color:rgba(244,238,219,.2)}
+.graph{position:relative}
+.graph svg{position:absolute;left:0;top:0}
+.gr{position:absolute;right:0;height:52px}
+.gr p{margin:0}
+.gt{font-family:Gabarito,sans-serif;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px!important}
+.gs{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px!important}
+.pulse{animation:ringp 1.8s ease-out infinite}
+@keyframes ringp{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.card.open{box-shadow:0 0 0 2px var(--mo),0 8px 0 #0c1812,0 22px 30px -14px rgba(0,0,0,.7)}
+#keyzone.off,#fade.off{display:none!important}
+.sheet2{position:absolute;left:0;right:0;top:118px;bottom:0;pointer-events:auto;background:linear-gradient(180deg,#2b4a3e,#23402f 40%,#1f3a2c);border-radius:34px 34px 0 0;padding:26px 20px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.45);overflow-y:auto;animation:sheetup .3s cubic-bezier(.2,.9,.3,1.05)}
+.grab{position:absolute;left:50%;top:10px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(244,238,219,.3)}
+.sh-t{margin:4px 0 0;font-family:Gabarito,sans-serif;font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.okb{width:22px;height:22px;border-radius:7px;background:var(--tx);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.abar{height:4px;border-radius:2px;background:rgba(244,238,219,.12);margin-top:10px;overflow:hidden}
+.abar i{display:block;height:100%;background:var(--mo);transform-origin:left;animation:countdown linear forwards}
+.notif{position:absolute;left:12px;right:12px;top:110px;pointer-events:auto;padding:14px;border-radius:24px;background:#ece5d6;color:#16291f;box-shadow:0 20px 40px rgba(0,0,0,.5);animation:dropin .45s cubic-bezier(.2,.9,.3,1.2);display:flex;flex-direction:column;gap:8px}
+.notif .ic{width:38px;height:38px;border-radius:10px;flex:none;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.nbtn{height:44px;border-radius:14px;background:rgba(22,41,31,.08);font-size:16px;font-weight:600;color:#16291f}
+.nwrap{position:absolute;left:12px;right:12px;top:110px;display:flex;flex-direction:column;gap:14px;pointer-events:auto}.nwrap .notif{position:static}.nfoot{padding:0 12px;margin:0;font-size:13.5px;color:var(--dim);text-align:center;pointer-events:none}
+.talkbar{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px}
+.steps{padding:16px;margin-top:14px;border-radius:24px;display:flex;flex-direction:column;gap:14px}
+.srow{display:flex;gap:12px;align-items:flex-start;animation:rise .3s ease-out both}
+.srow .num{width:28px;height:28px;border-radius:14px;background:rgba(244,238,219,.14);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none}
+.srow.now .num{background:var(--mo);color:var(--bg)}
+.sv{margin:2px 0 0;font-family:Gabarito,sans-serif;font-size:19px;font-weight:800;line-height:1.25}
+.sv.dimv{color:var(--dim);font-size:17px}
+.supo{margin-top:14px;padding:16px;border-radius:22px;background:rgba(242,182,50,.12);border:1.5px solid rgba(242,182,50,.55)}
+.supo p{margin:0}
+.demo-box{padding:14px;border-radius:18px;border:2px dashed rgba(242,182,50,.55);background:rgba(242,182,50,.05)}
+.demo-box .lab{color:var(--mo2)}
 /* hint */
 .hint{animation:hintp 1.5s ease-out infinite;outline:3px solid rgba(242,182,50,.9);outline-offset:0}
 @keyframes hintp{0%{outline-color:rgba(242,182,50,.95);outline-offset:0}100%{outline-color:rgba(242,182,50,0);outline-offset:12px}}
@@ -282,6 +345,7 @@ let S=null, STORY=null, nid=0, clockOn=false;
 function nuevoDia(cfg){
  S={dia:cfg.dia||'Jueves, 10 de diciembre',diaCorto:cfg.diaCorto||'jueves',t:cfg.t,hilos:[],ahora:null,pila:[],log:[],vista:'pila',ov:null,libreQue:false,paso:0,fin:false,ver:{},overDismiss:false,story:cfg.story,blanco:null,noche:false};
 }
+function al(s){return /^el /.test(s)?'al '+s.slice(3):'a '+s}function del_(s){return /^el /.test(s)?'del '+s.slice(3):'de '+s}
 function H(o){const h=Object.assign({id:++nid,titulo:'',tipo:'tarea',estado:'luego',min:null,usado:0,inicio:0,t0:S.t,frase:'',paso:'',apuntes:[],dicho:'',pistas:null,dia:0,av:{},checks:0,next:30,desde:null,corto:''},o);if(!h.corto)h.corto=low(h.titulo);S.hilos.push(h);return h}
 const get=id=>S.hilos.find(h=>h.id===id);
 const cur=()=>S.ahora?get(S.ahora):null;
@@ -289,7 +353,7 @@ const top=()=>S.pila.length?get(S.pila[S.pila.length-1]):null;
 const usado=h=>h.usado+(h.estado==='ahora'?S.t-h.inicio:0);
 const rest=h=>h.min==null?null:h.min-usado(h);
 const abiertos=()=>S.hilos.filter(h=>h.dia===0&&['ahora','espera','luego','suelto'].includes(h.estado));
-const log=(txt,h)=>S.log.push({t:S.t,txt,h:h&&h.id});
+const log=(txt,h)=>S.log.push({t:S.t,txt,h:h&&h.id,i:S.log.length});
 
 /* verbos */
 function arrancar(h,min){
@@ -348,7 +412,7 @@ function actuar(raw){
  case 'suelto': if(c){const snap=snapshot();cerrarActual('suelto');toast(`Lo suelto: ${c.titulo}. Queda en cabos sueltos.`,false,snap);emit('suelto');siguiente(null)}else toast('Ahora no tienes nada en marcha.');break;
  case 'blanco': abrirBlanco();break;
  case 'idea_ida': if(c&&c.tipo!=='tarea')abrirRescate(c);else abrirBlanco();break;
- case 'que': if(c){toast(`Estás con ${c.corto}.${c.min!=null?' Te quedan '+Math.max(0,Math.ceil(rest(c)))+' min.':''}${top()?' Luego vuelves a '+top().corto+'.':''}`)}else{const t=top();toast(t?`Nada en marcha. Te espera ${t.corto}.`:'Estás libre. Nada te espera.')}break;
+ case 'que': if(c){toast(`Estás con ${c.corto}.${c.min!=null?' Te quedan '+Math.max(0,Math.ceil(rest(c)))+' min.':''}${top()?' Luego vuelves '+al(top().corto)+'.':''}`)}else{const t=top();toast(t?`Nada en marcha. Te espera ${t.corto}.`:'Estás libre. Nada te espera.')}break;
  case 'rescate': {const h=buscarHilo(r.q);if(h)abrirRescate(h);else{const n=nuevoDesde(r.q);const a=apuntar(Object.assign(n,{dicho:raw}),true);toast(`No lo tengo en tu día. Te lo apunto para luego: ${a.titulo}.`)}break}
  case 'apunta': {const n=nuevoDesde(r.txt);const snap=snapshot();apuntar(Object.assign(n,{dicho:raw}),true);toast(`Apuntado para luego: ${n.titulo}.`,false,snap);break}
  case 'pongo': proponer(r.y,{deja:r.deja,frase:r.frase,raw});break;
@@ -446,10 +510,10 @@ function revisar(){
   const r=rest(h);
   if(r<=2&&!h.av.dos&&h.min>3){h.av.dos=true;const t=top();banner({title:`Quedan 2 min · ${h.titulo}`,body:t?`Luego vuelves a ${t.titulo.charAt(0).toLowerCase()+t.titulo.slice(1)}.`:'Al acabar, ¿ahora qué?',auto:4500});emit('aviso')}
   if(r<=0&&!h.av.fin){h.av.fin=true;const t=top();
-   if(t){banner({title:`Toca volver: ${low(t.titulo)}`,body:`Se acabó el tiempo de ${h.corto}. Toca y vuelves.`,act:'vuelta',hold:true});emit('fin')}
-   else{abrir({k:'checkin',m:'fin',id:h.id});emit('checkin')}}
+   if(t){banner({title:`Toca volver: ${low(t.titulo)}`,body:`Se acabó el tiempo ${del_(h.corto)}. Toca y vuelves.`,act:'vuelta',hold:true});emit('fin')}
+   else{log('checkin',h);abrir({k:'checkin',m:'fin',id:h.id});emit('checkin')}}
  }else{
-  if(usado(h)>=h.next){abrir({k:'checkin',m:h.checks>=1?'perdido':'sigues',id:h.id});emit('checkin')}
+  if(usado(h)>=h.next){log('checkin',h);abrir({k:'checkin',m:h.checks>=1?'perdido':'sigues',id:h.id});emit('checkin')}
  }
 }
 function adelantar(){
@@ -475,119 +539,221 @@ function renderBanner(){const b=S&&S.banner;$('#banner').innerHTML=b?`<button cl
 let lastSnap=null;
 function toast(t,undo,snap){lastSnap=snap||null;$('#toast').innerHTML=`<div class="tst"><span>${esc(t)}</span>${snap?'<button data-a="undo">Deshacer</button>':''}</div>`;clearTimeout(toT);toT=setTimeout(()=>{$('#toast').innerHTML=''},snap?5200:3400)}
 
-/* ---------- pintar ---------- */
+/* ---------- pintar (copia de las láminas del lienzo) ---------- */
 const typeLine=(tipo,extra)=>`<p class="tipo"><span class="dot" style="background:${TIPOS[tipo].c}"></span>${TIPOS[tipo].n}${extra?' · '+extra:''}</p>`;
+const tword=t=>`<b style="color:${TIPOS[t].c};font-weight:600">${TIPOS[t].n}</b>`;
 function legend(){const c=cur();if(!c)return'Mantén pulsada y habla';return c.tipo==='idea'?'Mantén pulsada y di qué piensas':c.tipo==='conversacion'?'Mantén pulsada y apunta':'Mantén pulsada y di qué dejas'}
+/* vaso cuadrado: el tiempo en pequeño (Ordenar, Vuelta, Isla…) */
+function vasoSq(n,frac,size,full){size=size||64;const f=full?1:Math.max(.06,Math.min(1,frac));return `<span class="vsq" style="width:${size}px;height:${size}px"><i style="height:${Math.round(f*100)}%"></i><b>${n}</b></span>`}
+function quedan(h){return Math.max(1,Math.ceil(rest(h)))}
+function bigKey(size,id){return `<div class="bk" style="width:${size+80}px;height:${size+80}px"><span class="ring r1"></span><span class="ring r2"></span><button class="key talk" ${id?'id="'+id+'"':''} aria-label="${legend()}" style="width:${size}px;height:${size}px">${keySVG(size)}</button></div>`}
+function esperaCard(){
+ const t=top();const c=cur();
+ if(!t)return `<div class="wait dash"><p class="sm">Nada esperando</p><p class="mid" style="margin-top:2px">Al acabar: ¿ahora qué?</p></div>`;
+ const more=S.pila.length-1;
+ return `<div class="wait wcard"><span class="dot" style="background:${TIPOS[t.tipo].c};margin-top:22px"></span><div style="flex:1;min-width:0"><p class="sm">Después vuelves a</p><p class="mid" style="margin-top:2px">${esc(t.titulo)}</p><p class="sm" style="margin-top:3px">en pausa${t.min!=null?` · le quedan ${quedan(t)} min`:''}${more>0?` · y ${more} más`:''}</p>${t.frase?`<p class="frs">«${esc(t.frase)}»</p>`:''}</div>${more>0?`<button class="mini" data-a="ver">+${more} ›</button>`:''}</div>`;
+}
 function ahoraCard(){
- const c=cur();
- if(!c)return libreCard();
- const t=top();
+ const c=cur();const t=top();
  const done=t?'Ya está, vuelvo':'Ya está';
  const r=rest(c);
- const notes=c.tipo!=='tarea'&&c.apuntes.length?`<div>${c.apuntes.slice(0,2).map(a=>`<div class="apunte${a.nuevo?' nuevo':''}"><p class="sm" style="margin:0">${hm(a.t)} · apunte${a.nuevo?' <b style="color:var(--mo2)">· nuevo</b>':''}</p><p class="quote" style="margin:2px 0 0">«${esc(a.txt)}»</p></div>`).join('')}${c.apuntes.length>2?`<p class="sm" style="margin:6px 0 0">+${c.apuntes.length-2} apunte${c.apuntes.length-2>1?'s':''} más</p>`:''}</div>`:'';
- let foot,fillH,second;
+ const notes=c.tipo!=='tarea'&&c.apuntes.length?`<div style="margin-top:8px">${c.apuntes.slice(0,2).map(a=>`<p class="sm" style="margin:8px 0 0;font-size:11.5px">${hm(a.t)} · apunte${a.nuevo?' <b style="color:var(--mo2)">· nuevo</b>':''}</p><p class="quote" style="margin:2px 0 0">«${esc(a.txt)}»</p>`).join('')}${c.apuntes.length>2?`<p class="sm" style="margin:6px 0 0">+${c.apuntes.length-2} apunte${c.apuntes.length-2>1?'s':''} más</p>`:''}</div>`:'';
+ let foot,second,fillH;
  if(c.min!=null){
-  const left=Math.ceil(r);
-  fillH=Math.max(0,Math.min(1,r/c.min))*100;
-  if(r>0)foot=`<p class="sm" style="margin:0">quedan</p><p class="big" data-live="rest">${Math.max(1,left)}<small>min</small></p><p style="margin:8px 0 0;font-size:14px;font-weight:600" data-live="ends">Acabas sobre las ${hm(S.t+r)}</p>`;
+  fillH=Math.max(3,Math.max(0,Math.min(1,r/c.min))*70);
+  const when=t?`↩ Vuelves a las ${hm(S.t+Math.max(0,r))}`:`Acabas sobre las ${hm(S.t+Math.max(0,r))}`;
+  if(r>0)foot=`<p class="sm" style="margin:0">quedan</p><p class="big" data-live="rest">${quedan(c)}<small>min</small></p><p style="margin:8px 0 0;font-size:14px;font-weight:600" data-live="ends">${when}</p>`;
   else foot=`<p class="sm" style="margin:0">te has pasado</p><p class="big" style="color:var(--tarea)" data-live="rest">+${Math.max(1,Math.floor(-r))}<small>min</small></p><p style="margin:8px 0 0;font-size:14px;font-weight:600">Sin prisa: cuando acabes, dilo.</p>`;
   second=`<button class="k sec" data-a="mas5">+5 min</button>`;
  }else{
-  fillH=100;
-  foot=`<p class="sm" style="margin:0">llevas · sin límite</p><p class="big" data-live="used">${Math.max(1,Math.floor(usado(c)))}<small>min</small></p><p style="margin:8px 0 0;font-size:13.5px;color:var(--dim)">↩ Sin hora de vuelta: te pregunto si sigues</p>`;
+  fillH=7;
+  foot=`<p class="sm" style="margin:0">llevas · sin límite</p><p class="big" data-live="used">${Math.max(1,Math.floor(usado(c)))}<small>min</small></p><p style="margin:8px 0 0;font-size:14px;font-weight:600">↩ Sin hora de vuelta: te pregunto si sigues</p>`;
   second=`<button class="k sec" data-a="suelto">Lo suelto</button>`;
  }
- return `<div class="card" id="ahoraCard" style="min-height:${notes?380:336}px;display:flex"><div class="fill${c.min==null?' open':''}" data-live="fill" style="height:${c.min==null?7:Math.max(3,fillH*.7)}%"></div>
+ return `<div class="card${c.min==null?' open':''}" id="ahoraCard" style="min-height:336px;display:flex"><div class="fill${c.min==null?' open':''}" data-live="fill" style="height:${fillH}%"></div>
  <div style="position:relative;flex:1;display:flex;flex-direction:column">
  ${typeLine(c.tipo,c.min==null?'sin límite':'')}
  <p class="ttl">${esc(c.titulo)}</p>${notes}
  <div style="margin-top:auto;padding-top:14px">${foot}</div>
  <div class="keys" style="margin-top:16px"><button class="k pri" data-a="hecho">${done}</button>${second}</div></div></div>
- ${t?`<div class="wait"><p class="sm">Después vuelves a</p><p class="mid" style="margin-top:2px">${esc(t.titulo)}</p><p class="sm" style="margin-top:3px">en pausa desde las ${hm(t.pausaT||t.t0)}${t.min!=null?` · le quedan ${Math.max(1,Math.ceil(rest(t)))} min`:''}</p>${t.frase?`<p class="quote" style="margin-top:6px">«${esc(t.frase)}»</p>`:''}</div>`:`<div class="wait dash"><p class="sm">Nada esperando</p><p class="mid" style="margin-top:2px">Al acabar: ¿ahora qué?</p></div>`}`;
+ ${esperaCard()}`;
 }
-function libreCard(){
+/* libre: sin tarjeta, la tecla grande en medio (NC1, NC11, CD8) */
+function libreHero(){
  const luego=S.hilos.filter(h=>h.estado==='luego'&&h.dia===0);
  const t=top();
- const prop=t||luego[0];
- const ayer=S.hilos.filter(h=>h.dia<0&&h.estado==='suelto');
- if(S.libreQue||S.manana){
-  const lastDone=S.hilos.filter(h=>h.estado==='hecho'&&h.dia===0).sort((a,b)=>(b.finT||0)-(a.finT||0))[0];
-  return `<div class="card" id="ahoraCard" style="min-height:336px">
-  <p class="ttl" style="font-size:34px;margin:0">${S.manana?'Buenos días':'¿Ahora qué?'}</p>
-  <p class="why" style="margin-top:6px;font-size:15px">${prop?(S.manana?'Ayer lo dejaste preparado. Elige, o pulsa y di otra cosa.':(t?'Te espera algo. Elige, o pulsa y di otra cosa.':'Nada te espera. Elige, o pulsa y di otra cosa.')):'Nada te espera ni tienes nada para luego. Pulsa y di con qué te pones.'}</p>
-  ${prop?`<div style="margin-top:16px;padding:14px;border-radius:20px;background:rgba(0,0,0,.18)"><p class="prop-h">${SPARK} Mi propuesta</p><p class="mid" style="margin-top:6px;font-size:20px">${esc(prop.titulo)}</p><p class="sm" style="margin-top:3px">${t?`Te espera desde las ${hm(t.pausaT||t.t0)}${t.frase?' · «'+esc(t.frase)+'»':''}`:(prop.deAyer?`La dejaste para hoy${prop.pista?' con su pista: '+esc(prop.pista):''}.`:`La tienes para luego desde las ${hm(prop.t0)}.`)}</p>
-  <div class="keys" style="margin-top:14px"><button class="k pri" data-a="${t?'retomar':'empezar'}" data-id="${prop.id}">${t?'Vuelvo':'Empezar'}</button><button class="k sec" data-a="descanso">Descanso 5 min</button></div></div>`:''}
-  ${lastDone&&!S.manana?`<p class="sm" style="margin:14px 0 0">✓ ${esc(lastDone.titulo)}, hecho.</p>`:''}
-  </div>`;
+ const hh=Math.max(560,($('#app').clientHeight||844)-58);
+ const ayer=S.hilos.filter(h=>h.dia===-1&&h.estado==='suelto');
+ const deAyer=luego.filter(h=>h.deAyer);
+ let pill='';
+ if(S.manana&&deAyer.length)pill=`<button class="pillrow" data-a="ver"><span style="color:var(--mo2)">◆</span><span style="flex:1;text-align:left">Dejaste para hoy: <b>${deAyer.map(h=>esc(low(h.titulo))).join(' · ')}</b></span><span style="color:var(--mo2)">›</span></button>`;
+ else if(ayer.length&&S.manana)pill=`<button class="pillrow hl" data-a="revisarayer"><span>○</span><span style="flex:1;text-align:left">Ayer quedaron <b>${ayer.length} sin cerrar</b>. Lo vemos en un minuto.</span><span>›</span></button>`;
+ else if(luego.length&&!S.libreQue)pill=`<button class="pillrow" data-a="ver"><span style="color:var(--mo2)">◆</span><span style="flex:1;text-align:left">Para luego: <b>${esc(low(luego[0].titulo))}</b>${luego.length>1?` y ${luego.length-1} más`:''}</span></button>`;
+ if(S.libreQue){
+  const prop=t||luego[0];
+  const last=S.hilos.filter(h=>h.estado==='hecho'&&h.dia===0).sort((a,b)=>(b.finT||0)-(a.finT||0))[0];
+  return `<div class="hero" style="min-height:${hh-70}px"><div><p class="when" data-live="clock">${S.dia} · ${hm(S.t)}</p><h1>Ahora</h1></div>
+  <p class="h-big">¿Ahora qué?</p><p class="why" style="margin-top:-6px">${prop?(t?'Te espera algo. Elige, o pulsa y di otra cosa.':'Nada te espera. Elige, o pulsa y di otra cosa.'):'Nada te espera. Pulsa y di con qué te pones.'}</p>
+  ${prop?`<div class="card" style="padding:16px 18px" id="ahoraCard"><p class="prop-h">${SPARK} Mi propuesta</p><p class="mid" style="margin-top:6px;font-size:21px">${esc(prop.titulo)}</p><p class="sm" style="margin-top:3px;font-size:13.5px">${t?`Te espera desde las ${hm(t.pausaT||t.t0)}.${t.frase?' «'+esc(t.frase)+'»':''}`:`La tienes para luego desde las ${hm(prop.t0)}.${(buscarCat(prop.titulo)||{}).min?' Son '+(buscarCat(prop.titulo)||{}).min+' min.':''}`}</p><div class="keys" style="margin-top:14px"><button class="k pri" data-a="${t?'retomar':'empezar'}" data-id="${prop.id}">${t?'Vuelvo':'Empezar'}</button><button class="k sec" data-a="descanso">Descanso 5 min</button></div></div>`:`<div id="ahoraCard"></div>`}
+  <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:4px">${bigKey(84,'key')}<p class="legend">Mantén pulsada y habla</p></div>
+  <p class="mdhint">MI DÍA ⌄</p></div>`;
  }
- return `<div class="card" id="ahoraCard" style="min-height:300px;display:flex;flex-direction:column">
-  <p class="ttl" style="font-size:34px;margin:0">¿Con qué te pones?</p>
-  <p class="why" style="margin-top:8px;font-size:15.5px">Mantén la tecla y dilo como te salga. Yo me encargo del tiempo.</p>
-  <div style="margin-top:auto">${luego.length?`<div class="oneline" style="background:rgba(0,0,0,.18)"><span style="color:var(--mo2)">◆</span><span>Para luego: <b style="color:var(--tx)">${esc(low(luego[0].titulo))}</b>${luego.length>1?` y ${luego.length-1} más`:''}</span></div>`:''}
-  ${ayer.length?`<div class="oneline" style="background:rgba(0,0,0,.18);margin-top:8px">○ Ayer quedaron <b style="color:var(--tx)">${ayer.length} sin cerrar</b></div>`:''}</div>
- </div>`;
+ return `<div class="hero" style="min-height:${hh-70}px"><div><p class="when" data-live="clock">${S.dia} · ${hm(S.t)}</p><h1>Ahora</h1></div>
+ <p class="h-big" id="ahoraCard">¿Con qué te pones?</p><p class="why" style="margin-top:-6px">Mantén la tecla y dilo como te salga. Yo me encargo del tiempo.</p>
+ <div style="margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:6px">${bigKey(130,'key')}<p class="legend">Mantén pulsada y habla</p></div>
+ ${pill}<p class="mdhint">MI DÍA ⌄</p></div>`;
 }
-function rowH(h,btn){
- const meta=h.estado==='espera'?`en pausa desde las ${hm(h.pausaT||h.t0)}${h.min!=null?` · le quedan ${Math.max(1,Math.ceil(rest(h)))} min`:''}`:h.estado==='luego'?(h.deAyer?'de ayer · '+(h.pista?esc(h.pista):'para hoy'):`desde las ${hm(h.t0)}`):h.estado==='suelto'?(h.frase?'«'+esc(h.frase)+'»':`suelto a las ${hm(h.finT||h.t0)}`):'';
- return `<div class="row"><span class="dot" style="background:${TIPOS[h.tipo].c}"></span><div class="b"><p class="tt">${esc(h.titulo)}</p><p class="mt">${TIPOS[h.tipo].n} · ${meta}</p></div>${btn||''}</div>`;
+/* Mi día: filas como D2 / DC2 */
+function rowH(h,btn,num){
+ const meta=h.estado==='espera'?`${h.min!=null?'le quedan '+quedan(h)+' min':`sin límite · llevabas ${Math.max(1,Math.round(h.usado))} min`}`:h.estado==='luego'?(h.deAyer?'de ayer'+(h.pista?' · '+esc(h.pista):''):`apuntado a las ${hm(h.t0)}`):h.estado==='suelto'?`desde las ${hm(h.finT||h.t0)}${h.frase?' · «'+esc(h.frase)+'»':''}`:'';
+ return `<div class="row">${num?`<span class="num">${num}</span>`:''}<span class="dot" style="background:${TIPOS[h.tipo].c}"></span><div class="b"><p class="tt">${esc(h.titulo)}</p><p class="mt">${tword(h.tipo)} · ${meta}</p></div>${btn||''}</div>`;
 }
-function grupo(key,icon,lab,items,btnFn){
+function grupo(key,icon,lab,items,btnFn,numbered){
  if(!items.length)return'';
  const open=S.ver[key];const shown=open?items:items.slice(0,3);
- return `<p class="sec-h"><span>${icon}</span>${lab}<span class="n">${items.length}</span></p>${shown.map(h=>rowH(h,btnFn&&btnFn(h))).join('')}${items.length>3&&!open?`<button class="more" data-a="vermas" data-g="${key}">Ver ${items.length-3} más ⌄</button>`:''}`;
+ return `<p class="sec-h"><span>${icon}</span>${lab}<span class="n">${items.length}</span></p>${shown.map((h,i)=>rowH(h,btnFn&&btnFn(h),numbered?i+1:0)).join('')}${items.length>3&&!open?`<button class="more" data-a="vermas" data-g="${key}">Ver ${items.length-3} más ⌄</button>`:''}`;
 }
 function miDia(){
  const luego=S.hilos.filter(h=>h.estado==='luego'&&h.dia===0);
  const sueltos=S.hilos.filter(h=>h.estado==='suelto'&&h.dia===0);
- const ayer=S.hilos.filter(h=>h.estado==='suelto'&&h.dia<0);
+ const otros=S.hilos.filter(h=>h.estado==='suelto'&&h.dia<0);
  const vuelves=S.pila.slice().reverse().map(get);
  const hechas=S.hilos.filter(h=>h.estado==='hecho'&&h.dia===0);
  const manana=S.hilos.filter(h=>h.estado==='manana');
  const perd=S.hilos.filter(h=>h.estado==='perdido');
- const nAbiertos=abiertos().length;
+ const nAb=abiertos().length;
  const badge=luego.length+sueltos.length;
  let body='';
- if(S.vista==='pila'){
-  if(nAbiertos>=15&&!S.overDismiss)body+=`<div class="over"><p class="mid" style="margin:0">Hoy tienes mucho abierto: ${nAbiertos} cosas</p><p class="sm" style="margin:4px 0 0;font-size:14px">No pasa nada. En un minuto lo dejamos en lo que cabe hoy.</p><div class="keys" style="margin-top:12px"><button class="k pri" data-a="ordenarconmigo">Ordenar conmigo</button><button class="k sec" data-a="overno">Ahora no</button></div></div>`;
-  body+=grupo('v','↩','VUELVES A',vuelves,h=>`<button class="k sec sm" data-a="retomar" data-id="${h.id}">Ya</button>`);
-  body+=grupo('l','◆','PARA LUEGO',luego,h=>`<button class="k sec sm" data-a="empezar" data-id="${h.id}">Empezar</button>`);
-  body+=grupo('s','○','CABOS SUELTOS',sueltos,h=>`<button class="k sec sm" data-a="retomar" data-id="${h.id}">Retomar</button>`);
-  if(ayer.length)body+=`<div class="oneline" style="margin-top:6px"><span>○</span><span style="flex:1">${ayer.length} de ayer y antes</span><button class="link" style="padding:0" data-a="revisarayer">Revisar ›</button></div>`;
-  if(manana.length)body+=`<div class="oneline" style="margin-top:8px"><span>→</span><span style="flex:1">Para mañana: ${manana.map(h=>esc(h.corto)).join(' · ')}</span></div>`;
+ if(S.verAyer){
+  const ay=S.hilos.filter(h=>h.dia===-1);
+  const sc=ay.filter(h=>h.estado!=='hecho'),hc=ay.filter(h=>h.estado==='hecho');
+  body=`<p class="sm" style="margin:14px 2px 0">Solo para mirar. Lo que quedó sin cerrar lo puedes traer a hoy.</p>${sc.length?`<p class="sec-h"><span>○</span>SIN CERRAR<span class="n">${sc.length}</span></p>${sc.map(h=>rowH(h,`<button class="k pri sm" data-a="traer" data-id="${h.id}">Traer a hoy</button>`)).join('')}`:''}${hc.length?`<p class="sec-h"><span>✓</span>HECHO<span class="n">${hc.length}</span></p><div class="oneline">${hc.map(h=>esc(cap(h.corto))).join(' · ')}</div>`:''}${!ay.length?'<div class="wait dash" style="margin-top:16px"><p class="mid">Ayer no usaste Botton</p></div>':''}`;
+ }else if(S.vista==='pila'){
+  if(nAb>=15&&!S.overDismiss)body+=`<div class="over"><p class="mid" style="margin:0;font-size:16px">Hoy tienes mucho abierto: ${nAb} cosas</p><p class="sm" style="margin:4px 0 0;font-size:14px">No pasa nada. ¿Lo miramos juntos un par de minutos?</p><div style="display:flex;gap:10px;margin-top:12px"><button class="k pri sm" data-a="ordenarconmigo">Ordenar conmigo</button><button class="k sec sm" data-a="overno">Ahora no</button></div></div>`;
+  body+=grupo('v','↩','VUELVES A · EN ESTE ORDEN',vuelves,null,true);
+  body+=grupo('l','◆','PARA LUEGO',luego,h=>`<button class="k pri sm" data-a="empezar" data-id="${h.id}">Empezar</button>`);
+  body+=grupo('s','○','CABOS SUELTOS',sueltos,h=>`<button class="k pri sm" data-a="retomar" data-id="${h.id}">Retomar</button>`);
+  if(otros.length)body+=`<button class="row" style="width:100%;text-align:left" data-a="revisarayer"><span class="ico">↺</span><div class="b"><p class="tt">De otros días · ${otros.length}</p><p class="mt">${otros.some(h=>h.dia<-1)?'Ayer y antes':'De ayer'}</p></div><span style="color:var(--mo2);font-weight:800">›</span></button>`;
+  if(manana.length)body+=`<div class="oneline" style="margin-top:6px"><span>→</span><span style="flex:1">Para mañana: ${manana.map(h=>esc(h.corto)).join(' · ')}</span></div>`;
   if(perd.length)body+=`<div class="oneline" style="margin-top:8px"><span>↺</span><span style="flex:1">Hilos perdidos: ${perd.length}</span></div>`;
   if(hechas.length)body+=`<p class="sec-h"><span>✓</span>HECHO HOY<span class="n">${hechas.length}</span></p><div class="oneline">${hechas.map(h=>esc(cap(h.corto))).join(' · ')}</div>`;
   if(!body)body=`<div class="wait dash" style="margin-top:16px"><p class="mid">Tu día está en blanco</p><p class="sm" style="margin-top:4px;font-size:14px">Lo que digas irá apareciendo aquí. No tienes que ordenarlo.</p></div>`;
- }else{
-  const hs=S.hilos.filter(h=>h.dia===0&&h.estado!=='nuevo').sort((a,b)=>a.t0-b.t0);
-  const lab={ahora:'en curso',espera:'te espera',luego:'para luego',suelto:'cabo suelto',hecho:'hecho',perdido:'perdido',manana:'mañana'};
-  body=`<div class="tl" style="margin-top:16px">${hs.map(h=>`<div class="it" style="padding-left:${h.desde?18:0}px"><span class="hr">${hm(h.t0)}</span><span class="rail" style="background:${TIPOS[h.tipo].c};opacity:${['hecho','perdido'].includes(h.estado)?.45:1}"></span><div class="bx"><p style="margin:0;font-weight:600;font-size:15px">${h.desde?'<span style="color:var(--dim)">↳ </span>':''}${esc(h.titulo)}</p><span class="pill${h.estado==='ahora'?' on':''}">${lab[h.estado]||h.estado}</span>${h.frase&&h.estado!=='hecho'?` <span class="sm">«${esc(h.frase)}»</span>`:''}</div></div>`).join('')||'<p class="sm">Aún no hay hilos hoy.</p>'}</div>`;
- }
- return `<div class="peek" id="peek"><div class="mdh"><span class="t">Mi día</span>${badge?`<span class="badge">${badge}</span>`:''}<button class="gear" data-a="gear" aria-label="Ajustes">⚙</button></div>
- <div class="seg"><button class="${S.vista==='pila'?'on':''}" data-a="tog" data-v="pila">Pila</button><button class="${S.vista==='hilos'?'on':''}" data-a="tog" data-v="hilos">Hilos</button></div></div>${body}`;
+ }else body=grafo();
+ return `<div class="peek" id="peek"><p class="when">${S.verAyer?S.ayerTxt||'Ayer':S.dia} · ${hm(S.t)}</p><div class="mdh"><span class="t">${S.verAyer?'Ayer':'Mi día'}</span>${badge&&!S.verAyer?`<span class="badge">${badge}</span>`:''}<button class="gear" data-a="gear" aria-label="Ajustes">⚙</button><span style="margin-left:auto;display:flex;gap:8px"><button class="arr" data-a="diaant" ${S.verAyer?'disabled':''}>‹</button><button class="arr" data-a="diasig" ${S.verAyer?'':'disabled'}>›</button></span></div>
+ ${S.verAyer?'':`<div class="seg"><button class="${S.vista==='pila'?'on':''}" data-a="tog" data-v="pila">Pila</button><button class="${S.vista==='hilos'?'on':''}" data-a="tog" data-v="hilos">Hilos</button></div>`}</div>${body}`;
 }
+/* Hilos: tu día es la línea; cada cosa, un hilo que sale y vuelve (D5) */
+function grafo(){
+ const g1=grafoB(30);return g1.max>3?grafoB(22).html:g1.html;
+}
+function grafoB(STEP){
+ const ev=S.log.filter(e=>e.h&&['empieza','vuelve','hecho','suelto','apunta','perdido','luego','rescateOk','checkin'].includes(e.txt)&&get(e.h)&&get(e.h).dia===0).slice().sort((a,b)=>a.t-b.t||a.i-b.i);
+ if(!ev.length)return {max:0,html:`<div class="wait dash" style="margin-top:16px"><p class="mid">Aún no hay hilos hoy</p><p class="sm" style="margin-top:4px;font-size:14px">Cuando te pongas con algo, sale un hilo de tu día.</p></div>`};
+ const X=l=>20+l*STEP, RH=56, Y=i=>28+i*RH;
+ const rows=[{t:ev[0].t,title:'Empieza el día',sub:'Libre, nada entre manos',dim:1}];
+ const lane={},parent={},seg=[],nodes=[];let active=null;const used=new Set([0]);
+ let maxL=0;const free=p=>{let l=p+1;while(used.has(l))l++;used.add(l);maxL=Math.max(maxL,l);return l};
+ const st={};
+ const lastRow={};
+ const addSeg=(id,from,to,kind)=>{if(to>from)seg.push({x:X(lane[id]),y1:Y(from),y2:Y(to),c:TIPOS[get(id).tipo].c,kind})};
+ nodes.push({k:'start',x:X(0),y:Y(0)});
+ ev.forEach(e=>{
+  const h=get(e.h);const i=rows.length;let title=h.titulo,sub='',col=null,dim=0;
+  if(e.txt==='empieza'&&lane[h.id]==null){
+   const p=active!=null?lane[active]:0;
+   if(active!=null){addSeg(active,lastRow[active],i,'on');st[active]='espera';lastRow[active]=i;nodes.push({k:'pause',x:X(lane[active]),y:Y(i)-0.01,c:TIPOS[get(active).tipo].c,soft:1})}
+   lane[h.id]=free(p);parent[h.id]=active;
+   seg.push({curve:1,x1:X(p),y1:Y(i)-RH+8,x2:X(lane[h.id]),y2:Y(i),c:TIPOS[h.tipo].c});
+   nodes.push({k:'on',x:X(lane[h.id]),y:Y(i),c:TIPOS[h.tipo].c});
+   const pa=active!=null?get(active):null;
+   sub=(h.min!=null?h.min+' min':'Sin límite')+(pa?` · ${pa.corto} espera${pa.frase?' «'+pa.frase+'»':''}`:' · abres un hilo');
+   st[h.id]='ahora';lastRow[h.id]=i;active=h.id;
+  }else if(e.txt==='empieza'||e.txt==='vuelve'){
+   if(lane[h.id]==null){lane[h.id]=free(0)}
+   if(active!=null&&active!==h.id){addSeg(active,lastRow[active],i,'on');st[active]='espera';lastRow[active]=i;nodes.push({k:'pause',x:X(lane[active]),y:Y(i),c:TIPOS[get(active).tipo].c})}
+   if(lastRow[h.id]!=null)addSeg(h.id,lastRow[h.id],i,st[h.id]==='ahora'?'on':st[h.id]==='luego'?'dash':'off');
+   if(st[h.id]==='luego'||st[h.id]==='suelto'){/* lo empiezas desde Para luego */}
+   nodes.push({k:'back',x:X(lane[h.id]),y:Y(i),c:TIPOS[h.tipo].c});
+   title=e.txt==='vuelve'?`Vuelves ${al(h.corto)}`:h.titulo;sub=h.frase?`«${h.frase}»`:(st[h.id]==='luego'?'Lo tenías para luego':'Sigues donde lo dejaste');
+   st[h.id]='ahora';lastRow[h.id]=i;active=h.id;
+  }else if(e.txt==='apunta'){
+   const p=active!=null?lane[active]:0;lane[h.id]=free(p);
+   seg.push({curve:1,x1:X(p),y1:Y(i)-RH+8,x2:X(lane[h.id]),y2:Y(i),c:TIPOS[h.tipo].c,dash:1});
+   nodes.push({k:'luego',x:X(lane[h.id]),y:Y(i)});
+   col=TIPOS[h.tipo].c;sub=active!=null?'Se te ocurre encima · para luego':'Para luego';
+   st[h.id]='luego';lastRow[h.id]=i;used.delete(lane[h.id]);lane[h.id]=null;
+  }else if(e.txt==='hecho'||e.txt==='suelto'||e.txt==='perdido'||e.txt==='luego'){
+   if(lane[h.id]==null)return;
+   addSeg(h.id,lastRow[h.id],i,st[h.id]==='ahora'?'on':st[h.id]==='luego'?'dash':'off');
+   const pid=parent[h.id];const pl=pid!=null&&lane[pid]!=null&&['espera','ahora'].includes(st[pid])?lane[pid]:0;
+   if(e.txt==='hecho'){nodes.push({k:'done',x:X(lane[h.id]),y:Y(i)});title=cap(h.corto)+', hecho';
+    const back=top();sub=back&&back.id!==h.id?`Vuelves a quien lo abrió: ${back.corto}`:'Libre: ¿ahora qué?';
+    seg.push({curve:1,x1:X(lane[h.id]),y1:Y(i)+10,x2:X(pl),y2:Y(i)+RH-8,c:TIPOS[h.tipo].c,soft:1});}
+   else if(e.txt==='suelto'){nodes.push({k:'loose',x:X(lane[h.id]),y:Y(i),c:TIPOS[h.tipo].c});title=cap(h.corto)+', suelto';sub='Queda en cabos sueltos';col=TIPOS[h.tipo].c}
+   else if(e.txt==='luego'){nodes.push({k:'luego',x:X(lane[h.id]),y:Y(i)});title=cap(h.corto)+', para luego';sub='Con sus pistas'}
+   else {nodes.push({k:'loose',x:X(lane[h.id]),y:Y(i),c:'rgba(244,238,219,.4)'});title=cap(h.corto)+', lo dejas ir';sub='A Hilos perdidos, por si vuelve';dim=1}
+   used.delete(lane[h.id]);lane[h.id]=null;st[h.id]=e.txt;if(active===h.id)active=null;
+  }else if(e.txt==='rescateOk'){
+   nodes.push({k:'back',x:X(lane[h.id]!=null?lane[h.id]:0),y:Y(i),c:TIPOS[h.tipo].c});title='¡Eso era!';sub=h.apuntes[0]?'«'+h.apuntes[0].txt+'»':h.titulo;col=TIPOS[h.tipo].c;
+  }else if(e.txt==='checkin'){
+   nodes.push({k:'ask',x:X(lane[h.id]!=null?lane[h.id]:0),y:Y(i),c:TIPOS[h.tipo].c});title=`¿Sigues con ${h.corto}?`;sub='Te pregunto, sin prisa';col=TIPOS[h.tipo].c;
+  }
+  rows.push({t:e.t,title,sub,col,dim});
+ });
+ const n=rows.length;
+ // lo que sigue abierto llega hasta ahora
+ Object.keys(st).forEach(id=>{id=+id;if(['ahora','espera','luego'].includes(st[id])&&lane[id]!=null)addSeg(id,lastRow[id],n-0.5,st[id]==='ahora'?'on':st[id]==='luego'?'dash':'off')});
+ if(active!=null)nodes.push({k:'ring',x:X(lane[active]),y:Y(lastRow[active]),c:TIPOS[get(active).tipo].c});
+ const H=Y(n-1)+40;
+ let svg=`<line x1="20" y1="28" x2="20" y2="${H-10}" stroke="#f4eedb" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>`;
+ seg.forEach(s=>{
+  if(s.curve){const my=(s.y1+s.y2)/2;svg+=`<path d="M${s.x1} ${s.y1} C${s.x1} ${my} ${s.x2} ${my} ${s.x2} ${s.y2}" fill="none" stroke="${s.c}" stroke-width="${s.dash?3:4}" stroke-linecap="round"${s.dash?' stroke-dasharray="2 7"':''}${s.soft?' stroke-opacity=".75"':''}/>`}
+  else svg+=`<line x1="${s.x}" y1="${s.y1}" x2="${s.x}" y2="${s.y2}" stroke="${s.c}" stroke-width="${s.kind==='dash'?3:4}" stroke-linecap="round"${s.kind==='off'?' stroke-opacity=".3"':''}${s.kind==='dash'?' stroke-dasharray="2 7" stroke-opacity=".6"':''}/>`;
+ });
+ const chk=(x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="#f4eedb"/><path d="M${x-5} ${y} l3.5 3.5 l6.5 -7" fill="none" stroke="#16291f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ nodes.forEach(o=>{
+  if(o.k==='start')svg+=`<circle cx="${o.x}" cy="${o.y}" r="9" fill="#16291f" stroke="#f4eedb" stroke-width="3"/>`;
+  else if(o.k==='on')svg+=`<circle cx="${o.x}" cy="${o.y}" r="9" fill="${o.c}"/>`;
+  else if(o.k==='pause')svg+=`<circle cx="${o.x}" cy="${o.y}" r="7" fill="#16291f" stroke="${o.c}" stroke-width="3"/>`;
+  else if(o.k==='back')svg+=`<circle cx="${o.x}" cy="${o.y}" r="10" fill="${o.c}"/><circle cx="${o.x}" cy="${o.y}" r="4" fill="#16291f"/>`;
+  else if(o.k==='luego')svg+=`<rect x="${o.x-8}" y="${o.y-8}" width="16" height="16" rx="3" transform="rotate(45 ${o.x} ${o.y})" fill="#16291f" stroke="rgba(244,238,219,0.62)" stroke-width="3"/>`;
+  else if(o.k==='done')svg+=chk(o.x,o.y);
+  else if(o.k==='loose')svg+=`<circle cx="${o.x}" cy="${o.y}" r="6" fill="#16291f" stroke="${o.c}" stroke-width="3"/>`;
+  else if(o.k==='ask')svg+=`<circle cx="${o.x}" cy="${o.y}" r="9" fill="#16291f" stroke="${o.c}" stroke-width="3"/><circle cx="${o.x+9}" cy="${o.y+12}" r="4" fill="#16291f" stroke="${o.c}" stroke-width="2"/>`;
+  else if(o.k==='ring')svg+=`<circle cx="${o.x}" cy="${o.y}" r="15" fill="none" stroke="${o.c}" stroke-width="2" class="pulse" style="transform-origin:${o.x}px ${o.y}px"/>`;
+ });
+ const W=20+Math.max(1,maxL)*STEP+24;
+ return {max:maxL,html:`<div class="graph" style="height:${H}px;margin-top:18px"><svg width="${W}" height="${H}" aria-hidden="true">${svg}</svg>${rows.map((r,i)=>`<div class="gr" style="left:${Math.max(W,104)}px;top:${Y(i)-20}px"><p class="sm" style="font-size:12px">${hm(r.t)}</p><p class="gt" style="${r.col?'color:'+r.col:r.dim?'color:var(--dim);font-weight:700':''}">${esc(r.title)}</p><p class="sm gs">${esc(r.sub)}</p></div>`).join('')}</div>`};
+}
+function libre(){return !cur()}
 function renderPage(){
  const pg=$('#page');const st=pg.scrollTop;
  if(!S){pg.innerHTML='';return}
- pg.innerHTML=`<div class="col"><div><p class="when" data-live="clock">${S.dia} · ${hm(S.t)}</p><h1>Ahora</h1></div>${ahoraCard()}${miDia()}${!cur()&&!S.libreQue&&!S.manana?'':''}</div>`;
+ pg.innerHTML=libre()?`<div class="col">${libreHero()}${miDia()}</div>`:`<div class="col"><div><p class="when" data-live="clock">${S.dia} · ${hm(S.t)}</p><h1>Ahora</h1></div>${ahoraCard()}${miDia()}</div>`;
  pg.scrollTop=st;
  onScroll();
 }
 function renderSticky(){
  if(!S){$('#sticky').innerHTML='';return}
  const c=cur();const t=top();
- $('#sticky').innerHTML=S?`<div class="stk">${c?`<span class="dot" style="background:${TIPOS[c.tipo].c}"></span><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.titulo)}</p><p class="sm" style="margin:1px 0 0" data-live="stk">${c.min!=null?Math.max(0,Math.ceil(rest(c)))+' min':'sin límite'}${t?' · luego, '+esc(t.corto):''}</p></div><button class="k pri sm" data-a="hecho">${t?'Ya está, vuelvo':'Ya está'}</button>`:`<span class="dot" style="background:var(--mo)"></span><div style="flex:1"><p style="margin:0;font-weight:700">Libre</p><p class="sm" style="margin:1px 0 0">${t?'te espera '+esc(t.corto):'nada esperando'}</p></div><button class="k sec sm" data-a="arriba">Ahora ⌃</button>`}</div>`:'';
+ $('#sticky').innerHTML=`<div class="stk">${c?`<span class="dot" style="background:${TIPOS[c.tipo].c}"></span><div style="flex:1;min-width:0"><p style="margin:0;font-family:Gabarito,sans-serif;font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.titulo)}</p><p style="margin:1px 0 0;font-size:12.5px;font-weight:600;color:var(--mo2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-live="stk">${stkSub()}</p></div><button class="k pri sm" data-a="hecho">${t?'Ya está, vuelvo':'Ya está'}</button>`:`<span class="dot" style="background:var(--tx)"></span><div style="flex:1"><p style="margin:0;font-family:Gabarito,sans-serif;font-weight:800;font-size:16px">Libre</p><p style="margin:1px 0 0;font-size:12.5px;font-weight:600;color:var(--mo2)">${t?'te espera '+esc(t.corto):'nada esperando'}</p></div><button class="k sec sm" data-a="arriba">Ahora ⌃</button>`}</div>`;
 }
+function stkSub(){const c=cur();const t=top();return `${c.min!=null?'quedan '+Math.max(0,Math.ceil(rest(c)))+' min':'sin límite'}${t?' · luego, '+t.corto:' · nada esperando'}`}
 function onScroll(){
  const pg=$('#page');const card=$('#ahoraCard');const peek=$('#peek');
  if(!S||!card){$('#sticky').classList.remove('on');return}
  const on=pg.scrollTop>card.offsetTop+card.offsetHeight-60;
  $('#sticky').classList.toggle('on',on);
- if(peek&&pg.scrollTop>peek.offsetTop-260&&!S._scrolled){S._scrolled=true;emit('scroll');renderCoach();hints()}
+ const bk=document.querySelector('.hero .bk');
+ const showKey=!libre()||(bk&&pg.scrollTop>bk.offsetTop+bk.offsetHeight-120);
+ $('#keyzone').classList.toggle('off',!showKey);$('#fade').classList.toggle('off',!showKey);
+ if(peek&&pg.scrollTop>peek.offsetTop-300&&!S._scrolled){S._scrolled=true;emit('scroll');renderCoach();hints()}
 }
 function renderKey(){
  const show=S&&!S.ov&&!S.noche;
- $('#keyzone').innerHTML=show?`<button class="key" id="key" aria-label="${legend()}">${keySVG(86)}</button><p class="legend">${legend()}</p>`:'';
+ $('#keyzone').innerHTML=show?`<button class="key talk" aria-label="${legend()}">${keySVG(86)}</button><p class="legend">${legend()}</p>`:'';
  $('#fade').style.display=show?'':'none';
+ onScroll();
 }
 function live(){
  if(!S)return;
@@ -600,13 +766,13 @@ function live(){
   if(r<=0&&!document.querySelector('.big[style*="tarea"]')){renderPage();renderSticky();return}
   const e=document.querySelector('[data-live=rest]');if(e&&r>0)e.innerHTML=`${Math.max(1,Math.ceil(r))}<small>min</small>`;
   const f=document.querySelector('[data-live=fill]');if(f)f.style.height=Math.max(3,Math.max(0,Math.min(1,r/c.min))*70)+'%';
-  const en=document.querySelector('[data-live=ends]');if(en&&r>0)en.textContent=`Acabas sobre las ${hm(S.t+r)}`;
+  const en=document.querySelector('[data-live=ends]');if(en&&r>0)en.textContent=top()?`↩ Vuelves a las ${hm(S.t+r)}`:`Acabas sobre las ${hm(S.t+r)}`;
  }else{const u=document.querySelector('[data-live=used]');if(u)u.innerHTML=`${Math.max(1,Math.floor(usado(c)))}<small>min</small>`}
- const s=document.querySelector('[data-live=stk]');const t=top();if(s)s.textContent=`${c.min!=null?Math.max(0,Math.ceil(r))+' min':'sin límite'}${t?' · luego, '+t.corto:''}`;
+ const s=document.querySelector('[data-live=stk]');if(s)s.textContent=stkSub();
 }
 
 /* --- overlays --- */
-function autoBar(o){return o.auto?`<span class="auto"><i style="animation-duration:6s"></i></span>`:''}
+function autoBar(o){return o.auto?`<div class="abar"><i style="animation-duration:6s"></i></div>`:''}
 function renderOv(){
  const el=$('#ov');
  if(!S){el.innerHTML=inicioHTML();return}
@@ -620,172 +786,178 @@ let autoT=null;
 function armAuto(o){clearTimeout(autoT);if(o&&o.auto){const k=o.k;autoT=setTimeout(()=>{if(S&&S.ov===o&&o.auto){if(k==='prop')aceptarProp();else if(k==='encima'){o.urg?encimaYa():encimaApunta()}else if(k==='aparte')aparteApunta();render()}},6000)}}
 function ovIntro(o){
  return `<div class="full"><div class="in" style="justify-content:center"><p class="lab" style="color:var(--mo2)">HISTORIA ${STORY.n} DE ${STORIES.length}</p><p class="prop-t" style="font-size:38px">${esc(STORY.titulo)}</p><p class="why" style="font-size:17px">${esc(STORY.ctx)}</p>
- <div class="box"><p class="lab" style="margin-bottom:8px">CÓMO SE JUEGA</p><p style="margin:0;font-size:15px;line-height:1.5;color:var(--dim)">Arriba te digo qué hacer en cada paso. La tecla de abajo se mantiene pulsada: aparecen frases para decir, o escribes la tuya. El reloj corre deprisa${'' }; con ⏩ lo adelantas.</p></div>
+ <div class="demo-box"><p class="lab" style="margin-bottom:8px">INSTRUCCIONES DE LA DEMO</p><ul style="margin:0;padding-left:18px;font-size:15px;line-height:1.5;color:var(--dim)"><li>Arriba verás qué hacer en cada paso.</li><li>Mantén pulsada la tecla para hablar. ${dict?'Puedes dictar de verdad, tocar una frase o escribir la tuya.':'En esta demo no se dicta: tocas una frase o escribes la tuya.'}</li><li>Lo que va en un recuadro de rayas es solo de la demo; en la app no aparece.</li><li>El reloj va diez veces más rápido. Con ⏩ saltas al siguiente aviso.</li></ul></div>
  <div class="keys" style="margin-top:8px"><button class="k pri" data-a="go">Empezar</button></div><button class="link" data-a="menu">‹ Otras historias</button></div></div>`;
 }
+/* Escuchando (NC2). Las frases para tocar son solo de la demo */
 function ovEscucha(o){
  const c=cur();
- const ctx=c?`Con: ${esc(c.titulo)} · ${hm(S.t)}`:`Libre · ${S.diaCorto}, ${hm(S.t)}`;
+ const ctx=o.resp?`Contestas · ${esc(o.resp.titulo)}`:c?`Con: ${esc(c.titulo)} · ${hm(S.t)}`:`Libre · ${S.diaCorto}, ${hm(S.t)}`;
  const words=(o.txt||'').split(/\s+/).filter(Boolean);
- return `<div class="full"><div class="in" style="padding-bottom:170px">
- <div style="display:flex;align-items:center;gap:8px"><span style="color:var(--tarea);font-weight:700">●</span><span style="font-weight:700">Escuchando…</span><button class="link" style="margin-left:auto;padding:4px" data-a="cancelar">Cancelar</button></div>
+ return `<div class="full"><div class="in" style="gap:12px;padding-bottom:${o.write?40:250}px">
+ <div style="display:flex;align-items:center;gap:8px"><span style="color:var(--mo);font-size:12px">●</span><span style="font-weight:700;color:var(--mo2)">${o.write?'Escribe lo que dirías':'Escuchando…'}</span><button class="link" style="margin-left:auto;padding:4px;color:var(--dim);font-weight:500" data-a="cancelar">Cancelar</button></div>
  <p class="sm" style="margin:-6px 0 0">${ctx}</p>
- <div class="tr">${words.length?words.map((w,i)=>`<span style="animation-delay:${o.typing?0:0}s">${esc(w)}</span>`).join(''):`<span class="ph">${dict?'Habla o elige una frase…':'Elige una frase o escribe la tuya…'}</span>`}</div>
- ${o.busy?'':`<p class="lab">PRUEBA A DECIR</p><div class="chips">${o.chips.map((ch,i)=>`<button class="say${i<o.star?' star':''}" data-a="chip" data-i="${i}"><b>“</b><span>${esc(ch)}</span></button>`).join('')}</div>
- <div class="inp"><input id="inp" placeholder="⌨ Escribe lo que dirías…" autocomplete="off" enterkeyhint="send"><button class="k pri sm" data-a="enviar">Decir</button></div>
- ${dict?`<button class="k sec" data-a="dictar">${o.dict?'■ Parar de dictar':'🎙 Dictar de verdad'}</button>`:''}`}
+ <div class="tr">${words.length?words.map(w=>`<span>${esc(w)}</span>`).join(''):`<span class="ph">…</span>`}</div>
+ ${o.busy?'':`<div class="demo-box">${o.write?`<div class="inp" style="margin-bottom:12px"><input id="inp" placeholder="Escribe lo que dirías…" autocomplete="off" enterkeyhint="send"><button class="k pri sm" data-a="enviar">Decir</button></div>`:''}<p class="lab" style="margin-bottom:8px">SOLO EN LA DEMO · ${o.write?'O TOCA UNA FRASE':'TOCA LO QUE DIRÍAS'}</p><div class="chips">${o.chips.map((ch,i)=>`<button class="say${i<o.star?' star':''}" data-a="chip" data-i="${i}"><b>“</b><span>${esc(ch)}</span></button>`).join('')}</div>
+  ${dict?`<button class="k sec" style="margin-top:10px;width:100%" data-a="dictar">${o.dict?'■ Parar de dictar':'🎙 Dictar de verdad'}</button>`:''}</div>`}
  </div>
- <div style="position:absolute;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none"><div class="wv">${Array.from({length:9},(_,i)=>`<i style="animation-delay:${(i%5)*.12}s"></i>`).join('')}</div><div class="key down">${keySVG(86)}</div></div></div>`;
+ ${o.write?'':`<div style="position:absolute;left:0;right:0;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:4px"><div class="wv">${Array.from({length:13},(_,i)=>`<i style="animation-delay:${(i%5)*.12}s"></i>`).join('')}</div><div class="bk" style="width:180px;height:150px"><span class="ring r1"></span><div class="key down" style="width:110px;height:110px">${keySVG(110)}</div></div><p class="legend">Suelta la tecla cuando acabes</p><button class="link" style="color:var(--dim);font-weight:500" data-a="escribir">Prefiero escribirlo</button></div>`}</div>`;
 }
+/* Propuesta (NC3, NC6) */
 function ovProp(o){
  const c=cur();const n=o.n;
  const deja=o.deja&&o.deja.id?get(o.deja.id):null;
  const espera=deja||c;
  const tk=[5,10,15,30];
- const tiempoTxt=o.min==null?`<em>sin límite</em> para ${esc(low(n.titulo))}.`:`Te doy <em>${minTxt(o.min)}</em> para ${esc(low(n.titulo))}.`;
+ const tiempoTxt=o.min==null?`<em>Sin límite</em> para ${esc(low(n.titulo))}.`:`Te doy <em>${minTxt(o.min)}</em> para ${esc(low(n.titulo))}.`;
+ const frase=o.deja&&o.deja.frase?o.deja.frase:espera&&espera.frase;
+ const topChip=espera?`<div class="said"><span class="q" style="background:var(--mo)">✓</span><div style="min-width:0"><p style="margin:0;font-size:14px;font-weight:600">${esc(cap(espera.corto))} te espera${espera.min!=null?' · le quedan '+quedan(espera)+' min':''}</p><p class="sm" style="margin:1px 0 0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${frase?'«'+esc(frase)+'»':'donde lo dejas'}</p></div></div>`:`<div class="said"><span class="q">“</span><div style="min-width:0"><p style="margin:0;font-size:14px;font-weight:600">Has dicho</p><p class="sm" style="margin:1px 0 0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">«${esc(o.raw)}»</p></div></div>`;
  return `<div class="full"><div class="in">
- <div class="said"><span class="q">“</span><div style="min-width:0"><p style="margin:0;font-size:14px;font-weight:600">Has dicho</p><p class="sm" style="margin:1px 0 0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">«${esc(o.raw)}»</p></div></div>
+ ${topChip}
  <div><p class="prop-h">${SPARK} Mi propuesta</p><p class="prop-t">${tiempoTxt}</p><p class="why">${esc(o.min===o.mia?n.r:'Hecho, como dices. Si se alarga, te pregunto.')}</p>
- <button class="chip" style="margin-top:12px" data-a="tipo"><span class="dot" style="background:${TIPOS[n.tipo].c}"></span>${TIPOS[n.tipo].n} · <span style="color:var(--mo2)">cambiar</span></button></div>
- ${espera?`<div class="wait"><p class="sm">↩ Al acabar vuelves a</p><p class="mid" style="margin-top:2px">${esc(espera.titulo)}</p>${o.deja&&o.deja.frase?`<p class="quote" style="margin-top:4px">«${esc(o.deja.frase)}»</p>`:`<p class="sm" style="margin-top:3px">te espera donde lo dejas</p>`}</div>`:''}
- <div><p class="lab" style="margin-bottom:10px">¿MEJOR OTRO TIEMPO?</p><div class="tgrid">${tk.map(m=>`<button class="tk${o.min===m?' on':''}" data-a="t" data-v="${m}">${m}<small>${o.mia===m?'mi idea':'min'}</small></button>`).join('')}<button class="tk${o.min!=null&&!tk.includes(o.min)?' on':''}" data-a="otro">…<small>${o.min!=null&&!tk.includes(o.min)?o.min+' min':'otro'}</small></button></div>
+ <button class="chip" style="margin-top:12px" data-a="tipo"><span class="dot" style="background:${TIPOS[n.tipo].c}"></span>${TIPOS[n.tipo].n} <span style="color:var(--dim);font-weight:500">· cambiar</span></button></div>
+ <div><p class="sm" style="margin:0 0 10px;font-size:14px">¿Mejor otro tiempo?</p><div class="tgrid">${tk.map(m=>`<button class="tk${o.min===m?' on':''}" data-a="t" data-v="${m}">${m}<small>${o.mia===m?'mi idea':'min'}</small></button>`).join('')}<button class="tk${o.min!=null&&!tk.includes(o.min)?' on':''}" data-a="otro">…<small>${o.min!=null&&!tk.includes(o.min)?o.min+' min':'otro'}</small></button></div>
  ${o.otro?`<div class="inp" style="margin-top:10px"><input id="otroInp" type="number" inputmode="numeric" min="1" max="600" placeholder="Minutos"><button class="k pri sm" data-a="otrook">Vale</button></div>`:''}
- <button class="link" style="display:block;margin:6px auto 0${o.min==null?';color:var(--tx)':''}" data-a="sint">${o.min==null?'✓ Sin tiempo: te pregunto cómo vas':'Sin tiempo: ya te preguntaré cómo vas'}</button></div>
- <div style="margin-top:auto"><div class="keys"><button class="k pri" data-a="ok" style="height:58px;font-size:17px">Vale, empiezo${autoBar(o)}</button></div>
- <p class="sm" style="text-align:center;margin:12px 0 0">${o.auto?'Si no tocas nada, arranca sola en 6 s':'Cuando quieras'}</p><button class="link" style="display:block;margin:0 auto" data-a="cancelar">Cancelar</button></div>
+ <button class="link" style="display:block;margin:10px auto 0;font-weight:500;color:${o.min==null?'var(--tx)':'var(--dim)'}" data-a="sint">${o.min==null?'✓ Sin tiempo: ya te preguntaré cómo vas':'Sin tiempo: ya te preguntaré cómo vas'}</button></div>
+ <div style="margin-top:auto"><div class="keys"><button class="k pri" data-a="ok" style="height:58px;font-size:17px">Vale, empiezo</button></div>${autoBar(o)}
+ <p class="sm" style="text-align:center;margin:8px 0 0">${o.auto?'Si no tocas nada, arranca sola en 6 s':'&nbsp;'}</p></div>
  </div></div>`;
 }
+/* hoja sobre Ahora, con asa (NC9, DN3, EN3, ID3, RS2, QB2) */
+function sheetOver(inner,extra){return `<div class="dim" data-a="nada"></div><div class="sheet2"><span class="grab"></span>${inner}</div>${extra||''}`}
+const choice3=(sel,act,extra,opts)=>`<div class="choice">${(opts||[['hecho','Hecho'],['espera','Me espera'],['suelto','Lo suelto']]).map(([v,l])=>`<button class="${sel===v?'on':''}" data-a="${act}" data-v="${v}"${extra||''}>${sel===v?'✓ ':''}${l}</button>`).join('')}</div>`;
+/* Vuelta (AV5 cuando se acaba el tiempo; NC9 cuando dices «ya está») */
 function ovVuelta(o){
  const h=get(o.id);const p=o.prev&&get(o.prev.id);
  const r=rest(h);
- return `<div class="full"><div class="in">
- <div><p class="when">${S.dia} · ${hm(S.t)}</p><h1>Vuelta</h1></div>
- ${p?(o.prev.hecho?`<div class="said"><span class="q" style="background:var(--idea)">✓</span><p style="margin:0;font-weight:600">${esc(cap(p.corto))}, hecho · ${Math.max(1,Math.round(p.usado))} min</p></div>`:
- `<div class="box"><p class="mid" style="margin:0">¿Y ${esc(p.corto)}?</p><p class="sm" style="margin:3px 0 0;font-size:14px">He marcado lo que creo. Cambia lo que no sea.</p><div class="choice">${[['hecho','Hecho'],['espera','Me espera'],['suelto','Lo suelto']].map(([v,l])=>`<button class="${o.sel===v?'on':''}" data-a="prevsel" data-v="${v}">${o.sel===v?'✓ ':''}${l}</button>`).join('')}</div></div>`):''}
- <div class="card" style="padding:20px"><p class="lab" style="color:var(--mo2)">VUELVES A</p>${typeLine(h.tipo)}<p class="ttl" style="font-size:28px">${esc(h.titulo)}</p>
- <p class="sm" style="margin:12px 0 0">Donde lo dejaste · ${h.min!=null?`te quedan ${Math.max(1,Math.ceil(r))} min`:`llevabas ${Math.max(1,Math.round(h.usado))} min`}</p>
- <p class="quote" style="margin:4px 0 0;font-size:17px">${h.frase?'«'+esc(h.frase)+'»':'No me dijiste dónde lo dejabas. No pasa nada.'}</p>
- <div class="apunte" style="margin-top:14px"><p class="sm" style="margin:0">Primer paso, pequeño</p><p style="margin:3px 0 0;font-weight:600">${esc(h.paso||(h.tipo==='idea'?'Relee tu último apunte.':h.tipo==='conversacion'?'Mira lo último que hablasteis.':'Empieza por lo que tengas más a mano.'))}</p></div></div>
- <div style="margin-top:auto"><div class="keys"><button class="k pri" data-a="vuelvo" style="height:58px;font-size:17px">Vuelvo</button></div><button class="link" style="display:block;margin:8px auto 0" data-a="ahorano">Ahora no</button></div>
- </div></div>`;
+ const pend=o.prev&&o.prev.pend;
+ const head=pend?`<p class="lab" style="color:var(--mo2)">TOCA VOLVER</p><p class="sh-t">¿Y ${esc(p.corto)}?</p><p class="sm" style="margin:4px 0 0;font-size:14px">Diría que está hecho. Cámbialo si no.</p>${choice3(o.sel,'prevsel')}`
+  :`${p?`<p class="sm" style="margin:0 0 10px;font-size:14px;display:flex;gap:8px;align-items:center"><span class="okb">✓</span>${esc(cap(p.corto))}, hecho · ${Math.max(1,Math.round(p.usado))} min</p>`:''}<p class="lab" style="color:var(--mo2)">VUELVES A</p><p class="sh-t">${esc(h.titulo)}</p>`;
+ const card=`<div class="card vcard" style="padding:16px;margin-top:16px">${h.min!=null?vasoSq(quedan(h),r/h.min,64):vasoSq('∞',1,64)}<div style="flex:1;min-width:0"><p class="sm" style="margin:0">${pend?'Vuelves a':'Donde lo dejaste'} · ${h.min!=null?`te quedan ${quedan(h)} min`:`llevabas ${Math.max(1,Math.round(h.usado))} min`}</p>${pend?`<p class="mid" style="margin:2px 0 0;font-size:19px">${esc(h.titulo)}</p>`:''}<p class="frs" style="${pend?'':'font-size:17px;font-weight:800;font-family:Gabarito,sans-serif'}">${h.frase?'«'+esc(h.frase)+'»':'No me dijiste dónde lo dejabas'}</p></div></div>`;
+ const paso=`<div class="wait dash" style="margin-top:14px"><p class="sm">Primer paso, pequeño</p><p class="mid" style="margin-top:2px;font-size:16px">${esc(h.paso||(h.tipo==='idea'?'Relee tu último apunte.':h.tipo==='conversacion'?'Mira lo último que hablasteis.':'Empieza por lo que tengas más a mano.'))}</p></div>`;
+ return sheetOver(`${head}${card}${paso}<div class="keys" style="margin-top:18px"><button class="k pri" data-a="vuelvo">Vuelvo</button>${pend?`<button class="k sec" data-a="mas5prev">+5 min ${esc(al(p.corto))}</button>`:`<button class="k sec" data-a="ahorano">Ahora no</button>`}</div>`);
 }
+/* Ordenar (DN3) */
 function ovOrdenar(o){
  const h=get(o.id);
- return `<div class="full"><div class="in">
- <div><p class="when">${S.dia} · ${hm(S.t)}</p><h1>Ordenar</h1></div>
- <div class="said" style="background:rgba(242,182,50,.14)"><span class="q" style="background:var(--mo)">▸</span><div><p class="lab" style="color:var(--mo2)">YA VA</p><p style="margin:2px 0 0;font-weight:700;font-size:16px">${esc(h.titulo)}</p><p class="sm" style="margin:1px 0 0">${h.min!=null?minTxt(h.min):'sin límite'} · ya está corriendo</p></div></div>
- <div><p class="mid" style="margin:0;font-size:20px">¿Cómo dejo lo que tenías abierto?</p><p class="sm" style="margin:4px 0 0;font-size:14px">He marcado lo que creo. Cambia lo que no sea.</p></div>
- ${o.items.map((it,i)=>{const x=get(it.id);return `<div class="box"><p style="margin:0;font-weight:700;font-size:16px;display:flex;gap:8px;align-items:center"><span class="dot" style="background:${TIPOS[x.tipo].c}"></span>${esc(x.titulo)}</p><p class="sm" style="margin:3px 0 0">${x.min==null?`sin límite · llevabas ${Math.max(1,Math.round(x.usado))} min`:`en pausa desde las ${hm(x.pausaT||x.t0)} · le quedaban ${Math.max(1,Math.ceil(rest(x)))} min`}</p><div class="choice">${[['hecho','Hecho'],['espera','Me espera'],['suelto','Lo suelto']].map(([v,l])=>`<button class="${it.sel===v?'on':''}" data-a="ordsel" data-i="${i}" data-v="${v}">${it.sel===v?'✓ ':''}${l}</button>`).join('')}</div></div>`}).join('')}
- <p class="sm" style="text-align:center">Si no contestas, lo dejo todo esperando.</p>
- <div style="margin-top:auto"><div class="keys"><button class="k pri" data-a="ordok" style="height:58px;font-size:17px">Listo</button></div><button class="link" style="display:block;margin:8px auto 0" data-a="ordno">Ahora no</button></div>
- </div></div>`;
+ return sheetOver(`<div class="card vcard" style="padding:14px">${h.min!=null?vasoSq(h.min,1,58,1):vasoSq('∞',1,58,1)}<div><p class="lab" style="color:var(--mo2)">YA VA</p><p class="mid" style="margin:2px 0 0;font-size:19px">${esc(h.titulo)}</p><p class="sm" style="margin:1px 0 0">${h.min!=null?minTxt(h.min)+', mi idea':'sin límite'}</p></div></div>
+ <p class="sh-t" style="font-size:24px;margin-top:18px">¿Cómo dejo lo que tenías abierto?</p><p style="margin:6px 0 0;font-size:13.5px;color:var(--mo2)">✦ He marcado lo que creo. Cambia lo que no sea.</p>
+ ${o.items.map((it,i)=>{const x=get(it.id);return `<div class="card" style="padding:14px;margin-top:12px;border-radius:22px"><p style="margin:0;font-weight:700;font-size:16px;display:flex;gap:8px;align-items:center"><span class="dot" style="background:${TIPOS[x.tipo].c}"></span>${esc(x.titulo)}</p><p class="sm" style="margin:3px 0 0 17px">${x.min==null?`sin límite · llevabas ${Math.max(1,Math.round(x.usado))} min`:`en pausa desde las ${hm(x.pausaT||x.t0)} · le quedaban ${quedan(x)} min`}</p>${choice3(it.sel,'ordsel',` data-i="${i}"`)}</div>`}).join('')}
+ <p class="sm" style="margin:12px 0 0">Si no contestas, lo dejo todo esperando.</p>
+ <div class="keys" style="margin-top:14px"><button class="k pri" data-a="ordok">Listo</button><button class="k sec" data-a="ordno">Ahora no</button></div>`);
 }
-function sheet(inner){return `<div class="dim" data-a="nada"></div><div class="sheet">${inner}</div>`}
 function ovEncima(o){
  const c=cur();const n=o.n;
- return sheet(`<p class="lab" style="color:var(--mo2)">ALGO MÁS</p><p class="prop-t" style="font-size:30px;margin-top:6px">${o.urg?'¿Te pones ya?':'¿Te lo apunto y sigues?'}</p>
- <p class="sm" style="margin:6px 0 0">${esc(c.titulo)}${c.min!=null?` · quedan ${Math.max(1,Math.ceil(rest(c)))} min`:''}</p>
- <div class="said" style="margin-top:14px"><span class="q">“</span><div><p style="margin:0;font-size:14px;font-weight:600">Has dicho</p><p class="sm" style="margin:1px 0 0">«${esc(n.titulo)}»</p></div></div>
- <button class="chip" style="margin-top:12px"><span class="dot" style="background:${TIPOS[n.tipo].c}"></span>${TIPOS[n.tipo].n}</button>
- <p class="why" style="font-size:15px">${o.urg?`Suena a que corre prisa. Te pones ya y ${esc(c.corto)} te espera.`:`No suena urgente. Te lo apunto para luego y sigues con ${esc(c.corto)}.`}</p>
- <div class="vcol" style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
- <button class="k ${o.urg?'sec':'pri'}" data-a="encapunta" style="height:54px">Apúntalo y sigo${o.urg?'':' · mi idea'}${o.urg?'':autoBar(o)}</button>
- <button class="k ${o.urg?'pri':'sec'}" data-a="encya" style="height:54px">Me pongo ya${o.urg?' · mi idea':''}${o.urg?autoBar(o):''}</button></div>
- <p class="sm" style="text-align:center;margin:14px 0 0">${o.auto?(o.urg?'Si no tocas nada, te pones en 6 s.':'Si no tocas nada, lo apunto en 6 s.'):''}</p>`);
+ return sheetOver(`<p class="lab" style="color:var(--mo2)">ALGO MÁS</p><p class="sh-t">${o.urg?'¿Te pones ya?':'¿Te lo apunto y sigues?'}</p>
+ <p class="sm" style="margin:4px 0 0;font-size:14px">${esc(c.titulo)}${c.min!=null?` · quedan ${quedan(c)} min`:''}</p>
+ <div class="card" style="padding:16px 18px;margin-top:16px"><p class="sm" style="margin:0">Has dicho</p><p class="mid" style="margin:2px 0 0;font-size:21px">«${esc(n.titulo)}»</p><p style="margin:6px 0 0;font-size:13.5px;font-weight:600;display:flex;gap:6px;align-items:center"><span class="dot" style="background:${TIPOS[n.tipo].c}"></span>${TIPOS[n.tipo].n} <span style="color:var(--dim);font-weight:500">· cambiar</span></p>
+ <p class="why" style="font-size:15px;margin-top:12px">${o.urg?`Suena a que corre prisa. Te pones ya y ${esc(c.corto)} te espera.`:`No suena urgente. Te lo apunto para luego y sigues con ${esc(c.corto)}.`}</p></div>
+ <div class="vcol" style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+ <button class="k ${o.urg?'sec':'pri'}" data-a="encapunta" style="height:54px">Apúntalo y sigo${o.urg?'':'<span class="mi">mi idea</span>'}</button>
+ <button class="k ${o.urg?'pri':'sec'}" data-a="encya" style="height:54px">Me pongo ya${o.urg?'<span class="mi">mi idea</span>':''}</button></div>
+ <p class="sm" style="margin:12px 0 0">${o.urg?'Si no tocas nada, te pones en 6 s.':'Si no tocas nada, lo apunto en 6 s.'}</p>${autoBar(o)}`);
 }
 function ovAparte(o){
  const c=cur();
- return sheet(`<p class="lab" style="color:var(--mo2)">ESTO SUENA A OTRA COSA</p><p class="prop-t" style="font-size:30px;margin-top:6px">¿Lo apunto aparte?</p>
- <p class="sm" style="margin:6px 0 0">${esc(c.titulo)} · ${TIPOS[c.tipo].n.toLowerCase()}</p>
- <div class="said" style="margin-top:14px"><span class="q">“</span><div><p style="margin:0;font-size:14px;font-weight:600">Has dicho</p><p class="sm" style="margin:1px 0 0">«${esc(o.txt)}»</p></div></div>
- <p class="why" style="font-size:15px">No parece de ${esc(c.corto)}. Te lo apunto para luego y sigues con tu ${c.tipo==='idea'?'idea':'conversación'}.</p>
- <div class="vcol" style="display:flex;flex-direction:column;gap:14px;margin-top:16px"><button class="k pri" data-a="apaparte" style="height:54px">Apúntalo para luego · mi idea${autoBar(o)}</button><button class="k sec" data-a="apesta" style="height:54px">Es de ${c.tipo==='idea'?'esta idea':'esta llamada'}</button></div>
- <p class="sm" style="text-align:center;margin:14px 0 0">Si no tocas nada, lo apunto para luego en 6 s y sigues.</p>`);
+ return sheetOver(`<p class="lab" style="color:var(--mo2)">ESTO SUENA A OTRA COSA</p><p class="sh-t">¿Lo apunto aparte?</p>
+ <p class="sm" style="margin:4px 0 0;font-size:14px">${esc(c.titulo)} · ${TIPOS[c.tipo].n.toLowerCase()}</p>
+ <div class="card" style="padding:16px 18px;margin-top:16px"><p class="sm" style="margin:0">Has dicho</p><p class="mid" style="margin:2px 0 0;font-size:21px">«${esc(o.txt)}»</p><p class="why" style="font-size:15px;margin-top:12px">No parece ${esc(del_(c.corto))}. Te lo apunto para luego y sigues con tu ${c.tipo==='idea'?'idea':'conversación'}.</p></div>
+ <div class="vcol" style="display:flex;flex-direction:column;gap:12px;margin-top:16px"><button class="k pri" data-a="apaparte" style="height:54px">Apúntalo para luego<span class="mi">mi idea</span></button><button class="k sec" data-a="apesta" style="height:54px">Es de ${c.tipo==='idea'?'esta idea':'esta llamada'}</button></div>
+ <p class="sm" style="margin:12px 0 0">Si no tocas nada, lo apunto para luego en 6 s y sigues.</p>${autoBar(o)}`);
 }
+/* ¿Sigues? / ¿Has perdido el hilo? (AV7, AV8): el aviso, con sus botones */
 function ovCheckin(o){
  const h=get(o.id);
- if(o.m==='perdido')return sheet(`<p class="lab" style="color:var(--mo2)">BOTTON · ${hm(S.t)}</p><p class="prop-t" style="font-size:30px;margin-top:6px">¿Has perdido el hilo con ${esc(h.corto)}?</p><p class="why" style="font-size:15px">Llevas ${Math.round(usado(h))} min. Te ayudo a retomarlo, o lo soltamos.</p>
- <div class="vcol" style="display:flex;flex-direction:column;gap:12px;margin-top:16px"><button class="k pri" data-a="ckayuda">Ayúdame a retomarlo</button><div class="keys"><button class="k sec" data-a="ckya">Ya está</button><button class="k sec" data-a="cksuelto">Lo suelto</button></div></div>
- <p class="sm" style="margin:14px 0 0">Si tampoco respondes a esto, queda como cabo suelto en Mi día. Nada se pierde.</p>`);
- const fin=o.m==='fin';
- return sheet(`<p class="lab" style="color:var(--mo2)">BOTTON · ${hm(S.t)}</p><p class="prop-t" style="font-size:30px;margin-top:6px">¿Sigues con ${esc(h.corto)}?</p><p class="why" style="font-size:15px">${fin?`Eran ${h.min} min. Sin prisa: dime cómo va.`:`Llevas ${Math.round(usado(h))} min. Sin prisa: dime cómo va.`}</p>
- <div class="keys" style="margin-top:16px"><button class="k pri" data-a="cksigo">Sigo</button><button class="k sec" data-a="ckya">Ya está</button><button class="k sec" data-a="cktarde">Más tarde</button></div>
- <p class="sm" style="margin:14px 0 0">Si no respondes, no pasa nada: te vuelvo a preguntar más tarde, cada vez más espaciado.</p>`);
+ const per=o.m==='perdido';
+ const title=per?`¿Has perdido el hilo con ${h.corto}?`:`¿Sigues con ${h.corto}?`;
+ const body=per?`Llevas ${Math.round(usado(h))} min. Te ayudo a retomarlo, o lo soltamos.`:o.m==='fin'?`Eran ${h.min} min. Sin prisa: dime cómo va.`:`Llevas ${Math.round(usado(h))} min. Sin prisa: dime cómo va.`;
+ const btns=per?[['ckayuda','Ayúdame a retomarlo'],['ckya','Ya está'],['cksuelto','Lo suelto']]:[['cksigo','Sigo'],['ckya','Ya está'],['cktarde','Más tarde']];
+ return `<div class="dim" data-a="nada" style="background:rgba(8,18,13,.82)"></div><div class="nwrap"><div class="notif"><div style="display:flex;gap:10px;align-items:center"><span class="ic">${keySVG(30,RET)}</span><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700;font-size:15px">${esc(title)}</p><p style="margin:1px 0 0;font-size:14px;opacity:.8">${esc(body)}</p></div><span style="font-size:12.5px;opacity:.55;align-self:flex-start">ahora</span></div>${btns.map(([a,l])=>`<button class="nbtn" data-a="${a}">${l}</button>`).join('')}</div><p class="nfoot">${per?'Si tampoco respondes a esto, queda como cabo suelto en Mi día. Nada se pierde.':'Si no respondes, no pasa nada: te vuelvo a preguntar más tarde, cada vez más espaciado.'}</p></div>`;
 }
+/* teclas de contestar dentro de las hojas (RS, QB) */
+function talkBar(){return `<div class="talkbar"><div style="width:62px"></div><div style="display:flex;flex-direction:column;align-items:center;gap:2px"><button class="key talk" style="width:70px;height:70px">${keySVG(70)}</button><p class="legend" style="font-size:13px">Mantén pulsada y contesta</p></div><button class="chip" data-a="escribir2" style="align-self:center">⌨ Escribir</button></div>`}
+const stepRow=(n,cls,lab,val)=>`<div class="srow ${cls}"><span class="num">${n}</span><div style="flex:1;min-width:0"><p class="sm" style="margin:0;font-size:12px">${lab}</p>${val}</div></div>`;
+/* Escalera de rescate (RS2–RS7, RI2–RI5) */
 function ovRescate(o){
  const h=get(o.id);const P=pistasDe(h);
  const conv=h.tipo==='conversacion';
- const st=[];
- const k=(n,cls,lab,inner)=>`<div class="step ${cls}"><span class="num">${n}</span><div class="bx"><p class="lab" style="margin-bottom:4px">${lab}</p>${inner}</div></div>`;
  const ideaMode=h.tipo==='idea'&&h.apuntes.length;
- const s1=ideaMode?`<div>${h.apuntes.slice(0,2).map(a=>`<p class="quote" style="margin:0 0 4px">«${esc(a.txt)}» <span class="sm">· ${hm(a.t)}</span></p>`).join('')}</div>`:`<p class="quote" style="font-size:17px">«${esc(P.frase)}»</p>`;
- if(o.paso===1)st.push(k(1,'now',ideaMode?'TUS APUNTES, EL ÚLTIMO ARRIBA':`LO QUE DIJISTE A LAS ${P.fraseHora}`,s1+`<p class="sm" style="margin-top:8px;font-size:13.5px">${esc(ideaMode?'Empiezo por lo que ya escribiste.':P.fraseNota)}</p>`));
- else st.push(k(1,'past',ideaMode?'TUS APUNTES':'LO QUE DIJISTE',ideaMode?`<p class="sm">${h.apuntes.slice(0,2).map(a=>esc(a.txt)).join(' · ')}</p>`:`<p class="quote">«${esc(P.frase)}»</p>`));
- if(o.paso>=2){const a=P.antes;const inner=a?`<p class="sm" style="font-size:14px">${esc(a.lab)}</p><p class="quote" style="font-size:16px;margin-top:2px">«${esc(a.txt)}»</p>${a.nota?`<p class="sm" style="margin-top:6px">${esc(a.nota)}</p>`:''}`:'<p class="sm">No tengo mucho de entonces: fue lo primero del día.</p>';
-  st.push(k(2,o.paso===2?'now':'past','QUÉ PASABA ENTONCES',o.paso===2?inner+'<p class="sm" style="margin-top:8px;font-size:12.5px">Solo uso lo que pasó en Botton. No miro nada más de tu iPhone.</p>':`<p class="sm">${a?'Antes: «'+esc(a.txt)+'»':'—'}</p>`))}
- if(o.paso>=3){
-  const qs=P.preguntas;
-  if(o.paso===3){const q=qs[o.qi];st.push(k(3,'now',`DOS PREGUNTAS · ${o.qi+1} DE 2`,`${o.resp.length?`<p class="sm">${o.resp.map((r,i)=>esc(qs[i].k)+': '+(r?'sí':'no')).join(' · ')}</p>`:''}<p class="mid" style="font-size:20px;margin-top:4px">${esc(q.q)}</p><div class="keys" style="margin-top:12px"><button class="k pri" data-a="rsi">Sí</button><button class="k sec" data-a="rno">No</button></div><p class="sm" style="margin-top:8px;font-size:12.5px">Toca Sí o No, o contesta hablando o escribiendo.</p>`))}
-  else st.push(k(3,'past','DOS PREGUNTAS',`<p class="sm">${o.resp.map((r,i)=>esc(qs[i].k)+': '+(r?'sí':'no')).join(' · ')}</p>`));
+ const rows=[];
+ const big=(t,dim)=>`<p class="sv${dim?' dimv':''}">${t}</p>`;
+ if(o.paso===1)rows.push(stepRow(1,'now',ideaMode?'Tus apuntes, el último arriba':`Lo que dijiste a las ${P.fraseHora}`,ideaMode?h.apuntes.slice(0,2).map(a=>big('«'+esc(a.txt)+'» <span class="sm" style="font-weight:400">· '+hm(a.t)+'</span>')).join(''):big('«'+esc(P.frase)+'»')));
+ else rows.push(stepRow(1,'past',ideaMode?'Tus apuntes':'Lo que dijiste',big(ideaMode?esc(h.apuntes.slice(0,2).map(a=>a.txt).join(' · ')):'«'+esc(P.frase)+'»',1)));
+ if(o.paso>=2){const a=P.antes;
+  if(o.paso===2)rows.push(stepRow(2,'now','Qué pasaba entonces',a?`<p class="sm" style="margin:2px 0 0;font-size:13.5px">${esc(a.lab)}</p>${big('«'+esc(a.txt)+'»')}${a.nota?`<p class="sm" style="margin:4px 0 0">${esc(a.nota)}</p>`:''}`:big('Fue lo primero del día',1)));
+  else rows.push(stepRow(2,'past','Qué pasaba entonces',big(a?'Antes: «'+esc(a.txt)+'»':'—',1)));
  }
+ const qs=P.preguntas;
+ if(o.paso>=3){
+  if(o.paso===3)rows.push(stepRow(3,'now','Dos preguntas',`${o.resp.map((r,i)=>`<p class="sm" style="margin:4px 0 0;font-size:14px">${esc(qs[i].q)} <b style="color:var(--tx)">${r?'Sí':'No'}</b></p>`).join('')}${big(esc(qs[o.qi].q))}<div class="keys" style="margin-top:10px"><button class="k pri sm" style="flex:1" data-a="rsi">Sí</button><button class="k sec sm" style="flex:1" data-a="rno">No</button></div>`));
+  else rows.push(stepRow(3,'past','Dos preguntas',big(o.resp.map((r,i)=>esc(qs[i].k)+': '+(r?'sí':'no')).join(' · '),1)));
+ }
+ let sup='';
  if(o.paso===4){
   const ok=P.suposicion&&o.resp.every(Boolean);
-  if(o.noera){st.push(k(4,'now','MI SUPOSICIÓN',`<p class="mid">No era eso</p><p class="why" style="font-size:15px">${conv?'Llámala igual: a veces sale hablando.':'Ponte igual: a veces sale haciendo.'} Te dejo las pistas. Si no, lo guardo para luego o lo dejamos ir, sin culpa.</p>`))}
-  else if(ok)st.push(k(4,'now','MI SUPOSICIÓN',`<div class="sug"><p class="mid" style="font-size:19px;line-height:1.3">${esc(P.suposicion)}</p>${P.supNota?`<p class="sm" style="margin-top:6px">${esc(P.supNota)}</p>`:''}</div><p class="sm" style="margin-top:8px">${conv?'Lo apunto en la llamada para que lo tengas delante.':'Lo apunto para que lo tengas delante.'}</p>`));
-  else {o.noera=true;st.push(k(4,'now','MI SUPOSICIÓN',`<p class="mid">Con esto no me da para adivinarlo</p><p class="why" style="font-size:15px">No pasa nada: suele volver solo. ${conv?'Llámala igual, a veces sale hablando.':'Te dejo las pistas guardadas.'}</p>`))}
+  if(o.noera||!ok){o.noera=true;rows.push(stepRow(4,'now','Mi suposición',big('No era eso')+`<p class="why" style="font-size:14.5px;margin-top:4px">${conv?'Llámala igual: a veces sale hablando.':'Sigue igual: a veces sale haciendo.'} Te dejo las pistas. Si no, lo guardo para luego o lo dejamos ir, sin culpa.</p>`))}
+  else sup=`<div class="supo"><p class="lab" style="color:var(--mo2)">MI SUPOSICIÓN</p><p class="mid" style="font-size:21px;line-height:1.3;margin-top:6px">${esc(P.suposicion)}</p><p class="sm" style="margin-top:8px">${P.supNota?esc(P.supNota)+' ':''}${conv?'Lo apunto en la llamada para que lo tengas delante.':'Lo apunto para que lo tengas delante.'}</p></div>`;
  }
+ let note='';
+ if(o.paso===1)note=ideaMode?'Empiezo por lo que ya escribiste.':P.fraseNota;
+ if(o.paso===2)note='Solo uso lo que pasó en Botton. No miro nada más de tu iPhone.';
+ if(o.paso===3)note='Dos preguntas, una cada vez. Toca Sí o No, o contesta hablando o escribiendo.';
  let btns='';
- if(o.paso<=2)btns=`<div class="keys"><button class="k pri" data-a="rya">¡Ya me acuerdo!</button><button class="k sec" data-a="rpista">Otra pista</button></div>${conv&&o.paso===1&&!o.idea?`<button class="link" style="display:block;margin:6px auto 0" data-a="rigual">Llámala igual</button>`:''}`;
+ if(o.paso<=2)btns=`<div class="keys"><button class="k pri" data-a="rya">¡Ya me acuerdo!</button><button class="k sec" data-a="rpista">Otra pista</button></div>${conv&&o.paso===1&&h.estado!=='ahora'?`<button class="link" style="display:block;margin:6px auto 0;color:var(--dim)" data-a="rigual">Llámala igual</button>`:''}`;
  else if(o.paso===3)btns=`<div class="keys"><button class="k sec" data-a="rya">¡Ya me acuerdo!</button></div>`;
  else if(o.noera)btns=`<div class="keys"><button class="k pri" data-a="rigual">${conv?'Llamar igual':'Seguir igual'}</button></div><div class="keys" style="margin-top:12px"><button class="k sec" data-a="rluego">Para luego</button><button class="k sec" data-a="rir">Déjalo ir</button></div>`;
  else btns=`<div class="keys"><button class="k pri" data-a="reso">¡Eso era!</button><button class="k sec" data-a="rnoera">No era eso</button></div>`;
- return `<div class="full"><div class="in">
- <div style="display:flex;align-items:center"><div><p class="lab" style="color:var(--mo2)">${o.idea&&h.tipo==='idea'?'RETOMAR LA IDEA':'RETOMAR EL HILO'}</p><p class="prop-t" style="font-size:30px;margin-top:4px">${esc(h.titulo)}</p></div><button class="link" style="margin-left:auto;align-self:flex-start" data-a="rcerrar">✕</button></div>
- <p class="sm" style="margin:-8px 0 0;font-size:14px">${TIPOS[h.tipo].n} · ${h.estado==='luego'?'en Para luego desde las '+hm(h.t0):h.estado==='ahora'?(h.min==null?'sin límite':'en curso'):h.estado==='suelto'?'cabo suelto':'perdido'} · Vamos poco a poco.</p>
- ${st.join('')}
- <div style="margin-top:auto;padding-top:8px">${btns}</div></div></div>`;
+ return sheetOver(`<div style="display:flex"><div style="flex:1"><p class="lab" style="color:var(--mo2)">${h.tipo==='idea'&&h.estado==='ahora'?'RETOMAR LA IDEA':'RETOMAR EL HILO'}</p><p class="sh-t">${esc(h.titulo)}</p></div><button class="link" style="align-self:flex-start;color:var(--dim)" data-a="rcerrar">✕</button></div>
+ <p class="sm" style="margin:4px 0 0;font-size:14px">${TIPOS[h.tipo].n} · ${h.estado==='luego'?'en Para luego desde las '+hm(h.t0):h.estado==='ahora'?(h.min==null?'sin límite':'en curso'):h.estado==='suelto'?'cabo suelto':'perdido'}</p>
+ <div class="card steps">${rows.join('')}</div>${sup}
+ ${note?`<p class="sm" style="margin:10px 0 0;font-size:13px">${esc(note)}</p>`:''}
+ <div style="margin-top:16px">${btns}</div>${o.paso<4||!o.noera?talkBar():''}`);
 }
+/* En blanco (QB2–QB6) */
 function ovBlanco(o){
- const b=o.b;const st=[];
- const k=(n,cls,lab,inner)=>`<div class="step ${cls}"><span class="num">${n}</span><div class="bx"><p class="lab" style="margin-bottom:4px">${lab}</p>${inner}</div></div>`;
+ const b=o.b;const rows=[];
+ const big=(t,dim)=>`<p class="sv${dim?' dimv':''}">${t}</p>`;
  if(b.ultimo){
-  if(o.paso===1)st.push(k(1,'now','LO ÚLTIMO QUE DIJISTE',`<p class="mid" style="font-size:20px">«${esc(b.ultimo)}». ¿Era eso?</p><p class="sm" style="margin-top:6px">Empiezo por lo que ya sé de tu día.</p>`));
-  else st.push(k(1,'past','LO ÚLTIMO QUE DIJISTE',`<p class="sm">«${esc(b.ultimo)}» · no, otra cosa</p>`));
+  if(o.paso===1)rows.push(stepRow(1,'now','Lo último que dijiste, hace 2 min',big(`«${esc(b.ultimo)}». ¿Era eso?`)));
+  else rows.push(stepRow(1,'past',`«${esc(b.ultimo)}»`,big('No, otra cosa',1)));
  }
  if(o.paso>=2){
-  if(o.paso===2)st.push(k(2,'now','MIRA TUS MANOS',`<p class="mid" style="font-size:20px">¿Qué tienes en las manos?</p><p class="sm" style="margin-top:6px">Contesta como te salga.</p><div class="chips" style="margin-top:10px">${b.manos.map((m,i)=>`<button class="say${i===0?' star':''}" data-a="bans" data-i="${i}"><b>“</b><span>${esc(m)}</span></button>`).join('')}</div><div class="inp" style="margin-top:8px"><input id="binp" placeholder="⌨ Escribe…"><button class="k pri sm" data-a="bansw">Decir</button></div>`));
-  else st.push(k(2,'past','¿QUÉ TIENES EN LAS MANOS?',`<p class="sm">«${esc(o.resp[0])}»</p>`));
+  if(o.paso===2)rows.push(stepRow(2,'now','Mira tus manos',big('¿Qué tienes en las manos?')+`<p class="sm" style="margin:4px 0 0">No hace falta escribir: mantén la tecla y dilo.</p>`));
+  else rows.push(stepRow(2,'past','¿Qué tienes en las manos?',big(`«${esc(o.resp[0])}»`,1)));
  }
- if(o.paso===3){
-  st.push(k(3,'now','JUSTO ANTES',`<p class="mid" style="font-size:20px">¿Qué mirabas antes de levantarte?</p>${b.pista?`<div class="sug" style="margin-top:12px"><p class="lab" style="color:var(--mo2)">PISTA DE TU DÍA</p><p class="mid" style="font-size:18px;margin-top:4px">A las ${esc(b.pista.hora)} dijiste «${esc(b.pista.txt)}»</p></div>`:'<p class="sm" style="margin-top:6px">No tengo nada más de tu día que me ayude.</p>'}`));
- }
- if(o.paso===4){
-  st.push(k(4,'now','SI NO SALE',`<p class="mid" style="font-size:19px">No pasa nada, suele volver solo.</p><p class="why" style="font-size:15px">Lo guardo en cabos sueltos con estas pistas. ${cur()?'Sigues con '+esc(cur().corto)+'.':''}</p>`));
- }
- let btns='';
- if(o.paso===1)btns=`<div class="keys"><button class="k pri" data-a="beso1">Eso era</button><button class="k sec" data-a="bno">No, otra cosa</button></div><button class="link" style="display:block;margin:6px auto 0" data-a="bdejo">Lo dejo, ya volverá</button>`;
- else if(o.paso===3)btns=b.pista?`<div class="keys"><button class="k pri" data-a="beso3">¡Eso era!</button><button class="k sec" data-a="botra">Tampoco</button></div>`:`<div class="keys"><button class="k sec" data-a="botra">No me sale</button></div>`;
- else if(o.paso===4)btns=`<div class="keys"><button class="k pri" data-a="bvale">Vale</button><button class="k sec" data-a="bsuelto">Lo suelto</button></div>`;
- return `<div class="full"><div class="in"><div style="display:flex"><div><p class="lab" style="color:var(--mo2)">EN BLANCO</p><p class="prop-t" style="font-size:30px;margin-top:4px">¿A qué venías?</p></div><button class="link" style="margin-left:auto;align-self:flex-start" data-a="bdejo">✕</button></div><p class="sm" style="margin:-8px 0 0;font-size:14px">Una pregunta cada vez.</p>${st.join('')}<div style="margin-top:auto;padding-top:8px">${btns}</div></div></div>`;
+ if(o.paso===3)rows.push(stepRow(3,'now','Justo antes',big('¿Qué mirabas antes de levantarte?')+(b.pista?`<div class="supo" style="margin-top:10px;padding:12px"><p class="sm" style="margin:0">Pista de tu día</p><p class="mid" style="margin:2px 0 0;font-size:17px">A las ${esc(b.pista.hora)} dijiste «${esc(b.pista.txt)}»</p></div>`:'')));
+ if(o.paso===4){rows.push(stepRow(3,'past','¿Qué mirabas antes?',big('«No sé»',1)));if(b.pista)rows.push(stepRow(4,'past',`«${esc(b.pista.txt)}»`,big('Tampoco',1)))}
+ let tail='',btns='';
+ if(o.paso===1){tail='Empiezo por lo que ya sé de tu día.';btns=`<div class="keys"><button class="k pri" data-a="beso1">Eso era</button><button class="k sec" data-a="bno">No, otra cosa</button></div><button class="link" style="display:block;margin:6px auto 0;color:var(--dim)" data-a="bdejo">Lo dejo, ya volverá</button>`}
+ else if(o.paso===2){btns=''}
+ else if(o.paso===3)btns=`<div class="keys"><button class="k pri" data-a="beso3"${b.pista?'':' disabled'}>¡Eso era!</button><button class="k sec" data-a="botra">Otra pregunta</button></div>`;
+ else if(o.paso===4){tail='';btns=`<div class="supo"><p class="mid" style="font-size:19px">No pasa nada, suele volver solo. Te pregunto en 10 min.</p><p class="sm" style="margin-top:6px">Lo guardo en cabos sueltos con estas pistas.${cur()?' Sigues con '+esc(cur().corto)+'.':''}</p></div><div class="keys" style="margin-top:14px"><button class="k pri" data-a="bvale">Vale</button><button class="k sec" data-a="bsuelto">Lo suelto</button></div>`}
+ return sheetOver(`<div style="display:flex"><div style="flex:1"><p class="lab" style="color:var(--mo2)">EN BLANCO</p><p class="sh-t">¿A qué venías?</p></div><button class="link" style="align-self:flex-start;color:var(--dim)" data-a="bdejo">✕</button></div><p class="sm" style="margin:4px 0 0;font-size:14px">Una pregunta cada vez. Contesta hablando.</p>
+ <div class="card steps">${rows.join('')}</div>${tail?`<p class="sm" style="margin:10px 0 0;font-size:13px">${tail}</p>`:''}<div style="margin-top:16px">${btns}</div>${o.paso<4?talkBar():''}`);
 }
+/* Revisión: Cerrar el día (CD2), mañana (CD12), Ordenar conmigo */
 function ovRevision(o){
- return `<div class="full"><div class="in">
- <div style="display:flex;align-items:center"><button class="link" style="padding:0" data-a="revno">${o.cancel||'Ahora no'}</button></div>
- <div><p class="lab" style="color:var(--mo2)">${esc(o.sup)}</p><p class="prop-t" style="font-size:32px;margin-top:4px">${esc(o.titulo)}</p><p class="why" style="font-size:15px">${esc(o.sub)}</p><p class="sm" style="margin-top:6px;font-size:14px">He marcado lo que creo. Cambia lo que no sea.</p></div>
- ${o.grupos.map((g,gi)=>`<p class="sec-h" style="margin:6px 2px 0">${esc(g.n)}<span class="n">${g.items.length}</span></p>${g.items.map((it,i)=>{const x=get(it.id);return `<div class="box" style="padding:14px"><p style="margin:0;font-weight:700;font-size:15.5px;display:flex;gap:8px;align-items:center"><span class="dot" style="background:${TIPOS[x.tipo].c}"></span>${esc(x.titulo)}</p><p class="sm" style="margin:3px 0 0">${esc(it.nota||TIPOS[x.tipo].n)}</p><div class="choice">${o.opts.map(([v,l])=>`<button class="${it.sel===v?'on':''}" data-a="revsel" data-g="${gi}" data-i="${i}" data-v="${v}">${it.sel===v?'✓ ':''}${l}</button>`).join('')}</div></div>`}).join('')}`).join('')}
+ return `<div class="full"><div class="in" style="gap:10px">
+ <div style="display:flex;justify-content:flex-end"><button class="k sec sm" data-a="revno">${o.cancel||'Ahora no'}</button></div>
+ <div><p class="lab" style="color:var(--mo2);letter-spacing:.14em">${esc(o.sup)}</p><p class="prop-t" style="font-size:32px;margin-top:4px">${esc(o.titulo)}</p><p class="why" style="font-size:15px;margin-top:6px">${esc(o.sub)}</p><p style="margin:6px 0 0;font-size:13.5px;color:var(--mo2)">✦ He marcado lo que creo. Cambia lo que no sea.</p></div>
+ ${o.grupos.map((g,gi)=>`<p class="sec-h" style="margin:8px 2px 0">${esc(g.n)}<span class="n">${g.items.length}</span></p>${g.items.map((it,i)=>{const x=get(it.id);return `<div class="card" style="padding:14px;border-radius:22px"><p style="margin:0;font-weight:700;font-size:15.5px;display:flex;gap:8px;align-items:center"><span class="dot" style="background:${TIPOS[x.tipo].c}"></span><span style="flex:1">${esc(x.titulo)}</span><span style="font-size:12.5px;font-weight:600;color:${TIPOS[x.tipo].c}">${TIPOS[x.tipo].n}</span></p>${it.nota?`<p style="margin:3px 0 0 17px;font-size:13px;color:${it.pista?'var(--mo2)':'var(--dim)'}">${esc(it.nota)}</p>`:''}${choice3(it.sel,'revsel',` data-g="${gi}" data-i="${i}"`,o.opts)}</div>`}).join('')}`).join('')}
  <div style="margin-top:auto;padding-top:6px"><div class="keys"><button class="k pri" data-a="revok" style="height:58px;font-size:17px">${esc(o.boton)}</button></div><p class="sm" style="text-align:center;margin:10px 0 0">${esc(o.pie||'')}</p></div>
  </div></div>`;
 }
 function ovResumen(o){
- return `<div class="full"><div class="in" style="justify-content:center"><p class="g" style="font-size:40px;margin:0">☾</p><p class="lab" style="color:var(--mo2)">ANTES DE DORMIR</p><p class="prop-t" style="font-size:34px">Listo. Mañana empiezas con ${o.manana.length} ${o.manana.length===1?'cosa':'cosas'}.</p>
+ return `<div class="full"><div class="in" style="justify-content:center"><p class="g" style="font-size:40px;margin:0">☾</p><p class="lab" style="color:var(--mo2);letter-spacing:.14em">ANTES DE DORMIR</p><p class="prop-t" style="font-size:34px">Listo. Mañana empiezas con ${o.manana.length} ${o.manana.length===1?'cosa':'cosas'}.</p>
  ${o.manana.map(id=>{const x=get(id);return `<div class="row" style="margin:0"><span class="dot" style="background:${TIPOS[x.tipo].c}"></span><div class="b"><p class="tt">${esc(x.titulo)}</p></div><span class="sm" style="color:var(--idea)">✓ ${x.pista?'con su pista':x.frase?'con tu frase':'para mañana'}</span></div>`}).join('')}
  <p class="why" style="font-size:15px">${esc(o.texto)}</p>
  <div class="keys" style="margin-top:10px"><button class="k pri" data-a="buenas" style="height:58px;font-size:17px">Buenas noches</button></div><p class="sm" style="text-align:center">Cierro la app y la Actividad en vivo se va.</p></div></div>`;
 }
+
 function inicioHTML(){
  return `<div class="full"><div class="in" style="gap:12px">
  <div style="display:flex;align-items:center;gap:12px">${keySVG(52,RET)}<div><p class="g" style="margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em">Botton</p><p class="sm" style="margin:0;font-size:14px">Demo tocable</p></div></div>
- <p class="why" style="margin:4px 0 6px;font-size:15.5px">Elige una historia. Todo responde de verdad: la tecla, el tiempo que pasa, la vuelta y Mi día.</p>
+ <p class="why" style="margin:4px 0 0;font-size:15.5px">Botton ayuda a las personas con TDA a no perder el hilo. Dices con qué te pones, Botton calcula el tiempo y te avisa para volver a lo que dejaste.</p><p class="why" style="margin:0 0 6px;font-size:15.5px">Elige una historia. Todo responde de verdad: la tecla, el tiempo que pasa, la vuelta y Mi día.</p>
  ${STORIES.map(s=>`<button class="story" data-a="story" data-id="${s.id}"><span class="nn">${s.n}</span><span style="flex:1;min-width:0"><span class="mid" style="display:block;font-size:17px">${esc(s.titulo)}</span><span class="sm" style="display:block;font-size:13.5px;margin-top:3px;line-height:1.35">${esc(s.linea)}</span></span></button>`).join('')}
  <p class="sm" style="text-align:center;margin-top:8px;line-height:1.45">Es una demo: la IA está simulada y entiende frases sencillas. ${dict?'Puedes dictar de verdad o escribir.':'No escucha: tocas frases o las escribes.'}</p>
  </div></div>`;
@@ -795,10 +967,10 @@ function inicioHTML(){
 function pasoActual(){return STORY&&S&&!S.fin?STORY.pasos[S.paso]:null}
 function renderCoach(){
  const side=$('#side'),co=$('#coach');
- if(!S||!STORY){side.innerHTML=`<p class="lab" style="color:var(--mo2)">BOTTON · DEMO TOCABLE</p><h2>Ocho historias, un solo motor</h2><p class="ctx">Cada historia sigue un caso de los flujos. El motor es el mismo: lo que dices cambia tu día de verdad, el tiempo corre deprisa y puedes salirte del guion cuando quieras.</p><p class="ctx" style="font-size:13px">La IA está simulada con reglas: entiende «me pongo con…», «dejo X y me pongo con Y», «ya está», «apúntame…», «¿a qué venía yo aquí?», «iba a llamar a… y no me acuerdo»…</p>`;co.innerHTML='';return}
+ if(!S||!STORY){side.innerHTML=`<p class="lab" style="color:var(--mo2)">BOTTON · DEMO TOCABLE</p><h2>Ocho historias, un solo motor</h2><p class="ctx">Cada historia es un momento real del día de una persona con TDA. Por debajo hay un solo motor: lo que dices cambia el día de verdad, el tiempo corre deprisa y puedes salirte del guion cuando quieras.</p><p class="ctx" style="font-size:13px">En esta demo la IA está simulada: entiende frases como «me pongo con…», «dejo X y me pongo con Y», «ya está», «apúntame…», «¿a qué venía yo aquí?», «iba a llamar a… y no me acuerdo»…</p>`;co.innerHTML='';return}
  const p=pasoActual();
  const list=STORY.pasos.map((x,i)=>`<li class="${i<S.paso||S.fin?'ok':i===S.paso?'now':''}"><span class="n">${i<S.paso||S.fin?'✓':i+1}</span><span>${x.txt}</span></li>`).join('');
- const fin=S.fin?`<div class="done"><p class="mid" style="margin:0">✓ Historia completa</p><p class="sm" style="margin:4px 0 0;font-size:14px;line-height:1.4">${esc(STORY.fin||'Sigue tocando si quieres: el motor sigue vivo.')}</p></div>`:'';
+ const fin=S.fin?`<div class="done"><p class="mid" style="margin:0">✓ Historia completa</p><p class="sm" style="margin:4px 0 0;font-size:14px;line-height:1.4">${esc(S.finAlt?'Has visto la otra salida. Toca Repetir para ver el camino principal.':(STORY.fin||'Sigue tocando si quieres: el motor sigue vivo.'))}</p></div>`:'';
  const tools=`<button class="cbtn" data-a="ff" title="Adelantar el reloj">⏩ Adelantar</button><button class="cbtn" data-a="reset">↺ Repetir</button><button class="cbtn" data-a="menu">☰ Historias</button>${S.fin?`<button class="cbtn" data-a="nextstory" style="background:var(--mo);color:var(--bg)">Siguiente ›</button>`:''}`;
  side.innerHTML=`<p class="lab" style="color:var(--mo2)">HISTORIA ${STORY.n} DE ${STORIES.length}</p><h2>${esc(STORY.titulo)}</h2><p class="ctx">${esc(STORY.ctx)}</p><ol>${list}</ol>${fin}<div class="tools">${tools}</div>`;
  const exp=S.coachOpen;
@@ -807,6 +979,7 @@ function renderCoach(){
 function emit(ev){
  if(!S||!STORY||S.fin)return;
  const p=STORY.pasos[S.paso];if(!p)return;
+ if(p.endOn&&p.endOn.includes(ev)){S.fin=true;S.coachOpen=true;S.finAlt=true;return}
  const w=[].concat(p.when||[]);
  if(w.includes(ev)){S.paso++;if(S.paso>=STORY.pasos.length){S.fin=true;S.coachOpen=true}if(p.after)setTimeout(()=>{p.after();render()},50)}
 }
@@ -814,7 +987,7 @@ function hints(){
  document.querySelectorAll('.hint').forEach(e=>e.classList.remove('hint'));
  const p=pasoActual();if(!p||!S)return;
  let sel=p.hint;
- if(!sel&&p.say&&!S.ov)sel='#key';
+ if(!sel&&p.say&&!S.ov)sel='.talk';
  if(S.banner&&S.banner.act)sel='.ban';
  if(sel)document.querySelectorAll(sel).forEach(e=>{if(e.offsetParent!==null)e.classList.add('hint')});
 }
@@ -852,7 +1025,7 @@ const STORIES=[
   {txt:'Paso 2: qué pasaba entonces. Otra pista más.',hint:'[data-a=rpista]',when:'r3'},
   {txt:'Paso 3: contesta <b>Sí</b> o <b>No</b> a dos preguntas.',hint:'[data-a=rsi]',when:'r4'},
   {txt:'Paso 4: mi suposición. ¿Era eso?',hint:'[data-a=reso]',when:['rescateOk','rescateNo']},
-  {txt:'Hablando con Sara, mantén la tecla y apunta lo que acordáis.',say:['Llega el 23 por la tarde'],when:'apunte'},
+  {txt:'Hablando con Sara, mantén la tecla y apunta lo que acordáis.',say:['Llega el 23 por la tarde'],when:'apunte',endOn:['rescateFin']},
   {txt:'Cuelga: toca <b>Ya está</b>.',hint:'#ahoraCard [data-a=hecho]',when:'libre'}],
  fin:'Repite la historia y toca «No era eso» para ver la otra salida: llamar igual, para luego o dejarlo ir.',
  chips:['Ya está','Apúntame mirar vuelos para Navidad']},
@@ -893,8 +1066,8 @@ const STORIES=[
  pasos:[
   {txt:'No sabes a qué venías. Dilo.',say:['¿A qué venía yo aquí?'],when:'blanco'},
   {txt:'Empiezo por lo que sé. No era la lavadora: toca <b>No, otra cosa</b>.',hint:'[data-a=bno]',when:'b2'},
-  {txt:'Contesta: ¿qué tienes en las manos?',hint:'[data-a=bans]',when:'b3'},
-  {txt:'Una pista de tu día. ¿Eso era?',hint:'[data-a=beso3]',when:['blancoOk','blancoNo']},
+  {txt:'Contesta: ¿qué tienes en las manos? Mantén la tecla y dilo.',say:['Nada, venía del tendedero'],when:'b3'},
+  {txt:'Una pista de tu día. ¿Eso era?',hint:'[data-a=beso3]',when:'blancoOk',endOn:['blancoNo']},
   {txt:'Coge las pinzas y vuelve: toca <b>Ya está, vuelvo</b>.',hint:'#ahoraCard [data-a=hecho]',when:'vueltaAbierta'},
   {txt:'Toca <b>Vuelvo</b>.',hint:'[data-a=vuelvo]',when:'vuelve'}],
  fin:'Repite y toca «Tampoco» para ver qué pasa si no sale: se guarda en cabos sueltos con las pistas.',
@@ -929,9 +1102,10 @@ const STORIES=[
   {txt:'Son las 21:30. Toca el aviso de Botton.',hint:'.ban',when:'cierre'},
   {txt:'He marcado lo que creo. Cambia lo que quieras y toca <b>Vale así, buenas noches</b>.',hint:'[data-a=revok]',when:'cierreOk'},
   {txt:'Toca <b>Buenas noches</b>.',hint:'[data-a=buenas]',when:'manana'},
-  {txt:'Es viernes. Te propongo empezar por lo que dejaste. Toca <b>Empezar</b>.',hint:'#ahoraCard [data-a=empezar]',when:'prop'},
+  {txt:'Es viernes. Toca <b>Dejaste para hoy</b> para ver lo de ayer.',hint:'.pillrow',when:'scroll'},
+  {txt:'Empieza por el seguro: toca <b>Empezar</b>.',hint:'[data-a=empezar]',when:'prop'},
   {txt:'Toca <b>Vale, empiezo</b>.',hint:'[data-a=ok]',when:'empieza'}],
- fin:'Lo de ayer llegó a hoy con su pista. Desliza a Mi día para verlo.',
+ fin:'Lo de ayer llegó a hoy con su pista. En Mi día, ‹ te enseña el jueves.',
  chips:['Ya está']},
 {id:'s8',n:8,titulo:'Libre',linea:'Sin guion. Di lo que quieras y mira cómo se ordena tu día.',ctx:'Jueves, 9:00. Día en blanco. Prueba frases, mézclalas, adelanta el reloj.',
  setup(){nuevoDia({t:at(9,0)})},
@@ -939,9 +1113,16 @@ const STORIES=[
  chips:['Me pongo con el informe','Me pongo a fregar los platos 10 minutos','Dejo el informe, iba por la conclusión, y me pongo con la llamada a mamá','Apúntame comprar pilas','Ah, y contestar el correo','Me pongo con el post','¿Qué estaba haciendo?','¿A qué venía yo aquí?','Ya está','Lo suelto']}
 ];
 
+function seedLog(){const ev=[];S.hilos.filter(h=>h.dia===0).forEach(h=>{const st=h.estado;
+ if(st==='luego'){ev.push({t:h.t0,txt:'apunta',h:h.id});return}
+ ev.push({t:h.t0,txt:'empieza',h:h.id});
+ if(st==='hecho')ev.push({t:h.finT||h.t0+(h.usado||10),txt:'hecho',h:h.id});
+ if(st==='suelto')ev.push({t:h.finT||h.t0+20,txt:'suelto',h:h.id});
+ });
+ S.log=ev.concat(S.log.filter(e=>!e.h)).sort((a,b)=>a.t-b.t).map((e,i)=>Object.assign(e,{i}));}
 function empezarHistoria(id){
  STORY=STORIES.find(s=>s.id===id);nid=0;
- STORY.setup();S.story=id;S.paso=0;S.fin=false;S.ov={k:'intro'};clockOn=false;
+ STORY.setup();seedLog();S.story=id;S.verAyer=false;S.paso=0;S.fin=false;S.ov={k:'intro'};clockOn=false;
  $('#page').scrollTop=0;
  render();
 }
@@ -1001,7 +1182,7 @@ function amanecer(){
  setTimeout(()=>{
   S.hilos.forEach(h=>{if(h.estado==='manana'){h.estado='luego';h.deAyer=true;h.dia=0;h.t0=at(8,0)}else{h.dia=-1}});
   S.hilos.forEach(h=>{if(h.deAyer)h.dia=0});
-  S.dia='Viernes, 11 de diciembre';S.diaCorto='viernes';S.t=at(8,12);S.ahora=null;S.pila=[];S.noche=false;S.ov=null;S.manana=true;S._scrolled=false;
+  S.ayerTxt='Jueves, 10 de diciembre';S.dia='Viernes, 11 de diciembre';S.diaCorto='viernes';S.t=at(8,12);S.ahora=null;S.pila=[];S.noche=false;S.ov=null;S.manana=true;S._scrolled=false;
   // primero lo que lleva pista
   S.hilos.sort((a,b)=>(b.pista?1:0)-(a.pista?1:0));
   $('#page').scrollTop=0;
@@ -1014,11 +1195,33 @@ let dict=null;
 try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('dictation').then(d=>{dict=d;if(dict){dict.onPartial(({text})=>{if(S&&S.ov&&S.ov.k==='escucha'){S.ov.part=text;S.ov.txt=((S.ov.fin||'')+' '+text).trim();renderOv()}});dict.onFinal(({text})=>{if(S&&S.ov&&S.ov.k==='escucha'){S.ov.fin=((S.ov.fin||'')+' '+text).trim();S.ov.txt=S.ov.fin;renderOv()}});dict.onState(({state})=>{if(S&&S.ov&&S.ov.k==='escucha'){S.ov.dict=state==='listening';if(state==='idle'&&S.ov.fin){const t=S.ov.fin;setTimeout(()=>{if(S.ov&&S.ov.k==='escucha')decir(t)},400)}else renderOv()}})}render()}).catch(()=>{})}catch(e){}
 
 /* ---------- entrada: tecla y frases ---------- */
+function respuestas(o){
+ if(o.k==='rescate'){if(o.paso<=2)return[['¡Ya me acuerdo!','rya'],['Dame otra pista','rpista']];if(o.paso===3)return[['Sí','rsi'],['No','rno']];if(!o.noera)return[['¡Eso era!','reso'],['No era eso','rnoera']];return[['La llamo igual','rigual'],['Mejor para luego','rluego'],['Déjalo ir','rir']]}
+ if(o.k==='blanco'){if(o.paso===1)return[['Sí, eso era','beso1'],['No, otra cosa','bno']];if(o.paso===2)return o.b.manos.map((m,i)=>[m,'bans',{i}]);if(o.paso===3)return[['¡Eso era!','beso3'],['No, otra cosa','botra']];return[['Vale','bvale'],['Lo suelto','bsuelto']]}
+ return[];
+}
+function abrirRespuesta(write){
+ const prev=S.ov;const opts=respuestas(prev);
+ const titulo=prev.k==='rescate'?get(prev.id).titulo:'¿A qué venías?';
+ abrir({k:'escucha',chips:opts.map(o=>o[0]),star:opts.length,txt:'',write,resp:{prev,opts,titulo}});
+ if(write)setTimeout(()=>{const i=$('#inp');i&&i.focus()},60);
+}
+function contestar(r,text){
+ S.ov=r.prev;const n=norm(text).replace(/[¡!¿?.,]/g,'').trim();
+ let m=r.opts.find(o=>norm(o[0]).replace(/[¡!¿?.,]/g,'').trim()===n)||r.opts.find(o=>n.includes(norm(o[0]).replace(/[¡!¿?.,]/g,'').trim()));
+ if(!m&&/^(si|claro|eso)\b/.test(n))m=r.opts.find(o=>['rsi','beso1','beso3','reso','rya'].includes(o[1]));
+ if(!m&&/^no\b/.test(n))m=r.opts.find(o=>['rno','bno','botra','rnoera'].includes(o[1]));
+ if(!m&&/(acuerdo|ya se)/.test(n))m=r.opts.find(o=>o[1]==='rya');
+ if(!m&&/(pista)/.test(n))m=r.opts.find(o=>o[1]==='rpista');
+ if(!m&&r.prev.k==='blanco'&&r.prev.paso===2){r.prev.resp=[text];r.prev.paso=3;emit('b3');render();return}
+ if(m){ACT[m[1]](Object.assign({},m[2]||{}));render();return}
+ render();toast('No te he entendido. Prueba con una de las respuestas.');
+}
 function abrirEscucha(){
  const p=pasoActual();
  const sug=(p&&p.say)||[];
  const chips=sug.concat((STORY.chips||[]).filter(c=>!sug.includes(c)));
- abrir({k:'escucha',chips,star:sug.length,txt:''});
+ abrir({k:'escucha',chips,star:sug.length,txt:'',write:false});
 }
 let typing=false;
 function decir(text){
@@ -1026,7 +1229,7 @@ function decir(text){
  const o=S.ov;if(!o||o.k!=='escucha')return;
  typing=true;o.busy=true;
  const words=text.split(/\s+/);let i=0;
- const step=()=>{if(!S||S.ov!==o){typing=false;return}o.txt=words.slice(0,++i).join(' ');renderOv();if(i<words.length)setTimeout(step,85);else setTimeout(()=>{typing=false;if(S.ov===o){S.ov=null;actuar(text)}},550)};
+ const step=()=>{if(!S||S.ov!==o){typing=false;return}o.txt=words.slice(0,++i).join(' ');renderOv();if(i<words.length)setTimeout(step,85);else setTimeout(()=>{typing=false;if(S.ov===o){S.ov=null;if(o.resp)contestar(o.resp,text);else actuar(text)}},550)};
  step();
 }
 
@@ -1041,7 +1244,14 @@ const ACT={
  ff:()=>{if(S&&!S.ov)adelantar();else if(S&&S.ov)toast('Primero cierra lo que tienes delante.')},
  banner:bannerTap,
  undo:()=>{if(lastSnap){const story=S.story;S=JSON.parse(lastSnap);S.story=story;lastSnap=null;$('#toast').innerHTML='';render()}},
- cancelar:()=>{if(dict&&S.ov&&S.ov.dict)dict.stop().catch(()=>{});cerrar()},
+ cancelar:()=>{if(dict&&S.ov&&S.ov.dict)dict.stop().catch(()=>{});if(S.ov&&S.ov.resp){S.ov=S.ov.resp.prev;render()}else cerrar()},
+ escribir:()=>{S.ov.write=true;renderOv();setTimeout(()=>{const i=$('#inp');i&&i.focus()},50)},
+ escribir2:()=>abrirRespuesta(true),
+ ver:()=>{const pk=$('#peek');if(pk)$('#page').scrollTo({top:pk.offsetTop-60,behavior:'smooth'})},
+ mas5prev:()=>{const o=S.ov;const p=get(o.prev.id);S.ov=null;p.min=Math.ceil(usado(p))+5;p.av={dos:true};toast(`+5 min para ${p.corto}. Luego vuelves.`);render()},
+ traer:d=>{const h=get(+d.id);h.estado='luego';h.dia=0;h.deAyer=true;h.t0=S.t;log('apunta',h);toast(`${h.titulo}: a Para luego de hoy.`);render()},
+ diaant:()=>{S.verAyer=true;render()},
+ diasig:()=>{S.verAyer=false;render()},
  chip:d=>decir(S.ov.chips[+d.i]),
  enviar:()=>{const v=$('#inp').value.trim();if(v)decir(v)},
  dictar:()=>{if(!dict)return;if(S.ov.dict){dict.stop().catch(()=>{})}else{S.ov.fin='';dict.start().catch(e=>{toast(e&&e.message==='not_granted'?'Sin permiso para dictar: escribe o toca una frase.':'No se pudo dictar.')})}},
@@ -1093,12 +1303,12 @@ const ACT={
  // rescate
  rpista:()=>{const o=S.ov;o.paso++;emit('r'+o.paso);render()},
  rsi:()=>rResp(true),rno:()=>rResp(false),
- rya:()=>{const h=get(S.ov.id);S.ov=null;if(h.estado!=='ahora')arrancar(h,h.min);toast('¡Bien! Mantén la tecla y te lo apunto.');emit('rescateOk');render()},
- reso:()=>{const h=get(S.ov.id);const P=pistasDe(h);S.ov=null;if(P.apunte){h.apuntes.forEach(a=>a.nuevo=false);h.apuntes.unshift({t:S.t,txt:P.apunte,nuevo:true})}if(h.estado!=='ahora')arrancar(h,h.min);toast(h.tipo==='conversacion'?'¡Eso era! Lo tienes delante mientras hablas.':'¡Eso era! Apuntado arriba.');emit('rescateOk');render()},
+ rya:()=>{const h=get(S.ov.id);S.ov=null;if(h.estado!=='ahora')arrancar(h,h.min);log('rescateOk',h);toast('¡Bien! Mantén la tecla y te lo apunto.');emit('rescateOk');render()},
+ reso:()=>{const h=get(S.ov.id);const P=pistasDe(h);S.ov=null;if(P.apunte){h.apuntes.forEach(a=>a.nuevo=false);h.apuntes.unshift({t:S.t,txt:P.apunte,nuevo:true})}if(h.estado!=='ahora')arrancar(h,h.min);log('rescateOk',h);toast(h.tipo==='conversacion'?'¡Eso era! Lo tienes delante mientras hablas.':'¡Eso era! Apuntado arriba.');emit('rescateOk');render()},
  rnoera:()=>{S.ov.noera=true;emit('rescateNo');render()},
  rigual:()=>{const h=get(S.ov.id);S.ov=null;if(h.estado!=='ahora')arrancar(h,h.min);toast(h.tipo==='conversacion'?'Llámala: a veces sale hablando.':'Sigue: a veces sale haciendo.');emit('rescateNo');render()},
- rluego:()=>{const h=get(S.ov.id);S.ov=null;if(h.estado==='ahora'){cerrarActual('luego');siguiente(null)}else h.estado='luego';toast('Queda para luego, con sus pistas.');render()},
- rir:()=>{const h=get(S.ov.id);const snap=snapshot();S.ov=null;if(h.estado==='ahora'){cerrarActual('perdido');siguiente(null)}else h.estado='perdido';toast('Lo dejo ir. Está en Hilos perdidos, por si vuelve.',false,snap);render()},
+ rluego:()=>{const h=get(S.ov.id);S.ov=null;if(h.estado==='ahora'){cerrarActual('luego');siguiente(null)}else{h.estado='luego';log('luego',h)}toast('Queda para luego, con sus pistas.');emit('rescateFin');render()},
+ rir:()=>{const h=get(S.ov.id);const snap=snapshot();S.ov=null;if(h.estado==='ahora'){cerrarActual('perdido');siguiente(null)}else{h.estado='perdido';log('perdido',h)}toast('Lo dejo ir. Está en Hilos perdidos, por si vuelve.',false,snap);emit('rescateFin');render()},
  rcerrar:()=>cerrar(),
  // en blanco
  beso1:()=>{S.ov=null;toast(`Sigues con ${cur()?cur().corto:'lo tuyo'}.`);emit('blancoOk');render()},
@@ -1106,7 +1316,7 @@ const ACT={
  bdejo:()=>{S.ov=null;toast('Vale. Si vuelve, dímelo.');render()},
  bans:d=>{S.ov.resp=[S.ov.b.manos[+d.i]];S.ov.paso=3;emit('b3');render()},
  bansw:()=>{const v=($('#binp')||{}).value;if(v&&v.trim()){S.ov.resp=[v.trim()];S.ov.paso=3;emit('b3');render()}},
- beso3:()=>{const b=S.ov.b;S.ov=null;const n=nuevoDesde(b.res.titulo);const h=H(Object.assign(n,{estado:'nuevo',titulo:b.res.titulo}));arrancar(h,b.res.min);toast(`¡Eso era! ${h.titulo}, y vuelves a ${top()?top().corto:'lo tuyo'}.`);emit('blancoOk');render()},
+ beso3:()=>{const b=S.ov.b;S.ov=null;const n=nuevoDesde(b.res.titulo);const h=H(Object.assign(n,{estado:'nuevo',titulo:b.res.titulo}));arrancar(h,b.res.min);toast(`¡Eso era! ${h.titulo}, y vuelves ${al(top()?top().corto:'lo tuyo')}.`);emit('blancoOk');render()},
  botra:()=>{S.ov.paso=4;emit('blancoNo');render()},
  bvale:()=>{const b=S.ov.b;S.ov=null;H({titulo:'Algo en la cocina (en blanco)',corto:'lo de la cocina',estado:'suelto',frase:b.pista?b.pista.txt:'',finT:S.t});toast('Guardado en cabos sueltos con las pistas.');render()},
  bsuelto:()=>{S.ov=null;toast('Lo soltamos. Sin culpa.');render()},
@@ -1127,13 +1337,13 @@ function rResp(v){const o=S.ov;o.resp.push(v);if(o.qi===0){o.qi=1}else{o.paso=4;
 /* eventos */
 const app=$('#stage');
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=ACT[b.dataset.a];if(f){e.preventDefault();f(b.dataset)}});
-app.addEventListener('pointerdown',e=>{const k=e.target.closest('#key');if(!k||!S||S.ov)return;e.preventDefault();k.classList.add('down');setTimeout(()=>{abrirEscucha()},120)});
-app.addEventListener('contextmenu',e=>{if(e.target.closest('#key'))e.preventDefault()});
+app.addEventListener('pointerdown',e=>{const k=e.target.closest('.talk');if(!k||!S)return;if(S.ov&&!['rescate','blanco'].includes(S.ov.k))return;e.preventDefault();k.classList.add('down');setTimeout(()=>{S.ov?abrirRespuesta(false):abrirEscucha()},120)});
+app.addEventListener('contextmenu',e=>{if(e.target.closest('.talk'))e.preventDefault()});
 app.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='inp'){e.preventDefault();ACT.enviar()}else if(e.target.id==='otroInp'){e.preventDefault();ACT.otrook()}else if(e.target.id==='binp'){e.preventDefault();ACT.bansw()}}});
 $('#page').addEventListener('scroll',onScroll,{passive:true});
 setInterval(tick,200);
 render();
-window.__demo={get S(){return S},ACT,actuar,entender,adelantar,empezarHistoria};
+window.__demo={get S(){return S},get STORY(){return STORY},ACT,actuar,entender,adelantar,empezarHistoria};
 })();
 </script>
 </body>
